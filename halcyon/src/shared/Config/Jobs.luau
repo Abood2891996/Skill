@@ -1,0 +1,125 @@
+--!strict
+-- Each job is a set of step "templates" the JobEngine strings together into a task.
+-- Step kinds: "goto" (reach a location), "hold" (hold a prompt at the spot for N seconds),
+-- "deliver" (reach drop-off), "sequence" (press stations in the order the customer asked).
+-- The server validates every step by position and elapsed time; the client only displays.
+local Jobs = {
+	{
+		id = "courier",
+		name = "SwiftBox Courier",
+		district = "bazaar",
+		hub = "courier_hub",
+		vehicle = "swiftbox_van",
+		description = "Race parcels across the bay. Faster deliveries earn bigger tips.",
+		coop = false,
+		basePay = 160,
+		xp = 40,
+		repPerTask = 2,
+		steps = {
+			{ kind = "goto", at = "hub" },
+			{ kind = "deliver", at = "random_location", timeBonus = 90 },
+		},
+		levelPerks = {
+			[3] = "Two parcels per run",
+			[6] = "Express routes (+25% pay)",
+			[10] = "Title: Fastest Wheels in the Bay",
+		},
+	},
+	{
+		id = "taxi",
+		name = "Bay Cab Driver",
+		district = "grid",
+		hub = "city_hall",
+		vehicle = "bay_taxi",
+		description = "Pick up riders around the city. Every rider has a story - and a tip.",
+		coop = false,
+		basePay = 190,
+		xp = 45,
+		repPerTask = 3,
+		steps = {
+			{ kind = "goto", at = "random_location" },
+			{ kind = "hold", seconds = 1.5, label = "Pick up rider" },
+			{ kind = "deliver", at = "random_location", timeBonus = 100 },
+		},
+		levelPerks = { [4] = "VIP riders (big tippers)", [8] = "Airport fares" },
+	},
+	{
+		id = "firefighter",
+		name = "Station 9 Firefighter",
+		district = "ironworks",
+		hub = "fire_hq",
+		vehicle = "engine9",
+		description = "Fires break out across the city. Work together: more crew, faster rescue, bigger bonus.",
+		coop = true,
+		basePay = 260,
+		xp = 60,
+		repPerTask = 5,
+		steps = {
+			{ kind = "goto", at = "fire_site" },
+			{ kind = "hold", seconds = 3, label = "Extinguish", repeatCount = 3 },
+		},
+		levelPerks = { [5] = "Rescue calls", [10] = "Title: Fire Chief" },
+	},
+	{
+		id = "paramedic",
+		name = "Bayside Paramedic",
+		district = "maple",
+		hub = "hospital",
+		vehicle = "medic1",
+		description = "Respond to calls, stabilise patients and race them to Bayside Hospital.",
+		coop = true,
+		basePay = 240,
+		xp = 55,
+		repPerTask = 5,
+		steps = {
+			{ kind = "goto", at = "random_location" },
+			{ kind = "hold", seconds = 2.5, label = "Stabilise patient" },
+			{ kind = "deliver", at = "hospital", timeBonus = 120 },
+		},
+		levelPerks = { [6] = "Air rescue at the Airstrip" },
+	},
+	{
+		id = "mechanic",
+		name = "Rustbelt Mechanic",
+		district = "ironworks",
+		hub = "mechanic_bay",
+		vehicle = "tow_rig",
+		description = "Fix broken-down cars around the bay. Diagnose, repair, test - in the right order.",
+		coop = false,
+		basePay = 200,
+		xp = 50,
+		repPerTask = 3,
+		steps = {
+			{ kind = "goto", at = "random_location" },
+			{ kind = "sequence", stations = { "Diagnose", "Repair", "Test drive" } },
+		},
+		levelPerks = { [5] = "Custom tuning orders" },
+	},
+	{
+		id = "barista",
+		name = "Porchlight Barista",
+		district = "maple",
+		hub = "maple_cafe",
+		description = "Read the order, make it in the right order. Regulars remember good baristas.",
+		coop = true,
+		basePay = 120,
+		xp = 35,
+		repPerTask = 4,
+		steps = {
+			{ kind = "goto", at = "hub" },
+			{ kind = "sequence", stations = { "Espresso", "Milk", "Syrup", "Ice", "Cup" }, orderLength = 3 },
+		},
+		levelPerks = { [4] = "Latte art (+tips)", [8] = "Run the café during block parties" },
+	},
+}
+
+return {
+	List = Jobs,
+	MaxTaskSeconds = 600,
+	-- Anti-teleport: player can't move faster than this between validated step positions
+	-- (studs/s). Generous to allow the Vale Aurora + downhill.
+	MaxTravelSpeed = 190,
+	StepRadius = 26,
+	CoopBonusPerHelper = 0.15,
+	CoopMaxHelpers = 4,
+}

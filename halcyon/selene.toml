@@ -1,0 +1,6 @@
+# Uses the minimal std when the full Roblox std isn't available (see selene_roblox_min.yml).
+std = "roblox_min"
+exclude = ["tests/*.luau", "tests/specs/*.luau"]
+
+[lints]
+shadowing = "allow"

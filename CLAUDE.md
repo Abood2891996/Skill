@@ -1,6 +1,7 @@
 # Working on this repository
 
-This repository holds the **JoDesx website** (`jodesx/`) and an unrelated Cloudflare `security-audit` skill (`skills/`).
+This repository holds the **JoDesx website** (`jodesx/`), an unrelated Cloudflare `security-audit` skill (`skills/`),
+and **Halcyon**, an original Roblox game (`halcyon/`, see `halcyon/README.md`; run `bash halcyon/tests/check.sh` before committing game changes).
 
 ## Always use the RTCCO system
 The owner asked that every substantive task follows **RTCCO** (Role, Task, Context, Constraints, Output).

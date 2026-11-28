@@ -1,0 +1,5 @@
+*.rbxl
+*.rbxlx
+build/
+tools/luaurun/target/
+tools/luaurun/Cargo.lock

@@ -1,0 +1,1032 @@
+--!strict
+-- Hand-designed landmarks placed at the named locations. Each landmark gives a district
+-- its identity and a reason to visit. Interactive parts are tagged for services:
+--   "StoryProp"   (attribute PropId)   -> InteractionService
+--   "PropertyDoor"(attribute Property) -> PropertyService
+--   "NewsScreen"  -> NewsService writes headlines
+--   "AdBoard"     -> NewsService rotates official city info / event promos
+--   "SponsorSlot" -> reserved frames where the owner may add Roblox's official ad units
+--   "Spinner"     -> rotated on the client (no server cost)
+--   "VipDoor"     -> MonetizationService checks the VIP pass
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Kit = require(script.Parent.Kit)
+local DistrictsConfig = require(ReplicatedStorage.Shared.Config.Districts)
+
+local Landmarks = {}
+
+local function building(
+	parent: Instance,
+	name: string,
+	pos: Vector3,
+	size: Vector3,
+	color: Color3,
+	material: Enum.Material?,
+	label: string?
+)
+	local m = Kit.model(name, parent, true)
+	local body = Kit.part({
+		Name = "Body",
+		Size = size,
+		CFrame = CFrame.new(pos + Vector3.new(0, size.Y / 2 + 0.8, 0)),
+		Color = color,
+		Material = material or Enum.Material.Concrete,
+		Parent = m,
+	})
+	if label then
+		local sign = Kit.part({
+			Name = "Sign",
+			Size = Vector3.new(math.min(size.X - 4, 40), 5, 0.6),
+			CFrame = CFrame.new(pos + Vector3.new(0, size.Y + 4, -size.Z / 2 - 0.4)),
+			Color = Color3.fromRGB(16, 18, 26),
+			Parent = m,
+		})
+		Kit.sign(
+			sign,
+			label,
+			{
+				face = Enum.NormalId.Front,
+				color = Color3.fromRGB(255, 240, 210),
+				background = Color3.fromRGB(16, 18, 26),
+			}
+		)
+		Kit.sign(
+			sign,
+			label,
+			{
+				face = Enum.NormalId.Back,
+				color = Color3.fromRGB(255, 240, 210),
+				background = Color3.fromRGB(16, 18, 26),
+			}
+		)
+	end
+	return m, body
+end
+
+local function screen(parent: Instance, cf: CFrame, size: Vector3, tag: string): BasePart
+	local frame = Kit.part({
+		Name = tag,
+		Size = size,
+		CFrame = cf,
+		Color = Color3.fromRGB(10, 12, 18),
+		Material = Enum.Material.SmoothPlastic,
+		Parent = parent,
+		Tags = { tag },
+	})
+	local label = Kit.sign(
+		frame,
+		"HALCYON BAY",
+		{
+			face = Enum.NormalId.Front,
+			color = Color3.fromRGB(120, 230, 255),
+			background = Color3.fromRGB(8, 10, 16),
+			ppu = 14,
+			brightness = 2,
+		}
+	)
+	label.Name = "Text"
+	return frame
+end
+
+local function storyProp(
+	parent: Instance,
+	id: string,
+	pos: Vector3,
+	size: Vector3,
+	color: Color3,
+	action: string,
+	object: string,
+	hold: number?
+)
+	local p = Kit.part({
+		Name = id,
+		Size = size,
+		CFrame = CFrame.new(pos),
+		Color = color,
+		Material = Enum.Material.Metal,
+		Parent = parent,
+		Tags = { "StoryProp" },
+	})
+	p:SetAttribute("PropId", id)
+	Kit.prompt(p, action, object, hold or 0.6, 10)
+	return p
+end
+
+local function door(parent: Instance, propertyIds: { string }, pos: Vector3, label: string)
+	local m = Kit.model("Entrance_" .. label, parent, true)
+	Kit.part({
+		Name = "Frame",
+		Size = Vector3.new(10, 12, 2),
+		CFrame = CFrame.new(pos + Vector3.new(0, 6.8, 0)),
+		Color = Color3.fromRGB(230, 225, 215),
+		Material = Enum.Material.Marble,
+		Parent = m,
+	})
+	local d = Kit.part({
+		Name = "Door",
+		Size = Vector3.new(6, 9, 0.6),
+		CFrame = CFrame.new(pos + Vector3.new(0, 5.3, -1.2)),
+		Color = Color3.fromRGB(60, 45, 35),
+		Material = Enum.Material.Wood,
+		Parent = m,
+		Tags = { "PropertyDoor" },
+	})
+	d:SetAttribute("Properties", table.concat(propertyIds, ","))
+	Kit.prompt(d, "Enter home", label, 0, 10)
+	local sign = Kit.part({
+		Name = "Plaque",
+		Size = Vector3.new(9, 2, 0.4),
+		CFrame = CFrame.new(pos + Vector3.new(0, 13.8, -1.2)),
+		Color = Color3.fromRGB(20, 22, 30),
+		Parent = m,
+	})
+	Kit.sign(
+		sign,
+		label,
+		{
+			color = Color3.fromRGB(255, 220, 150),
+			background = Color3.fromRGB(20, 22, 30),
+			font = Enum.Font.Garamond,
+		}
+	)
+end
+
+function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: Folder }, _districts)
+	local L = locations
+	local function f(locId: string): Instance
+		return folders[DistrictsConfig.Locations[locId].district]
+	end
+
+	--------------------------------------------------------------- SKYLINE SPIRE
+	do
+		local p = L.spire_lobby
+		local m = Kit.model("SkylineSpire", f("spire_lobby"))
+		m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent -- visible from anywhere: it's the city's compass
+		m.LevelOfDetail = Enum.ModelLevelOfDetail.StreamingMesh
+		local h = 420
+		Kit.part({
+			Name = "Plinth",
+			Size = Vector3.new(80, 3, 80),
+			CFrame = CFrame.new(p + Vector3.new(0, 1.5, 0)),
+			Color = Color3.fromRGB(200, 200, 205),
+			Material = Enum.Material.Marble,
+			Parent = m,
+		})
+		local tower = Kit.part({
+			Name = "Shaft",
+			Size = Vector3.new(54, h, 54),
+			CFrame = CFrame.new(p + Vector3.new(0, 3 + h / 2, 0)),
+			Color = Color3.fromRGB(30, 38, 52),
+			Material = Enum.Material.Glass,
+			Reflectance = 0.25,
+			Parent = m,
+		})
+		for i = 1, 10 do
+			Kit.part({
+				Name = "Ring",
+				Size = Vector3.new(56, 1.2, 56),
+				CFrame = tower.CFrame * CFrame.new(0, -h / 2 + i * (h / 11), 0),
+				Color = Color3.fromRGB(70, 200, 230),
+				Material = Enum.Material.Neon,
+				CanCollide = false,
+				Parent = m,
+				Tags = { "SpireRing" },
+			})
+		end
+		Kit.part({
+			Name = "Roof",
+			Size = Vector3.new(60, 4, 60),
+			CFrame = CFrame.new(p + Vector3.new(0, 3 + h + 2, 0)),
+			Color = Color3.fromRGB(40, 44, 52),
+			Material = Enum.Material.Metal,
+			Parent = m,
+		})
+		local crown = Kit.part({
+			Name = "Crown",
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 18,
+			CFrame = CFrame.new(p + Vector3.new(0, 3 + h + 16, 0)),
+			Color = Color3.fromRGB(60, 70, 80),
+			Material = Enum.Material.Glass,
+			Transparency = 0.2,
+			Parent = m,
+			Tags = { "SpireCrown" },
+		})
+		Kit.light(crown, Color3.fromRGB(90, 230, 255), 60, 0)
+		L.spire_roof = p + Vector3.new(0, 3 + h + 4, 0)
+		-- Lobby doors and elevators
+		Kit.part({
+			Name = "Lobby",
+			Size = Vector3.new(24, 14, 1),
+			CFrame = CFrame.new(p + Vector3.new(0, 10, -27.6)),
+			Color = Color3.fromRGB(190, 220, 240),
+			Material = Enum.Material.Glass,
+			Transparency = 0.4,
+			Parent = m,
+		})
+		local elevator = Kit.part({
+			Name = "Elevator",
+			Size = Vector3.new(8, 12, 1),
+			CFrame = CFrame.new(p + Vector3.new(16, 9, -28)),
+			Color = Color3.fromRGB(200, 170, 90),
+			Material = Enum.Material.Foil,
+			Parent = m,
+			Tags = { "SpireElevator" },
+		})
+		Kit.prompt(elevator, "Ride elevator", "Skyline Spire", 0.4, 10)
+		local penthouse = Kit.part({
+			Name = "PenthouseLift",
+			Size = Vector3.new(8, 12, 1),
+			CFrame = CFrame.new(p + Vector3.new(-16, 9, -28)),
+			Color = Color3.fromRGB(240, 240, 250),
+			Material = Enum.Material.Foil,
+			Parent = m,
+			Tags = { "PropertyDoor" },
+		})
+		penthouse:SetAttribute("Properties", "spire_penthouse")
+		Kit.prompt(penthouse, "Private elevator", "Skyline Penthouse", 0, 10)
+		storyProp(
+			m,
+			"clue_spire_plaque",
+			p + Vector3.new(0, 5, -41),
+			Vector3.new(8, 5, 1),
+			Color3.fromRGB(170, 140, 80),
+			"Read plaque",
+			"Spire dedication"
+		)
+		screen(m, CFrame.new(p + Vector3.new(0, 60, -27.8)), Vector3.new(44, 24, 0.8), "NewsScreen")
+		-- Rooftop exit back down
+		local down = Kit.part({
+			Name = "RoofElevator",
+			Size = Vector3.new(8, 10, 8),
+			CFrame = CFrame.new(L.spire_roof + Vector3.new(20, 5, 20)),
+			Color = Color3.fromRGB(200, 170, 90),
+			Material = Enum.Material.Foil,
+			Parent = m,
+			Tags = { "SpireElevatorDown" },
+		})
+		Kit.prompt(down, "Ride down", "Lobby", 0.4, 10)
+	end
+
+	--------------------------------------------------------------- PORT LUMEN
+	do
+		local p = L.ferry_dock
+		local m, body = building(
+			f("ferry_dock"),
+			"FerryTerminal",
+			p,
+			Vector3.new(70, 22, 40),
+			Color3.fromRGB(220, 220, 215),
+			Enum.Material.Concrete,
+			"FERRY TERMINAL"
+		)
+		local spawn = Instance.new("SpawnLocation")
+		spawn.Name = "ArrivalSpawn"
+		spawn.Anchored = true
+		spawn.Size = Vector3.new(16, 1, 16)
+		spawn.CFrame = CFrame.new(p + Vector3.new(0, 1, -34))
+		spawn.Transparency = 1
+		spawn.CanCollide = false
+		spawn.Duration = 0
+		spawn.Parent = m
+		screen(m, body.CFrame * CFrame.new(0, 4, -20.6), Vector3.new(30, 12, 0.6), "NewsScreen")
+		-- The Last Ferry, moored
+		local ferry = Kit.model("Ferry", m, true)
+		Kit.part({
+			Name = "Hull",
+			Size = Vector3.new(30, 10, 80),
+			CFrame = CFrame.new(p + Vector3.new(-80, 2, 0)),
+			Color = Color3.fromRGB(240, 240, 240),
+			Material = Enum.Material.Metal,
+			Parent = ferry,
+		})
+		Kit.part({
+			Name = "Stripe",
+			Size = Vector3.new(30.4, 2, 80.4),
+			CFrame = CFrame.new(p + Vector3.new(-80, 4, 0)),
+			Color = Color3.fromRGB(180, 50, 50),
+			Parent = ferry,
+		})
+		Kit.part({
+			Name = "Cabin",
+			Size = Vector3.new(22, 10, 40),
+			CFrame = CFrame.new(p + Vector3.new(-80, 12, 4)),
+			Color = Color3.fromRGB(230, 230, 235),
+			Parent = ferry,
+		})
+		Kit.part({
+			Name = "Gangway",
+			Size = Vector3.new(30, 1, 8),
+			CFrame = CFrame.new(p + Vector3.new(-50, 1, 0)),
+			Color = Color3.fromRGB(120, 120, 125),
+			Material = Enum.Material.DiamondPlate,
+			Parent = ferry,
+		})
+	end
+	building(
+		f("dock_office"),
+		"DockOffice",
+		L.dock_office,
+		Vector3.new(30, 14, 24),
+		Color3.fromRGB(60, 90, 120),
+		Enum.Material.WoodPlanks,
+		"DOCK OFFICE"
+	)
+	do
+		local p = L.marina
+		local m = Kit.model("Marina", f("marina"), true)
+		for i = -2, 2 do
+			Kit.part({
+				Name = "Jetty",
+				Size = Vector3.new(8, 1, 70),
+				CFrame = CFrame.new(p + Vector3.new(-120 + i * 26, 0.5, 0)),
+				Color = Color3.fromRGB(140, 110, 80),
+				Material = Enum.Material.WoodPlanks,
+				Parent = m,
+			})
+		end
+		local pad = Kit.part({
+			Name = "BoatPad",
+			Size = Vector3.new(12, 0.2, 12),
+			CFrame = CFrame.new(p + Vector3.new(-170, -1, 0)),
+			Transparency = 1,
+			CanCollide = false,
+			Parent = m,
+			Tags = { "BoatSpawn" },
+		})
+		pad:SetAttribute("Marina", "port")
+		building(
+			m,
+			"MarinaClub",
+			p,
+			Vector3.new(36, 14, 26),
+			Color3.fromRGB(240, 240, 235),
+			Enum.Material.WoodPlanks,
+			"LUMEN MARINA"
+		)
+	end
+	do
+		local p = L.airstrip
+		local m = Kit.model("Airstrip", f("airstrip"), true)
+		Kit.part({
+			Name = "Runway",
+			Size = Vector3.new(40, 0.4, 300),
+			CFrame = CFrame.new(p + Vector3.new(0, 0.3, 0)),
+			Color = Color3.fromRGB(50, 52, 56),
+			Material = Enum.Material.Asphalt,
+			Parent = m,
+		})
+		local tower = Kit.part({
+			Name = "ControlTower",
+			Size = Vector3.new(10, 28, 10),
+			CFrame = CFrame.new(p + Vector3.new(60, 14, -120)),
+			Color = Color3.fromRGB(200, 200, 200),
+			Parent = m,
+		})
+		Kit.part({
+			Name = "Cab",
+			Size = Vector3.new(14, 6, 14),
+			CFrame = tower.CFrame * CFrame.new(0, 17, 0),
+			Color = Color3.fromRGB(100, 160, 200),
+			Material = Enum.Material.Glass,
+			Parent = m,
+		})
+	end
+
+	--------------------------------------------------------------- THE GRID
+	do
+		local m, body = building(
+			f("wire_newsroom"),
+			"HalcyonWire",
+			L.wire_newsroom,
+			Vector3.new(50, 60, 44),
+			Color3.fromRGB(200, 60, 80),
+			Enum.Material.Brick,
+			"HALCYON WIRE"
+		)
+		screen(m, body.CFrame * CFrame.new(0, 6, -22.6), Vector3.new(40, 20, 0.6), "NewsScreen")
+	end
+	do
+		local m = building(
+			f("city_hall"),
+			"CityHall",
+			L.city_hall,
+			Vector3.new(70, 30, 50),
+			Color3.fromRGB(235, 230, 215),
+			Enum.Material.Marble,
+			"CITY HALL"
+		)
+		for i = -3, 3 do
+			Kit.part({
+				Name = "Column",
+				Shape = Enum.PartType.Cylinder,
+				Size = Vector3.new(28, 3, 3),
+				CFrame = CFrame.new(L.city_hall + Vector3.new(i * 9, 14.8, -27))
+					* CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(245, 242, 235),
+				Material = Enum.Material.Marble,
+				Parent = m,
+			})
+		end
+		storyProp(
+			m,
+			"clue_cityhall_archive",
+			L.city_hall + Vector3.new(30, 3, -30),
+			Vector3.new(4, 5, 3),
+			Color3.fromRGB(90, 70, 50),
+			"Search archive",
+			"Old city records",
+			1.2
+		)
+		local board = Kit.part({
+			Name = "Leaderboard",
+			Size = Vector3.new(26, 18, 1),
+			CFrame = CFrame.new(L.city_hall + Vector3.new(-50, 10, -20)) * CFrame.Angles(0, math.rad(20), 0),
+			Color = Color3.fromRGB(14, 16, 24),
+			Parent = m,
+			Tags = { "LeaderboardBoard" },
+		})
+		Kit.sign(
+			board,
+			"TOP EARNERS",
+			{ color = Color3.fromRGB(255, 210, 90), background = Color3.fromRGB(14, 16, 24), ppu = 12 }
+		).Name =
+			"Text"
+	end
+	for i, offset in { Vector3.new(-60, 0, 60), Vector3.new(60, 0, -60) } do
+		local frame = screen(
+			f("spire_lobby"),
+			CFrame.new(L.spire_lobby + offset + Vector3.new(0, 30, 0))
+				* CFrame.Angles(0, math.rad(45 + i * 90), 0),
+			Vector3.new(30, 16, 0.8),
+			"AdBoard"
+		)
+		frame.Name = "AdBoard"
+	end
+
+	--------------------------------------------------------------- BAZAAR MILE
+	building(
+		f("courier_hub"),
+		"SwiftBoxHub",
+		L.courier_hub,
+		Vector3.new(60, 18, 44),
+		Color3.fromRGB(255, 140, 30),
+		Enum.Material.Metal,
+		"SWIFTBOX COURIERS"
+	)
+	do
+		local m = building(
+			f("dealership"),
+			"BaylineMotors",
+			L.dealership,
+			Vector3.new(70, 16, 50),
+			Color3.fromRGB(230, 235, 240),
+			Enum.Material.Glass,
+			"BAYLINE MOTORS"
+		)
+		local kiosk = Kit.part({
+			Name = "Kiosk",
+			Size = Vector3.new(4, 5, 3),
+			CFrame = CFrame.new(L.dealership + Vector3.new(0, 3.3, -32)),
+			Color = Color3.fromRGB(30, 34, 44),
+			Parent = m,
+			Tags = { "DealershipKiosk" },
+		})
+		Kit.prompt(kiosk, "Browse cars", "Bayline Motors", 0, 10)
+		for i = -1, 1 do
+			local turntable = Kit.part({
+				Name = "Turntable",
+				Shape = Enum.PartType.Cylinder,
+				Size = Vector3.new(1, 18, 18),
+				CFrame = CFrame.new(L.dealership + Vector3.new(i * 22, 1.3, -44))
+					* CFrame.Angles(0, 0, math.rad(90)),
+				Color = Color3.fromRGB(200, 200, 210),
+				Material = Enum.Material.Metal,
+				Parent = m,
+				Tags = { "Spinner", "ShowroomPad" },
+			})
+			turntable:SetAttribute("Slot", i + 2)
+		end
+	end
+	building(
+		f("outfitter"),
+		"Threadline",
+		L.outfitter,
+		Vector3.new(50, 18, 40),
+		Color3.fromRGB(120, 170, 150),
+		Enum.Material.Brick,
+		"THREADLINE OUTFITTERS"
+	)
+	screen(
+		f("outfitter"),
+		CFrame.new(L.outfitter + Vector3.new(0, 36, 0)) * CFrame.Angles(0, math.rad(180), 0),
+		Vector3.new(30, 14, 0.8),
+		"AdBoard"
+	)
+
+	--------------------------------------------------------------- MAPLE ROW
+	do
+		local m = building(
+			f("maple_cafe"),
+			"PorchlightCafe",
+			L.maple_cafe,
+			Vector3.new(40, 14, 32),
+			Color3.fromRGB(240, 180, 80),
+			Enum.Material.WoodPlanks,
+			"THE PORCHLIGHT CAFÉ"
+		)
+		for i, station in { "Espresso", "Milk", "Syrup", "Ice", "Cup" } do
+			local s = Kit.part({
+				Name = station,
+				Size = Vector3.new(4, 4, 3),
+				CFrame = CFrame.new(L.maple_cafe + Vector3.new(-12 + i * 4.5, 2.8, -20)),
+				Color = Color3.fromRGB(80 + i * 25, 60, 50),
+				Material = Enum.Material.Metal,
+				Parent = m,
+				Tags = { "JobStation" },
+			})
+			s:SetAttribute("Station", station)
+			s:SetAttribute("Job", "barista")
+			Kit.prompt(s, station, "Café station", 0, 8)
+		end
+	end
+	do
+		local m = Kit.model("MapleCommons", f("maple_park"), true)
+		Kit.part({
+			Name = "Lawn",
+			Size = Vector3.new(84, 0.4, 84),
+			CFrame = CFrame.new(L.maple_park + Vector3.new(0, 1, 0)),
+			Color = Color3.fromRGB(90, 150, 80),
+			Material = Enum.Material.Grass,
+			Parent = m,
+		})
+		local tower = Kit.part({
+			Name = "WaterTower",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(14, 16, 16),
+			CFrame = CFrame.new(L.maple_park + Vector3.new(26, 26, 26)),
+			Color = Color3.fromRGB(180, 200, 210),
+			Material = Enum.Material.Metal,
+			Parent = m,
+		})
+		Kit.part({
+			Name = "Legs",
+			Size = Vector3.new(2, 20, 2),
+			CFrame = tower.CFrame * CFrame.new(0, -12, 0),
+			Color = Color3.fromRGB(120, 120, 125),
+			Parent = m,
+		})
+		Kit.part({
+			Name = "Bandstand",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(2, 30, 30),
+			CFrame = CFrame.new(L.maple_park + Vector3.new(-14, 2, -10)) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(240, 235, 225),
+			Material = Enum.Material.WoodPlanks,
+			Parent = m,
+		})
+	end
+	do
+		local m = building(
+			f("hospital"),
+			"BaysideHospital",
+			L.hospital,
+			Vector3.new(66, 40, 48),
+			Color3.fromRGB(240, 245, 250),
+			Enum.Material.Concrete,
+			"BAYSIDE HOSPITAL"
+		)
+		Kit.part({
+			Name = "Cross",
+			Size = Vector3.new(10, 3, 0.5),
+			CFrame = CFrame.new(L.hospital + Vector3.new(0, 34, -24.4)),
+			Color = Color3.fromRGB(220, 40, 40),
+			Material = Enum.Material.Neon,
+			Parent = m,
+		})
+		Kit.part({
+			Name = "Cross2",
+			Size = Vector3.new(3, 10, 0.5),
+			CFrame = CFrame.new(L.hospital + Vector3.new(0, 34, -24.4)),
+			Color = Color3.fromRGB(220, 40, 40),
+			Material = Enum.Material.Neon,
+			Parent = m,
+		})
+	end
+
+	--------------------------------------------------------------- CRESTVIEW
+	do
+		local p = L.ashgrove_gate
+		local m = Kit.model("AshgroveEstate", f("ashgrove_gate"), true)
+		for i = -1, 1, 2 do
+			local pillar = Kit.part({
+				Name = "GatePillar",
+				Size = Vector3.new(5, 18, 5),
+				CFrame = CFrame.new(p + Vector3.new(i * 14, 9.8, -40)),
+				Color = Color3.fromRGB(230, 225, 210),
+				Material = Enum.Material.Marble,
+				Parent = m,
+			})
+			Kit.part({
+				Name = "Lion",
+				Size = Vector3.new(4, 4, 6),
+				CFrame = pillar.CFrame * CFrame.new(0, 11, 0),
+				Color = Color3.fromRGB(200, 170, 90),
+				Material = Enum.Material.Foil,
+				Parent = m,
+			})
+		end
+		Kit.part({
+			Name = "Gate",
+			Size = Vector3.new(23, 14, 0.6),
+			CFrame = CFrame.new(p + Vector3.new(0, 7.8, -40)),
+			Color = Color3.fromRGB(30, 30, 34),
+			Material = Enum.Material.Metal,
+			Transparency = 0.2,
+			Parent = m,
+		})
+		local house = Kit.part({
+			Name = "Manor",
+			Size = Vector3.new(90, 34, 50),
+			CFrame = CFrame.new(p + Vector3.new(0, 17.8, 20)),
+			Color = Color3.fromRGB(240, 236, 225),
+			Material = Enum.Material.Marble,
+			Parent = m,
+		})
+		Kit.part({
+			Name = "ManorRoof",
+			Size = Vector3.new(94, 3, 54),
+			CFrame = house.CFrame * CFrame.new(0, 18.5, 0),
+			Color = Color3.fromRGB(50, 56, 64),
+			Material = Enum.Material.Slate,
+			Parent = m,
+		})
+		local entry = Kit.part({
+			Name = "EstateDoor",
+			Size = Vector3.new(10, 14, 0.6),
+			CFrame = CFrame.new(p + Vector3.new(0, 7.8, -5.4)),
+			Color = Color3.fromRGB(70, 50, 35),
+			Material = Enum.Material.Wood,
+			Parent = m,
+			Tags = { "PropertyDoor" },
+		})
+		entry:SetAttribute("Properties", "ashgrove_estate")
+		Kit.prompt(entry, "Enter estate", "The Ashgrove Estate", 0, 10)
+	end
+	do
+		local m = Kit.model("CrestLookout", f("crest_lookout"), true)
+		Kit.part({
+			Name = "Platform",
+			Size = Vector3.new(30, 1, 30),
+			CFrame = CFrame.new(L.crest_lookout + Vector3.new(0, 1.3, 0)),
+			Color = Color3.fromRGB(180, 170, 150),
+			Material = Enum.Material.Cobblestone,
+			Parent = m,
+		})
+		local scope = Kit.part({
+			Name = "Telescope",
+			Size = Vector3.new(1.5, 1.5, 5),
+			CFrame = CFrame.new(L.crest_lookout + Vector3.new(0, 5, -8)) * CFrame.Angles(math.rad(15), 0, 0),
+			Color = Color3.fromRGB(200, 170, 90),
+			Material = Enum.Material.Foil,
+			Parent = m,
+			Tags = { "Telescope" },
+		})
+		Kit.prompt(scope, "Look through", "Telescope", 0, 8)
+	end
+
+	--------------------------------------------------------------- IRONWORKS
+	do
+		local m = building(
+			f("fire_hq"),
+			"Station9",
+			L.fire_hq,
+			Vector3.new(56, 22, 44),
+			Color3.fromRGB(170, 40, 35),
+			Enum.Material.Brick,
+			"STATION 9"
+		)
+		Kit.part({
+			Name = "Bell",
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 3,
+			CFrame = CFrame.new(L.fire_hq + Vector3.new(20, 26, -23)),
+			Color = Color3.fromRGB(200, 170, 70),
+			Material = Enum.Material.Foil,
+			Parent = m,
+		})
+	end
+	do
+		local m = building(
+			f("mechanic_bay"),
+			"RustbeltGarage",
+			L.mechanic_bay,
+			Vector3.new(56, 18, 44),
+			Color3.fromRGB(80, 80, 88),
+			Enum.Material.CorrodedMetal,
+			"RUSTBELT GARAGE"
+		)
+		local bay = Kit.part({
+			Name = "PaintBooth",
+			Size = Vector3.new(16, 0.4, 16),
+			CFrame = CFrame.new(L.mechanic_bay + Vector3.new(0, 1, -36)),
+			Color = Color3.fromRGB(240, 200, 60),
+			Material = Enum.Material.Neon,
+			Transparency = 0.5,
+			Parent = m,
+			Tags = { "PaintBooth" },
+		})
+		Kit.prompt(bay, "Paint & plates", "Rustbelt Garage", 0, 14)
+	end
+	do
+		local p = L.foundry
+		local m = building(
+			f("foundry"),
+			"ValeFoundry",
+			p,
+			Vector3.new(80, 34, 56),
+			Color3.fromRGB(120, 70, 55),
+			Enum.Material.Brick,
+			"VALE FOUNDRY"
+		)
+		Kit.part({
+			Name = "Chimney",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(90, 10, 10),
+			CFrame = CFrame.new(p + Vector3.new(30, 45, 20)) * CFrame.Angles(0, 0, math.rad(90)),
+			Color = Color3.fromRGB(110, 60, 50),
+			Material = Enum.Material.Brick,
+			Parent = m,
+		})
+		local hatchPos = L.undercity_gate
+		storyProp(
+			m,
+			"undercity_hatch",
+			hatchPos + Vector3.new(0, 1.2, 0),
+			Vector3.new(8, 0.6, 8),
+			Color3.fromRGB(70, 80, 70),
+			"Open hatch",
+			"Sealed Maintenance Hatch",
+			1.5
+		)
+	end
+
+	--------------------------------------------------------------- UNDERCITY
+	do
+		local p = L.ledger_vault
+		local m = Kit.model("LumenVault", f("ledger_vault"))
+		Kit.part({
+			Name = "VaultDoor",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(2, 26, 26),
+			CFrame = CFrame.new(p + Vector3.new(0, 14, 100)) * CFrame.Angles(0, math.rad(90), 0),
+			Color = Color3.fromRGB(150, 140, 110),
+			Material = Enum.Material.DiamondPlate,
+			Parent = m,
+		})
+		storyProp(
+			m,
+			"ledger_book",
+			p + Vector3.new(0, 3, 70),
+			Vector3.new(3, 0.6, 2),
+			Color3.fromRGB(110, 40, 30),
+			"Read the Ledger",
+			"The Lumen Ledger",
+			2
+		)
+		Kit.part({
+			Name = "Lectern",
+			Size = Vector3.new(4, 2.6, 3),
+			CFrame = CFrame.new(p + Vector3.new(0, 1.3, 70)),
+			Color = Color3.fromRGB(70, 50, 35),
+			Material = Enum.Material.Wood,
+			Parent = m,
+		})
+		local exit = Kit.part({
+			Name = "Ladder",
+			Size = Vector3.new(4, 30, 1),
+			CFrame = CFrame.new(p + Vector3.new(-100, 15, 0)),
+			Color = Color3.fromRGB(90, 90, 95),
+			Material = Enum.Material.Metal,
+			Parent = m,
+			Tags = { "UndercityExit" },
+		})
+		Kit.prompt(exit, "Climb up", "To Ironworks", 0.5, 10)
+		L.undercity_arrival = p + Vector3.new(-80, 2, 0)
+	end
+
+	--------------------------------------------------------------- CORAL COAST
+	do
+		local m, body = building(
+			f("resort"),
+			"AzureCrown",
+			L.resort,
+			Vector3.new(90, 46, 50),
+			Color3.fromRGB(250, 245, 235),
+			Enum.Material.Concrete,
+			"AZURE CROWN RESORT"
+		)
+		Kit.part({
+			Name = "CrownLights",
+			Size = Vector3.new(92, 2, 52),
+			CFrame = body.CFrame * CFrame.new(0, 24, 0),
+			Color = Color3.fromRGB(255, 200, 120),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+			Parent = m,
+			Tags = { "NightLight" },
+		})
+	end
+	do
+		local m = Kit.model("Boardwalk", f("boardwalk"), true)
+		for i = 0, 3 do
+			local stall = Kit.part({
+				Name = "Stall",
+				Size = Vector3.new(12, 9, 10),
+				CFrame = CFrame.new(L.boardwalk + Vector3.new(-40 + i * 26, 4.5, 0)),
+				Color = Color3.fromRGB(255, 160 - i * 20, 120 + i * 20),
+				Material = Enum.Material.WoodPlanks,
+				Parent = m,
+			})
+			Kit.sign(
+				stall,
+				({ "ICE CREAM", "TACOS", "SURF RENTAL", "LEMONADE" })[i + 1],
+				{ face = Enum.NormalId.Front, color = Color3.new(1, 1, 1), font = Enum.Font.FredokaOne }
+			)
+		end
+		local pad = Kit.part({
+			Name = "BoatPad",
+			Size = Vector3.new(12, 0.2, 12),
+			CFrame = CFrame.new(L.boardwalk + Vector3.new(0, -1, 200)),
+			Transparency = 1,
+			CanCollide = false,
+			Parent = m,
+			Tags = { "BoatSpawn" },
+		})
+		pad:SetAttribute("Marina", "coral")
+	end
+
+	--------------------------------------------------------------- NEON PIER
+	do
+		local p = L.arcade
+		local m, body = building(
+			f("arcade"),
+			"PixelPalace",
+			p + Vector3.new(0, 2, 0),
+			Vector3.new(50, 20, 40),
+			Color3.fromRGB(40, 20, 60),
+			Enum.Material.SmoothPlastic,
+			"PIXEL PALACE"
+		)
+		Kit.part({
+			Name = "NeonTrim",
+			Size = Vector3.new(51, 1, 41),
+			CFrame = body.CFrame * CFrame.new(0, 10, 0),
+			Color = Color3.fromRGB(255, 60, 160),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+			Parent = m,
+			Tags = { "NightLight" },
+		})
+		storyProp(
+			m,
+			"clue_arcade_poster",
+			p + Vector3.new(-18, 9, -21),
+			Vector3.new(6, 8, 0.4),
+			Color3.fromRGB(200, 180, 140),
+			"Examine poster",
+			"Faded poster"
+		)
+		storyProp(
+			m,
+			"arcade_cabinet",
+			p + Vector3.new(12, 6, -24),
+			Vector3.new(4, 7, 3),
+			Color3.fromRGB(60, 220, 255),
+			"Play Foundry Run",
+			"Arcade cabinet",
+			3
+		)
+	end
+	do
+		local p = L.ferris + Vector3.new(0, 2, 0)
+		local m = Kit.model("HaloWheel", f("ferris"))
+		m.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+		Kit.part({
+			Name = "Support",
+			Size = Vector3.new(4, 70, 4),
+			CFrame = CFrame.new(p + Vector3.new(0, 35, 8)),
+			Color = Color3.fromRGB(220, 220, 230),
+			Material = Enum.Material.Metal,
+			Parent = m,
+		})
+		local hub = Kit.part({
+			Name = "Hub",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(4, 8, 8),
+			CFrame = CFrame.new(p + Vector3.new(0, 70, 0)) * CFrame.Angles(0, math.rad(90), 0),
+			Color = Color3.fromRGB(255, 255, 255),
+			Parent = m,
+			Tags = { "Spinner" },
+		})
+		hub:SetAttribute("SpinAxis", "Z")
+		hub:SetAttribute("SpinSpeed", 0.15)
+		for i = 0, 11 do
+			local a = i * math.pi * 2 / 12
+			Kit.part({
+				Name = "Car",
+				Size = Vector3.new(6, 6, 6),
+				CFrame = CFrame.new(p + Vector3.new(math.cos(a) * 56, 70 + math.sin(a) * 56, 0)),
+				Color = Color3.fromHSV(i / 12, 0.7, 1),
+				Material = Enum.Material.Neon,
+				CanCollide = false,
+				Parent = hub,
+				Tags = { "NightLight" },
+			})
+		end
+	end
+	do
+		local p = L.vip_lounge + Vector3.new(0, 2, 0)
+		local m = building(
+			f("vip_lounge"),
+			"VelvetLounge",
+			p,
+			Vector3.new(36, 16, 30),
+			Color3.fromRGB(70, 20, 40),
+			Enum.Material.Fabric,
+			"VELVET LOUNGE"
+		)
+		local vipDoor = Kit.part({
+			Name = "VipDoor",
+			Size = Vector3.new(6, 10, 0.6),
+			CFrame = CFrame.new(p + Vector3.new(0, 5.8, -15.4)),
+			Color = Color3.fromRGB(200, 160, 60),
+			Material = Enum.Material.Foil,
+			Parent = m,
+			Tags = { "VipDoor" },
+		})
+		Kit.prompt(vipDoor, "Enter", "Velvet Lounge (VIP & Insider)", 0, 10)
+		L.vip_inside = p + Vector3.new(0, 3, 0)
+	end
+	do
+		local p = L.stage + Vector3.new(0, 2, 0)
+		local m = Kit.model("TidelineStage", f("stage"), true)
+		Kit.part({
+			Name = "Stage",
+			Size = Vector3.new(50, 4, 26),
+			CFrame = CFrame.new(p + Vector3.new(0, 2, 0)),
+			Color = Color3.fromRGB(30, 30, 36),
+			Parent = m,
+			Tags = { "DanceFloor" },
+		})
+		Kit.part({
+			Name = "Truss",
+			Size = Vector3.new(54, 2, 2),
+			CFrame = CFrame.new(p + Vector3.new(0, 22, 12)),
+			Color = Color3.fromRGB(80, 80, 90),
+			Material = Enum.Material.Metal,
+			Parent = m,
+		})
+		for i = -2, 2 do
+			local spot = Kit.part({
+				Name = "Spot",
+				Size = Vector3.new(2, 2, 2),
+				CFrame = CFrame.new(p + Vector3.new(i * 10, 21, 12)),
+				Color = Color3.fromHSV((i + 2) / 5, 0.8, 1),
+				Material = Enum.Material.Neon,
+				Parent = m,
+				Tags = { "NightLight" },
+			})
+			Kit.light(spot, spot.Color, 30, 0, "SpotLight").Name = "StageLight"
+		end
+		screen(
+			m,
+			CFrame.new(p + Vector3.new(0, 18, 14)) * CFrame.Angles(0, math.rad(180), 0),
+			Vector3.new(36, 14, 0.6),
+			"NewsScreen"
+		)
+	end
+
+	--------------------------------------------------------------- PROPERTY ENTRANCES
+	door(f("door_ferry_loft"), { "ferry_loft" }, L.door_ferry_loft, "Ferry Loft")
+	door(f("door_maple_cottage"), { "maple_cottage" }, L.door_maple_cottage, "Maple Row Cottages")
+	door(f("door_bazaar_flat"), { "bazaar_flat" }, L.door_bazaar_flat, "Skylight Flats")
+	door(f("door_coral_bungalow"), { "coral_bungalow" }, L.door_coral_bungalow, "Beach Bungalows")
+	door(f("door_grid_condo"), { "grid_condo" }, L.door_grid_condo, "Glass Condos")
+	door(f("door_crest_villa"), { "crest_villa" }, L.door_crest_villa, "Crestview Villas")
+	door(f("door_sea_villa"), { "sea_villa" }, L.door_sea_villa, "Seaside Villa")
+
+	--------------------------------------------------------------- SPONSOR SLOTS
+	-- Empty frames for official Roblox ad units, if the owner enables them (docs/MONETIZATION.md).
+	for _, locId in { "courier_hub", "boardwalk", "arcade" } do
+		Kit.part({
+			Name = "SponsorSlot",
+			Size = Vector3.new(16, 9, 0.6),
+			CFrame = CFrame.new(L[locId] + Vector3.new(30, 12, -30)),
+			Color = Color3.fromRGB(20, 20, 24),
+			Parent = f(locId),
+			Tags = { "SponsorSlot" },
+		})
+	end
+end
+
+return Landmarks
