@@ -10,6 +10,8 @@ local State = {
 	district = nil :: string?,
 	event = nil :: any,
 	prosperity = {} :: { [string]: number },
+	cup = {} :: { any },
+	season = nil :: any,
 	news = {} :: { any },
 	Changed = Signal.new(),
 	Notify = Signal.new(),
@@ -40,6 +42,13 @@ function State.start()
 	end)
 	Net.on("Prosperity", function(values)
 		State.prosperity = values
+	end)
+	Net.on("Cup", function(standings)
+		State.cup = standings
+	end)
+	Net.on("Season", function(season)
+		State.season = season
+		State.Notify:Fire({ kind = "event", title = season.name, text = season.description })
 	end)
 	Net.on("NewsFeed", function(feed)
 		State.news = feed

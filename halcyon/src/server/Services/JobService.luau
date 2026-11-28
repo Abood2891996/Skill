@@ -12,6 +12,11 @@ local Progression = require(Shared.Domain.Progression)
 local JobsConfig = require(Shared.Config.Jobs)
 local Kit = require(script.Parent.Parent.World.Kit)
 local Telemetry = require(script.Parent.Telemetry)
+local Riders = require(Shared.Config.Story.Riders)
+
+local MENTOR_LEVEL = 15
+local NEWCOMER_LEVEL = 8
+local MENTOR_TITLE_AT = 10
 
 local JobService = {}
 local S: any
@@ -23,6 +28,9 @@ type Shift = {
 	marker: BasePart?,
 	helpers: { [Player]: boolean },
 	nextAt: number,
+	rider: any?, -- taxi: the rider in the car this task
+	tip: number?,
+	answered: boolean?,
 }
 local shifts: { [Player]: Shift } = {}
 
@@ -145,6 +153,8 @@ local function finishTask(player: Player)
 		event = S.Events.jobMultiplier(shift.jobId),
 		vip = S.Monetization.hasPerk(player, "job_pay_10"),
 		helpers = helpers,
+		tip = shift.tip,
+		crew = S.Crews.crewmateNearby(player, 200),
 	})
 	record.xp += xp
 	record.tasks += 1
@@ -163,6 +173,46 @@ local function finishTask(player: Player)
 		Telemetry.onboarding(player, "first_job")
 	end
 	S.Quests.event(player, { type = "job", job = shift.jobId })
+	S.Cup.add(player, "job")
+	-- Mentoring: a veteran (level 15+) helping a newcomer (under level 8) on a co-op job
+	-- earns reputation; the newcomer learns faster (+25% XP).
+	local ownerLevel = S.Economy.level(player)
+	for helper in shift.helpers do
+		if helper ~= player and helper.Parent and S.Data.get(helper) then
+			local helperLevel = S.Economy.level(helper)
+			local mentor, newcomer = nil, nil
+			if helperLevel >= MENTOR_LEVEL and ownerLevel < NEWCOMER_LEVEL then
+				mentor, newcomer = helper, player
+			elseif ownerLevel >= MENTOR_LEVEL and helperLevel < NEWCOMER_LEVEL then
+				mentor, newcomer = player, helper
+			end
+			if mentor and newcomer then
+				local md = S.Data.get(mentor).data
+				md.stats.mentorAssists += 1
+				S.Economy.addRep(mentor, 5)
+				S.Economy.addXp(newcomer, math.floor(xp * 0.25))
+				S.State.notify(
+					mentor,
+					{
+						kind = "social",
+						title = "Mentor bonus",
+						text = "You showed " .. newcomer.DisplayName .. " the ropes. +5 reputation",
+					}
+				)
+				S.State.notify(
+					newcomer,
+					{
+						kind = "social",
+						title = "Learning fast",
+						text = mentor.DisplayName .. " is mentoring you. +25% XP",
+					}
+				)
+				if md.stats.mentorAssists == MENTOR_TITLE_AT then
+					S.Economy.applyReward(mentor, { title = "title_mentor" }, "quest")
+				end
+			end
+		end
+	end
 	-- Helpers get a share for co-op jobs (full XP, half pay) - rewards teamwork.
 	for helper in shift.helpers do
 		if helper ~= player and helper.Parent and S.Data.get(helper) then
@@ -177,8 +227,27 @@ local function finishTask(player: Player)
 	end
 	clearMarker(shift)
 	shift.task = nil
+	shift.rider = nil
+	shift.tip = nil
+	shift.answered = nil
 	shift.nextAt = os.clock() + 2.5
 	pushStep(player)
+end
+
+-- Taxi: after the pickup hold, the rider starts talking.
+local function riderBoards(player: Player, shift: Shift)
+	local rider = Riders[S.World.rng():range(1, #Riders)]
+	shift.rider = rider
+	shift.tip = 1
+	local profile = S.Data.get(player)
+	if profile then
+		profile.data.stats.ridersMet += 1
+	end
+	local options = {}
+	for i, o in rider.options do
+		options[i] = o.text
+	end
+	S.Net.push(player, "Rider", { name = rider.name, line = rider.line, options = options })
 end
 
 -- `who` performed an action on `owner`'s task (they differ for co-op helpers).
@@ -215,6 +284,9 @@ function JobService.input(who: Player, owner: Player, kind: string, station: str
 		pushStep(owner)
 	elseif ok then
 		local step = currentStep(shift)
+		if shift.jobId == "taxi" and kind == "hold_end" and not shift.rider then
+			riderBoards(owner, shift)
+		end
 		if step and step.kind == "hold" and not (shift.marker and shift.marker.Parent) then
 			buildHoldMarker(owner, shift)
 		elseif step and step.kind ~= "hold" then
@@ -292,6 +364,20 @@ function JobService:Start()
 		newTask(player)
 		S.State.notify(player, { kind = "job", title = job.name, text = "Shift started. Follow the marker." })
 		return true
+	end)
+	S.Net.handle("RiderAnswer", { Schema.integer(1, 3) }, 1, 2, function(player, index)
+		local shift = shifts[player]
+		local rider = shift and shift.rider
+		if not shift or not rider or shift.tip ~= 1 or shift.answered then
+			return false, "No rider is waiting for an answer."
+		end
+		local option = rider.options[index]
+		if not option then
+			return false, "Invalid answer."
+		end
+		shift.answered = true
+		shift.tip = option.tip
+		return true, { name = rider.name, reply = option.reply, tip = option.tip }
 	end)
 	S.Net.handle("EndShift", {}, 0.5, 2, function(player)
 		endShift(player)

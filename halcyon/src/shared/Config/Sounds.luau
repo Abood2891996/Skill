@@ -22,6 +22,13 @@ return {
 		levelup = "",
 		notify = "",
 	},
+	-- Car radio stations: put a licensed track/playlist id in `id` to switch a station on.
+	Radio = {
+		{ name = "Bay FM (pop)", id = "" },
+		{ name = "Neon 99 (synthwave)", id = "" },
+		{ name = "Porchlight Lo-Fi", id = "" },
+		{ name = "Foundry Rock", id = "" },
+	},
 	Ambience = {
 		city_day = "",
 		city_night = "",

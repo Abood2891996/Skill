@@ -11,6 +11,11 @@ local Dialogue = require(Controllers.Dialogue)
 local Vehicle = require(Controllers.Vehicle)
 local WorldFX = require(Controllers.WorldFX)
 local Intro = require(Controllers.Intro)
+local Race = require(Controllers.Race)
+local Trade = require(Controllers.Trade)
+local MapView = require(Controllers.MapView)
+local PhotoMode = require(Controllers.PhotoMode)
+local Radio = require(Controllers.Radio)
 
 local player = Players.LocalPlayer
 local gui = Instance.new("ScreenGui")
@@ -37,10 +42,15 @@ end)
 
 State.start()
 HUD.start(gui)
-Phone.start(gui, HUD.toast)
+Phone.start(gui, HUD.toast, HUD.setGps)
 Dialogue.start(gui)
 Vehicle.start(gui)
 WorldFX.start(gui)
+Race.start(gui)
+Trade.start(gui)
+MapView.startMinimap(gui, HUD.target)
+PhotoMode.start(gui)
+Radio.start(gui)
 
 -- Play the intro once, after our first state arrives.
 local played = false

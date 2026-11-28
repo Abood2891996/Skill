@@ -177,8 +177,13 @@ local SPECS = {
 	"ReceiptProcessor.spec",
 	"Economy.spec",
 	"Config.spec",
+	"RaceEngine.spec",
+	"Seasons.spec",
+	"CrewEngine.spec",
+	"TradeEngine.spec",
 	"WorldSmoke.spec",
 	"Integration.spec",
+	"Features.spec",
 }
 
 local only = rawget(_G, "__onlySpec")

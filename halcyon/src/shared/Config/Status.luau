@@ -31,6 +31,16 @@ local Status = {
 		title_host = "Host of the Bay",
 		title_courier_legend = "Fastest Wheels in the Bay",
 		title_firechief = "Fire Chief",
+		title_mentor = "Mentor of the Bay",
+		title_racer = "King of the Bay Roads",
+		title_cup = "District Champion",
+		title_gala_guest = "Gala Guest",
+		title_bloom = "Bloom Keeper",
+		title_tide = "Tide Rider",
+		title_harvest = "Lantern Bearer",
+		title_winter = "Winter Light",
+		title_truthteller = "Truthteller",
+		title_keeper = "Keeper of Secrets",
 	},
 }
 

@@ -3,6 +3,29 @@
 -- Dialogue lookup order (QuestService): lines[questId .. ":" .. stage] -> repLines[tier] -> idle.
 -- `{name}` is replaced with the player's display name.
 local Characters = {
+	archivist = {
+		name = "The Archivist",
+		role = "Keeper of the Deep Archive",
+		location = "deep_archive",
+		outfit = { body = { 225, 200, 180 }, shirt = { 70, 80, 95 }, pants = { 40, 45, 55 } },
+		bio = "Nobody remembers the Archivist arriving. The Archivist remembers everybody.",
+		lines = {
+			["ch6_archive:3"] = {
+				"You found the terminal. Then you found me. Iris always said you would.",
+				"Sit. You have questions. I have ten years of answers.",
+			},
+			["ch6_proof:3"] = {
+				"Twenty-five shards, and the city still turns to you. Good.",
+				"Then you've earned the truth: I am Iris Vale.",
+				"I never left. I listened - to every story the Spire's dark windows told me.",
+			},
+		},
+		idle = {
+			"...",
+			"The Archive is closed to visitors. Mostly.",
+			"Every shard hums a different note. Did you know?",
+		},
+	},
 	marlo = {
 		name = "Marlo Reyes",
 		role = "Dock Master, Port Lumen",
@@ -18,6 +41,10 @@ local Characters = {
 			["ch1_first_shift:2"] = {
 				"Two shifts and you're still smiling. That's more than most.",
 				"Here. My old Bay Scoot. It's slow, it's loud, and it has never once let me down.",
+			},
+			["ch6_choice:3"] = {
+				"So it's true. She's alive. Twenty years I worked beside her, and ten I mourned her.",
+				"Whatever you chose, {name} - thank you for bringing her back to us.",
 			},
 			["ch3_key:1"] = {
 				"...Where did you get that key?",

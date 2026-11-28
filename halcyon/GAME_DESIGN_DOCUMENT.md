@@ -56,7 +56,7 @@ at night; news screens with real server events; city-info boards; 7 world events
 weather; townsfolk who react to your reputation; 30 hidden shards, one of which only
 appears after midnight.
 
-## 4. Story — *The Lumen Ledger* (5 chapters, 15 main missions)
+## 4. Story — *The Lumen Ledger* (6 chapters, 19 main missions)
 
 | Ch | Title | Beats |
 |---|---|---|
@@ -65,6 +65,7 @@ appears after midnight.
 | 3 | Old Money | A respectable address opens Crestview; Victor Ashgrove's offer; **Choice 1: Victor or Juno**; the Foundry key |
 | 4 | Undercurrent | Marlo's confession; the hatch; the Undercity; three shards open the Vault; **the Ledger** cutscene |
 | 5 | The Lumen Heart | Rebuild the Heart from 15 shards; ascend the Spire; **Choice 2: light the city for everyone, or sell it to Victor** |
+| 6 | The Second Ledger | A transmission from below; the Deep Archive; the Archivist; 25 shards and 10 jobs to earn the truth: **Iris Vale is alive**; **Choice 3: reveal her or keep her secret** (titles Truthteller / Keeper of Secrets) |
 
 **Endings:** *Public* gives the title "Lightbringer", the Lumen trail, and a Spire that
 glows teal **for you** from then on. *Private* gives the title "Heir of the Spire",
@@ -80,7 +81,7 @@ idle chatter.
 - **Quest Engine:** data-driven, 13 objective types (talk, reach, interact, job, earn,
   vehicle_spawned, buy_vehicle, collect, visit_district, open_house, event_join, stat,
   choice). New quests are pure data — no new scripts.
-- **Content:** 15 main, 6 side, 10 daily (3/day), 5 weekly (2/week). Every server rotates
+- **Content:** 19 main, 7 side, 11 daily (3/day), 6 weekly (2/week), 12 seasonal (3 per season). Every server rotates
   the same set from a date-based seed.
 - Every mission has a premise, staged goals, a reward, and a reason to care (story
   reveal, character, title or cosmetic).
@@ -116,6 +117,22 @@ idle chatter.
 Job levels 1–10 (+8% pay per level), level perks, and job vehicles are provided free. The
 server validates every step (position, time, speed).
 
+## 7b. Races
+
+Four tracks: Grid Sprint, Harbor Run, Crestview Climb, and the Bay Loop (boats). Drive your
+own vehicle to the start and join; others have 20 seconds to join the lobby before a
+5-second countdown. Checkpoints are validated on the server (in order, believable speed).
+Leaving your vehicle disqualifies you. There are place prizes, personal-best and
+gold-medal bonuses, the title "King of the Bay Roads" for gold on all four, and server
+records in the news.
+
+## 7c. Taxi riders and mentoring
+
+Eight taxi riders each tell a short story with three answers. The answer you choose sets
+the tip (×1.0–1.4). A veteran (level 15+) who helps a newcomer (under level 8) on a co-op
+job gets +5 reputation, and the newcomer gets +25% XP. Ten assists earns the title
+"Mentor of the Bay".
+
 ## 8. Vehicles
 
 11 owned vehicles (bike → hypercar, two boats) plus 5 job vehicles. Constraint physics:
@@ -138,6 +155,22 @@ Open Houses (tour, like, host); co-op jobs; world events with join credit; news 
 that celebrate players (new homes, supercars, Sky Shows, story endings); titles; trails;
 nameplates; the earned-cash leaderboard; reputation-reactive NPCs. Text is filtered.
 Roblox's built-in chat and report tools stay on.
+
+## 10b. Crews, trading, District Cup, Gala, seasons
+
+- **Crews:** found one ($25k, level 10). It gives a [TAG] on your nameplate, owner/officer/member
+  roles, shared crew reputation, and +5% job pay when crewmates work nearby. Crews
+  persist across servers (atomic UpdateAsync).
+- **Safe trading:** vehicles only, both players level 5+ and standing together. Any change
+  resets Ready, there's a 5-second confirm countdown, and everything is re-checked at the swap.
+  Both saves are written immediately.
+- **District Cup:** you represent your home's district. Jobs, events and races add points
+  across every server each week. The winner's residents get $10k and the "District
+  Champion" title.
+- **Gala invitations:** during the Golden Hour Gala, Elite residents ($750k+) can invite 3
+  guests. Guests get reputation and the "Gala Guest" title.
+- **Seasons:** Spring Bloom, Season of the Tide, Harvest Lights and Winter Glow. Each has
+  decorations, a 3-mission chain, and an earned paint and title. Seasons return every year.
 
 ## 11. Monetization (see docs/MONETIZATION.md)
 
@@ -175,21 +208,21 @@ Scored Fun / Cost (low=cheap) / Risk; **Built** = in this version.
 | 14 | **Story choices** with title/cosmetic/world consequences | 5 | M | **Built** |
 | 15 | Home **Showroom** for your cars | 4 | L | **Built** |
 | 16 | **Neon Night** dance floor that earns reputation | 3 | L | **Built** |
-| 17 | Neighbourhood **Block Party** weekly finals: districts compete on prosperity | 5 | M | Next (P2) |
-| 18 | **Crews** (social clubs) with a shared clubhouse home | 5 | H | Next (P2) |
-| 19 | **Ferry Festival boat race** around the bay | 4 | M | Event exists; race track P2 |
+| 17 | Weekly district competition (became the **District Cup**, cross-server) | 5 | M | **Built** |
+| 18 | **Crews** (social clubs) — shared clubhouse home still to come | 5 | H | **Built** (clubhouse P3) |
+| 19 | **Bay Loop boat race** + 3 street races | 4 | M | **Built** |
 | 20 | **Halcyon Wire interviews** — NPC reporter quotes your stats on screens | 4 | M | P3 |
-| 21 | **Safe trading desk** (two-step confirm, server escrow, session-locked) | 4 | H | P3 (needs ProfileStore + audit) |
-| 22 | **Season of the Tide** — map changes (flooded docks, winter boardwalk) | 5 | H | P3 |
+| 21 | **Safe trading** (vehicles, confirm countdown, anti-switch) | 4 | H | **Built** |
+| 22 | **Seasons** — decorations + mission chains (map geometry changes still P3) | 5 | H | **Built** (light) |
 | 23 | **Treasure Hunts** that players design and host inside their own home | 4 | M | P3 |
-| 24 | **Taxi rider stories** — branching mini-dialogues with tip outcomes | 4 | M | P2 |
-| 25 | **Radio stations** per district (licensed music) | 4 | M | Blocked on licensed audio |
-| 26 | **Photo mode** + monthly photo contest on the news screens | 4 | M | P2 |
-| 27 | **Gala invitations** — Elite+ players can invite others to Crestview events | 4 | M | P2 |
-| 28 | **Apprentice system** — veterans earn reputation for mentoring newcomers on jobs | 5 | M | P2 |
+| 24 | **Taxi rider stories** — mini-dialogues with tip outcomes | 4 | M | **Built** |
+| 25 | **Car radio** (needs licensed tracks) | 4 | M | **Built** (silent until audio added) |
+| 26 | **Photo mode** (contest still P3) | 4 | M | **Built** |
+| 27 | **Gala invitations** for Elite+ players | 4 | M | **Built** |
+| 28 | **Mentoring** — veterans earn reputation helping newcomers | 5 | M | **Built** |
 | 29 | **City Council vote** — weekly vote picks next week's event rotation | 4 | M | P3 |
 | 30 | **Vintage car restoration** chain at Rustbelt (find parts across the city) | 4 | M | P3 |
-| 31 | **Undercity expansion** — new chapter "The Second Ledger" | 5 | H | P3 (Chapter 6) |
+| 31 | **Chapter 6 "The Second Ledger"** + the Deep Archive | 5 | H | **Built** |
 | 32 | **Dynamic billboards that show the richest home of the day** (opt-in) | 3 | L | P2 |
 
 Rejected: paid loot boxes (exploitative), crime/wanted systems (wrong audience, crowded),

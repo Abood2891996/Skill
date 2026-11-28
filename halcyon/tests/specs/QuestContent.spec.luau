@@ -21,6 +21,7 @@ local KNOWN_TYPES = {
 	event_join = true,
 	stat = true,
 	choice = true,
+	race = true,
 }
 local STATS = { level = true, rep = true, shards = true, propertyTier = true, netWorth = true }
 
@@ -29,6 +30,9 @@ for _, q in Quests.Story do
 	table.insert(all, q)
 end
 for _, q in Quests.Daily do
+	table.insert(all, q)
+end
+for _, q in Quests.Seasonal do
 	table.insert(all, q)
 end
 for _, q in Quests.Weekly do
@@ -141,7 +145,7 @@ describe("Quest content", function()
 		end
 	end)
 
-	it("the main story is a single chain from ch1_arrival to ch5_headline", function()
+	it("the main story is a single chain from ch1_arrival to ch6_choice", function()
 		local engine = QuestEngine.new(Quests.Story)
 		local state = QuestEngine.newState()
 		local ctx = {
@@ -162,7 +166,7 @@ describe("Quest content", function()
 			end
 		end
 		expect(order[1]).toBe("ch1_arrival")
-		expect(order[#order]).toBe("ch5_headline")
+		expect(order[#order]).toBe("ch6_choice")
 		local mains = 0
 		for _, q in Quests.Story do
 			if q.kind == "main" then

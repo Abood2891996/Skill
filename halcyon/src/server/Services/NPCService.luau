@@ -27,6 +27,15 @@ local function rig(name: string, outfit): Model
 		desc.TorsoColor = Color3.fromRGB(outfit.shirt[1], outfit.shirt[2], outfit.shirt[3])
 		desc.LeftLegColor = Color3.fromRGB(outfit.pants[1], outfit.pants[2], outfit.pants[3])
 		desc.RightLegColor = desc.LeftLegColor
+		-- Varied proportions so crowds don't look cloned (HumanoidDescription scales).
+		if outfit.scale then
+			desc.HeightScale = outfit.scale.height
+			desc.WidthScale = outfit.scale.width
+			desc.DepthScale = outfit.scale.width
+			desc.HeadScale = outfit.scale.head
+			desc.BodyTypeScale = outfit.scale.bodyType
+			desc.ProportionScale = outfit.scale.proportion
+		end
 		return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
 	end)
 	if ok and model then
@@ -159,6 +168,13 @@ local function spawnAmbient()
 			body = body,
 			shirt = { rng:range(40, 250), rng:range(40, 250), rng:range(40, 250) },
 			pants = { rng:range(20, 120), rng:range(20, 120), rng:range(40, 140) },
+			scale = {
+				height = 0.9 + rng:next() * 0.15,
+				width = 0.85 + rng:next() * 0.2,
+				head = 0.95 + rng:next() * 0.1,
+				bodyType = rng:next() * 0.4,
+				proportion = rng:next() * 0.5,
+			},
 		}
 		local model = rig("Townsperson", outfit)
 		local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid

@@ -123,9 +123,80 @@ local function show(d)
 	end, false, Enum.KeyCode.ButtonA, Enum.KeyCode.Return)
 end
 
+-- Taxi rider small talk: the answer changes the tip.
+local function rider(r)
+	close()
+	local p = C.panel({
+		Parent = gui,
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -24),
+		Size = UDim2.new(0.9, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		ZIndex = 20,
+	})
+	C.new("UISizeConstraint", { Parent = p, MaxSize = Vector2.new(640, 1000) })
+	C.padding(16).Parent = p
+	C.list(Enum.FillDirection.Vertical, 8).Parent = p
+	C.label(
+		"Rider: " .. r.name,
+		{
+			Parent = p,
+			Font = Theme.Fonts.Display,
+			TextSize = 18,
+			TextColor3 = Theme.Colors.Gold,
+			LayoutOrder = 1,
+			ZIndex = 21,
+		}
+	)
+	C.label(
+		'"' .. r.line .. '"',
+		{ Parent = p, TextSize = 17, LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
+	)
+	panel = p
+	for i, text in r.options do
+		C.button(
+			text,
+			function()
+				local ok, result = Net.request("RiderAnswer", i)
+				C.clear(p)
+				C.list(Enum.FillDirection.Vertical, 8).Parent = p
+				if ok and result then
+					C.label(
+						result.name .. ': "' .. result.reply .. '"',
+						{ Parent = p, TextSize = 17, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
+					)
+					C.label(
+						string.format("Tip multiplier x%.2f", result.tip),
+						{ Parent = p, TextSize = 14, TextColor3 = Theme.Colors.Good, ZIndex = 21 }
+					)
+				end
+				task.delay(3, function()
+					if panel == p then
+						close()
+					end
+				end)
+			end,
+			{
+				Parent = p,
+				LayoutOrder = 2 + i,
+				ZIndex = 21,
+				Color = if i == 1 then Theme.Colors.Lumen else Theme.Colors.PanelSoft,
+				TextColor3 = if i == 1 then Theme.Colors.Ink else Theme.Colors.Text,
+			}
+		)
+	end
+	-- If ignored, it closes on its own; the base fare still applies.
+	task.delay(15, function()
+		if panel == p then
+			close()
+		end
+	end)
+end
+
 function Dialogue.start(parent: ScreenGui)
 	gui = parent
 	Net.on("Dialogue", show)
+	Net.on("Rider", rider)
 end
 
 return Dialogue

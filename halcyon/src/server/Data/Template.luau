@@ -27,9 +27,19 @@ return {
 		sessions = 0,
 		firstJoin = 0,
 		cashProductsToday = 0,
+		mentorAssists = 0,
+		ridersMet = 0,
 	},
 	jobs = {}, -- [jobId] = { xp = n, tasks = n }
-	quests = { active = {}, completed = {}, flags = {}, choices = {}, dailyKey = -1, weeklyKey = -1 },
+	quests = {
+		active = {},
+		completed = {},
+		flags = {},
+		choices = {},
+		dailyKey = -1,
+		weeklyKey = -1,
+		seasonKey = "",
+	},
 	vehicles = { owned = { scoot = true }, paint = {}, plate = "", favourite = "scoot" },
 	properties = {
 		owned = { ferry_loft = true },
@@ -39,6 +49,9 @@ return {
 		likes = 0,
 	},
 	shards = {}, -- [shardId] = true
+	races = {}, -- [raceId] = { best = seconds, gold = bool, runs = n }
+	cup = { lastClaimed = -1 },
+	crew = { id = "" },
 	stamps = { count = 0, lastDay = -1 },
 	settings = { music = 0.6, sfx = 0.8, cameraShake = true, lowGraphics = false },
 	tutorial = { introSeen = false },

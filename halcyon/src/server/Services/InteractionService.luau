@@ -78,6 +78,8 @@ function InteractionService:Start()
 		end
 		if id == "ledger_book" then
 			S.Net.push(player, "Cutscene", "ledger")
+		elseif id == "second_ledger" then
+			S.Net.push(player, "Cutscene", "second_ledger")
 		end
 		S.Quests.event(player, { type = "interact", target = id })
 	end)
@@ -99,6 +101,30 @@ function InteractionService:Start()
 	end)
 	bind("SpireElevatorDown", function(player)
 		teleport(player, S.World.location("spire_lobby") + Vector3.new(0, 0, -40))
+	end)
+
+	-- Velvet Lounge: VIP pass or Halcyon Insider subscription (perk "vip_lounge").
+	bind("VipDoor", function(player)
+		if S.Monetization.hasPerk(player, "vip_lounge") then
+			teleport(player, S.World.location("vip_inside"))
+			S.State.notify(
+				player,
+				{ kind = "social", title = "Velvet Lounge", text = "Welcome in. The good sofas are yours." }
+			)
+		else
+			S.State.notify(
+				player,
+				{
+					kind = "info",
+					title = "Members only",
+					text = "The Velvet Lounge is for Halcyon VIP and Insider members.",
+				}
+			)
+			S.Net.push(player, "OpenPhone", "store")
+		end
+	end)
+	bind("VipExit", function(player)
+		teleport(player, S.World.location("vip_outside"))
 	end)
 
 	bind("Telescope", function(player)

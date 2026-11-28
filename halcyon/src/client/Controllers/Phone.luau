@@ -17,9 +17,13 @@ local Products = require(Shared.Config.Products)
 local Status = require(Shared.Config.Status)
 local Cosmetics = require(Shared.Config.Cosmetics)
 local Collectibles = require(Shared.Config.Collectibles)
+local Races = require(Shared.Config.Races)
 local Theme = require(script.Parent.Parent.UI.Theme)
 local C = require(script.Parent.Parent.UI.Components)
 local State = require(script.Parent.State)
+local MapView = require(script.Parent.MapView)
+local PhotoMode = require(script.Parent.PhotoMode)
+local DistrictsConfig = require(Shared.Config.Districts)
 
 local Phone = {}
 local gui: ScreenGui
@@ -30,10 +34,12 @@ local currentTab = "missions"
 local focusId: string? = nil
 local isOpen = false
 local toast: (any) -> () = function(_note) end
+local setGps: (Vector3?) -> () = function(_pos) end
 local openHouseCache: { t: number, list: { any } }? = nil
 
 local TABS = {
 	{ id = "missions", label = "Missions" },
+	{ id = "map", label = "Map" },
 	{ id = "jobs", label = "Jobs" },
 	{ id = "garage", label = "Garage" },
 	{ id = "homes", label = "Homes" },
@@ -175,6 +181,53 @@ render.missions = function(view)
 	)
 end
 
+render.map = function(_view)
+	header(
+		"Halcyon Bay",
+		"Tap a white dot to set GPS. Gold outlines = booming districts. Coral diamond = live event."
+	)
+	local holder = C.new(
+		"Frame",
+		{
+			Parent = content,
+			BackgroundTransparency = 1,
+			Size = UDim2.new(1, -8, 0, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+		}
+	)
+	MapView.render(holder, 560, function(id)
+		local p = State.locations[id]
+		if p then
+			setGps(p)
+			toast({
+				kind = "info",
+				title = "GPS set",
+				text = (DistrictsConfig.Locations[id] and DistrictsConfig.Locations[id].label) or id,
+			})
+			Phone.close()
+		end
+	end)
+	local cup = State.cup or {}
+	local lines = {}
+	for i, s in cup do
+		if i <= 8 then
+			local d
+			for _, dd in DistrictsConfig.List do
+				if dd.id == s.district then
+					d = dd
+				end
+			end
+			table.insert(lines, string.format("%d. %s  %d pts", i, d and d.name or s.district, s.points))
+		end
+	end
+	itemCard(
+		"District Cup (this week)",
+		(if #lines > 0 then table.concat(lines, "\n") else "No points yet this week.")
+			.. "\nYou represent the district of your home. Jobs, events and races earn points; the winner's residents get $10,000.",
+		Theme.Colors.Gold
+	)
+end
+
 render.jobs = function(view)
 	header("Jobs", "Pick a shift. Your job vehicle is provided. Co-op jobs pay a crew bonus.")
 	for _, job in Jobs.List do
@@ -206,6 +259,46 @@ render.jobs = function(view)
 			LayoutOrder = 5,
 			Color = if active then Theme.Colors.PanelSoft else Theme.Colors.Lumen,
 		})
+	end
+
+	header("Races", "Drive your own vehicle to the start line, then join. Others can join in the lobby.")
+	for _, race in Races.List do
+		local record = view.races and view.races[race.id]
+		local best = if record and record.best > 0
+			then string.format("Best %.2fs", record.best)
+			else "No time yet"
+		local medal = if record and record.gold then "  🥇" else ""
+		local card = itemCard(
+			race.name .. medal,
+			string.format(
+				"%s\n%s · Gold %ds · %s",
+				race.description,
+				best,
+				race.gold,
+				if race.kind == "boat" then "Boats" else "Cars & bikes"
+			),
+			Theme.Colors.Coral
+		)
+		local r = row(card)
+		C.button(
+			"GPS to start",
+			function()
+				local c = race.checkpoints[1]
+				setGps(Vector3.new(c[1], c[2], c[3]))
+				Phone.close()
+			end,
+			{
+				Parent = r,
+				Size = UDim2.fromOffset(140, 44),
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			}
+		)
+		C.button("Join race", function()
+			if request("JoinRace", race.id) then
+				Phone.close()
+			end
+		end, { Parent = r, Size = UDim2.fromOffset(140, 44), Color = Theme.Colors.Coral })
 	end
 end
 
@@ -591,6 +684,183 @@ render.store = function(view)
 	end
 end
 
+local function crewCard(view)
+	local crew = view.crew
+	if crew and crew.id then
+		local card = itemCard(
+			string.format("[%s] %s", crew.tag, crew.name),
+			string.format(
+				"Crew reputation %d · %d members · You are %s",
+				crew.rep,
+				#crew.members,
+				crew.myRole or "member"
+			),
+			Theme.Colors.Coral
+		)
+		for _, m in crew.members do
+			local r = row(card)
+			C.label(
+				string.format("%s%s  (%s)", m.online and "● " or "", m.name, m.role),
+				{ Parent = r, Size = UDim2.fromOffset(220, 40), TextSize = 14 }
+			)
+			if crew.myRole == "owner" and m.role == "member" then
+				C.button(
+					"Promote",
+					function()
+						request("CrewPromote", m.userId)
+					end,
+					{
+						Parent = r,
+						Size = UDim2.fromOffset(100, 36),
+						TextSize = 13,
+						Color = Theme.Colors.PanelSoft,
+						TextColor3 = Theme.Colors.Text,
+					}
+				)
+			end
+			if
+				(crew.myRole == "owner" and m.role ~= "owner")
+				or (crew.myRole == "officer" and m.role == "member")
+			then
+				C.button(
+					"Remove",
+					function()
+						request("CrewKick", m.userId)
+					end,
+					{ Parent = r, Size = UDim2.fromOffset(100, 36), TextSize = 13, Color = Theme.Colors.Bad }
+				)
+			end
+		end
+		C.button(
+			"Leave crew",
+			function()
+				request("CrewLeave")
+			end,
+			{ Parent = card, LayoutOrder = 30, Color = Theme.Colors.PanelSoft, TextColor3 = Theme.Colors.Text }
+		)
+		return
+	end
+	if crew and crew.invite then
+		local card = itemCard(
+			"Crew invite",
+			string.format("%s invited you to [%s] %s.", crew.invite.from, crew.invite.tag, crew.invite.name),
+			Theme.Colors.Coral
+		)
+		local r = row(card)
+		C.button("Join", function()
+			request("CrewRespond", true)
+		end, { Parent = r, Size = UDim2.fromOffset(120, 44), Color = Theme.Colors.Good })
+		C.button(
+			"No thanks",
+			function()
+				request("CrewRespond", false)
+			end,
+			{
+				Parent = r,
+				Size = UDim2.fromOffset(120, 44),
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			}
+		)
+		return
+	end
+	local card = itemCard(
+		"Start a crew",
+		"A crew is your club: a [TAG] on your name, shared reputation, and +5% job pay when crewmates work near you. Costs $25,000 · level 10+.",
+		Theme.Colors.Coral
+	)
+	local nameBox = C.new(
+		"TextBox",
+		{
+			Parent = card,
+			Size = UDim2.new(1, 0, 0, 40),
+			PlaceholderText = "Crew name (3-24)",
+			Text = "",
+			BackgroundColor3 = Theme.Colors.Ink,
+			TextColor3 = Theme.Colors.Text,
+			Font = Theme.Fonts.Body,
+			TextSize = 15,
+			LayoutOrder = 4,
+			ClearTextOnFocus = false,
+		},
+		{ C.corner(UDim.new(0, 8)) }
+	)
+	local tagBox = C.new(
+		"TextBox",
+		{
+			Parent = card,
+			Size = UDim2.new(1, 0, 0, 40),
+			PlaceholderText = "Tag (2-4 letters)",
+			Text = "",
+			BackgroundColor3 = Theme.Colors.Ink,
+			TextColor3 = Theme.Colors.Text,
+			Font = Theme.Fonts.Mono,
+			TextSize = 15,
+			LayoutOrder = 5,
+			ClearTextOnFocus = false,
+		},
+		{ C.corner(UDim.new(0, 8)) }
+	)
+	C.button("Found crew ($25,000)", function()
+		request("CreateCrew", nameBox.Text:sub(1, 24), tagBox.Text:sub(1, 4))
+	end, { Parent = card, LayoutOrder = 6, Color = Theme.Colors.Coral })
+end
+
+local function peopleCard(view)
+	local others = {}
+	for _, p in Players:GetPlayers() do
+		if p ~= Players.LocalPlayer then
+			table.insert(others, p)
+		end
+	end
+	local card = itemCard(
+		"People in this server",
+		if #others == 0
+			then "Nobody else here right now."
+			else "Trade (stand next to them), invite to your crew or visit their home.",
+		Theme.Colors.Lumen
+	)
+	for _, p in others do
+		local r = row(card)
+		r.AutomaticSize = Enum.AutomaticSize.Y;
+		(r:FindFirstChildOfClass("UIListLayout") :: UIListLayout).Wraps = true
+		C.label(
+			p.DisplayName,
+			{ Parent = r, Size = UDim2.fromOffset(150, 40), TextSize = 14, Font = Theme.Fonts.Heading }
+		)
+		C.button("Trade", function()
+			if request("TradeRequest", p.UserId) then
+				toast({ kind = "info", title = "Trade", text = "Request sent to " .. p.DisplayName })
+			end
+		end, { Parent = r, Size = UDim2.fromOffset(90, 36), TextSize = 13 })
+		if view.crew and view.crew.id and (view.crew.myRole == "owner" or view.crew.myRole == "officer") then
+			C.button("Invite to crew", function()
+				request("CrewInvite", p.UserId)
+			end, { Parent = r, Size = UDim2.fromOffset(130, 36), TextSize = 13, Color = Theme.Colors.Coral })
+		end
+		if State.event and State.event.id == "golden_hour" and view.netWorth >= 750000 then
+			C.button("Invite to Gala", function()
+				request("GalaInvite", p.UserId)
+			end, { Parent = r, Size = UDim2.fromOffset(130, 36), TextSize = 13, Color = Theme.Colors.Gold })
+		end
+		C.button(
+			"Visit home",
+			function()
+				if request("VisitHome", p.UserId) then
+					Phone.close()
+				end
+			end,
+			{
+				Parent = r,
+				Size = UDim2.fromOffset(110, 36),
+				TextSize = 13,
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			}
+		)
+	end
+end
+
 render.me = function(view)
 	header(
 		Players.LocalPlayer.DisplayName,
@@ -606,6 +876,8 @@ render.me = function(view)
 		),
 		Theme.Colors.Gold
 	)
+	crewCard(view)
+	peopleCard(view)
 	local titles = itemCard("Titles", "Shown on your nameplate.", Theme.Colors.Gold)
 	local tr = row(titles)
 	tr.AutomaticSize = Enum.AutomaticSize.Y;
@@ -668,6 +940,15 @@ render.me = function(view)
 		if #shards > 0 then table.concat(shards, "\n") else "No shards yet. Look for a cyan glow.",
 		Theme.Colors.Lumen
 	)
+	local photo = itemCard(
+		"Photo mode",
+		"Hide the interface, pick a filter and take a screenshot. Shortcut: K.",
+		Theme.Colors.Lumen
+	)
+	C.button("Open photo mode", function()
+		Phone.close()
+		PhotoMode.enter()
+	end, { Parent = photo, LayoutOrder = 5 })
 	local settings =
 		itemCard("Settings", "Low graphics reduces effects for older phones.", Theme.Colors.TextDim)
 	C.button(
@@ -730,9 +1011,12 @@ function Phone.toggle()
 	end
 end
 
-function Phone.start(parent: ScreenGui, toastFn: (any) -> ())
+function Phone.start(parent: ScreenGui, toastFn: (any) -> (), gpsFn: ((Vector3?) -> ())?)
 	gui = parent
 	toast = toastFn
+	if gpsFn then
+		setGps = gpsFn
+	end
 	local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 	root = C.panel({
 		Name = "Phone",

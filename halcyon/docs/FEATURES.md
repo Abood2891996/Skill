@@ -1,37 +1,42 @@
-# FEATURES — what is built, what is not
+# FEATURES — v0.2 "Second Ledger"
 
-Legend: **Built** = code exists and passed every automated check here. "Studio-pending" means
-it has not been run inside Roblox yet. In this build, **everything** is Studio-pending.
+**Built** = code exists, passes lint and compile, and is exercised by the automated
+simulation (`tests/specs/Integration.spec` + `Features.spec`). Nothing here has been run
+inside Roblox Studio yet, so everything is still **Studio-pending** (see TEST_RESULTS.md).
 
 ## Built
-| Area | Built |
+| Area | What's in |
 |---|---|
-| Architecture | 18 server services, 7 client controllers, pure domain layer, Rojo project |
-| Data | Session-locked saves, autosave heartbeat, lock theft detection, BindToClose, template migration, Studio memory fallback |
-| Security | Schema-validated remotes, per-action + global rate limits, strike kicks, server-detected job arrivals, teleport speed check, Wallet caps, text filtering |
-| Economy | Cash/XP/levels (1–100)/reputation, class tiers by net worth, earned-vs-bought tracking, district prosperity, resale |
-| World | 8 districts + 2 secret areas generated from a seed, terrain sea/beach/plateau/islands, road grid with hill road, 25+ landmarks, day/night with lights, 7 world events, storm weather, blackout |
-| Story | 5 chapters / 15 main missions, 2 branching choices, 2 endings with personal world change, 4 cutscenes, intro cinematic |
-| Missions | Data-driven Quest Engine (13 objective types), 6 side, 10 daily, 5 weekly with deterministic rotation |
-| NPCs | 6 story characters with dialogue + reputation lines, 18 ambient townsfolk that follow player density |
-| Jobs | 6 jobs with 4 step mechanics, levels 1–10, perks text, co-op crews with shared pay, job vehicles |
-| Vehicles | 11 owned + 5 job vehicles, constraint physics cars/bikes, buoyant boats, garage capacity, paints, custom plates, Signature trails/underglow, speedometer, owner-only driving |
-| Homes | 11 homes (2 Signature), private instanced interiors, 6 themes, features by tier, Open House tours/likes/caps, showroom, party lights/fireworks |
-| Social | Nameplates (title/class/rep), titles, trails, nameplate styles, earned leaderboard, celebratory news, labelled paid shout-outs |
-| Monetization | 6 passes, 5 products, 1 subscription; server-side prompts; idempotent receipts; daily cash cap; two-step purchase UI |
-| Retention | Ledger Stamps (never reset), 30 shards + journal + milestones, events with join credit |
-| UI | HUD (status, tracker, job panel, toasts, banners, waypoint beacon + light pillar), Phone (6 tabs), Dialogue, responsive scaling, touch & gamepad bindings |
-| Analytics | Onboarding funnel, economy events, custom events |
+| Architecture | 23 server services + telemetry, 12 client controllers, pure domain layer (12 engines), Rojo project |
+| Data | Session-locked saves, heartbeat, lock-theft detection, BindToClose, template migration, DataStore-safe shapes (enforced by tests) |
+| Security | 41 schema-validated actions, per-action + global rate limits, strike kicks, server-detected positions, teleport/speed checks for jobs and races, Wallet caps, text filtering, every action fuzzed |
+| Economy | Cash, XP, levels 1–100, reputation, class tiers, earned vs bought cash, district prosperity, resale, UTC day rollover |
+| World | 8 districts + Undercity + Deep Archive + Spire roof, terrain, roads with hill road, 25+ landmarks, day/night, 7 events, storms, blackout, seasonal decorations |
+| Story | **6 chapters / 19 main missions**, 3 branching choices, story-ending world changes, 7 cutscenes, intro cinematic |
+| Missions | Quest Engine (14 objective types), 7 side, 11 daily, 6 weekly, **12 seasonal** (4 seasons × 3) |
+| NPCs | 7 story characters (incl. the Archivist), 18 townsfolk with varied body proportions that follow players |
+| Jobs | 6 jobs, 4 step mechanics, levels, co-op crews, **taxi rider stories (8 riders, tips)**, **mentoring** (veteran + newcomer), crew bonus |
+| Races | **4 tracks** (3 street, 1 boat), lobby + countdown, server-validated checkpoints, placings, personal bests, gold medals, race title, news records |
+| Vehicles | 11 owned + 5 job vehicles, constraint physics, boats, garage capacity, paints (incl. 12 Insider + 4 seasonal), plates, signature trails, **radio** |
+| Homes | 11 homes, private interiors, 6 themes, Open Houses, likes, showroom, party lights/fireworks |
+| Social | **Crews** (create/invite/join/promote/kick/leave, cross-server, [TAG], crew rep, +5% job bonus), **safe vehicle trading**, **Gala invitations**, nameplates, titles, trails, leaderboards, news |
+| Competition | **Weekly District Cup** across all servers with resident rewards |
+| Monetization | 6 passes, 5 products, 1 subscription; **Velvet Lounge (real room)**; **Insider monthly paint**; idempotent receipts; daily cash cap |
+| UI | HUD, **minimap**, **city map tab**, Phone (7 tabs), dialogue, rider talk, race HUD, trade window, **photo mode**, responsive scaling, touch & gamepad |
+| Analytics | Onboarding funnel, economy events, custom events (quests, passes, products, trades) |
 
-## Placeholders (stated honestly)
+## Placeholders (honest)
 | What | Why | How to finish |
 |---|---|---|
-| All audio | No licensed asset ids could be verified here | Fill `Config/Sounds.luau` (RUNBOOK §F) |
-| Product/pass ids = 0 | Must be created on the owner's Creator Dashboard | RUNBOOK §E |
-| `settings.music/sfx` | Saved, but no audio plays yet | With audio |
-| Pedestrian outfits | Default body colors only | HumanoidDescription accessories |
-| Vehicle feel | Physics values are first guesses | Tune in Studio |
+| All audio (engines, horns, UI, ambience, radio) | No licensed asset ids could be verified here | Fill `Config/Sounds.luau` (RUNBOOK §F). Radio shows "not configured" until then |
+| Product/pass/subscription ids = 0/"" | Created on the owner's Creator Dashboard | RUNBOOK §E |
+| Vehicle handling | Physics can only be tuned in the engine | RUNBOOK §D |
+| Pedestrian clothing | Accessory asset ids not verifiable here (body proportions vary) | Add HumanoidDescription accessories |
 
-## Not built (roadmap)
-Crews, trading, map/mini-map, photo mode, races, seasonal content, radio, taxi rider
-stories, apprentice system, Chapter 6. See DEVELOPMENT_ROADMAP.md.
+## Deliberately not built
+| What | Why |
+|---|---|
+| Seasonal Battle Pass | The roadmap said "only if retention data says players want it". It needs live data first |
+| Cash in trades | It would let bought cash move between players and invite scams |
+| Free camera in photo mode | It needs on-device input tuning; photo mode uses the normal camera with zoom |
+| ProfileStore swap / strict type checking | They couldn't be downloaded or built in this environment (see PROJECT_RESEARCH.md) |

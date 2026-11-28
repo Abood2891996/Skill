@@ -16,5 +16,10 @@ world, and a class ladder you climb by playing.
 | [docs/FEATURES.md](docs/FEATURES.md) | Built vs placeholder vs not built |
 | [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) | What was tested, how, and what wasn't |
 
-Status: v0.1. It builds, lints clean and passes 67 automated tests, but **it has not yet been
-played inside Roblox Studio**. Do that first (RUNBOOK §D).
+Status: **v0.2 "Second Ledger"**. It builds, lints clean, and passes 143 automated tests,
+including an end-to-end simulation that boots every service and clicks through the real UI.
+It has **not yet been played inside Roblox Studio**. Do that first (RUNBOOK §D).
+
+New in v0.2: Chapter 6, races, crews, safe trading, the weekly District Cup, seasons, taxi
+rider stories, mentoring, Gala invitations, the city map and minimap, photo mode, the car
+radio, a working Velvet Lounge and the Insider monthly paint.

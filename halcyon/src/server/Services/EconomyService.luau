@@ -73,6 +73,7 @@ function EconomyService.grantCash(
 		return false
 	end
 	amount = math.floor(amount)
+	Wallet.rollover(d, os.time())
 	local ok, err = Wallet.grant(d, amount, source)
 	if not ok then
 		warn(
@@ -146,6 +147,7 @@ function EconomyService.addRep(player: Player, amount: number)
 	d.rep += math.floor(amount)
 	local after = Standing.repTier(d.rep)
 	S.State.dirty(player)
+	S.Crews.contribute(player, math.floor(amount))
 	if after ~= before then
 		S.State.notify(
 			player,

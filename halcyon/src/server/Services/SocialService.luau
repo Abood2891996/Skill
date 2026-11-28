@@ -56,7 +56,8 @@ function SocialService.refreshNameplate(player: Player)
 		or Cosmetics.Nameplates.nameplate_default
 	local tier = Standing.tier(Standing.netWorth(d))
 	local nameLabel = (gui :: any).PlayerName :: TextLabel
-	nameLabel.Text = player.DisplayName
+	local tag = S.Crews.tag(player)
+	nameLabel.Text = if tag then "[" .. tag .. "] " .. player.DisplayName else player.DisplayName
 	nameLabel.TextColor3 = rgb(style.color)
 	nameLabel.TextStrokeColor3 = rgb(style.stroke)
 	local titleLabel = (gui :: any).Title :: TextLabel

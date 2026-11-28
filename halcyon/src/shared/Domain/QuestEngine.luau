@@ -87,11 +87,13 @@ function QuestEngine:start(state, questId: string, ctx: Context): (boolean, stri
 	return true
 end
 
--- Starts every main quest whose requirements are met. Returns ids started.
-function QuestEngine:autoStart(state, ctx: Context): { string }
+-- Starts every main quest whose requirements are met (or every quest `filter` accepts).
+-- Returns ids started.
+function QuestEngine:autoStart(state, ctx: Context, filter: ((any) -> boolean)?): { string }
 	local started = {}
 	for _, def in self.defs do
-		if def.kind == "main" and not state.completed[def.id] and not state.active[def.id] then
+		local eligible = if filter then filter(def) else def.kind == "main"
+		if eligible and not state.completed[def.id] and not state.active[def.id] then
 			if self:start(state, def.id, ctx) then
 				table.insert(started, def.id)
 			end
@@ -148,6 +150,11 @@ local function match(objective, event: Event): number
 			end
 		end
 		return 0
+	elseif t == "race" then
+		if objective.race and event.race ~= objective.race then
+			return 0
+		end
+		return 1
 	elseif t == "vehicle_spawned" or t == "open_house" or t == "event_join" then
 		return 1
 	elseif t == "visit_district" then

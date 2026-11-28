@@ -160,6 +160,7 @@ local Locations = {
 	foundry = { district = "ironworks", offset = { 0, 0, -140 }, label = "Old Vale Foundry" },
 	undercity_gate = { district = "ironworks", offset = { 40, 0, -200 }, label = "Sealed Maintenance Hatch" },
 	ledger_vault = { district = "undercity", offset = { 0, 0, 0 }, label = "The Lumen Vault" },
+	deep_archive = { district = "undercity", offset = { 60, 0, -60 }, label = "The Deep Archive" },
 	hospital = { district = "maple", offset = { 200, 0, -200 }, label = "Bayside Hospital" },
 	boardwalk = { district = "coral", offset = { -200, 0, -40 }, label = "Coral Boardwalk" },
 	resort = { district = "coral", offset = { 380, 0, 0 }, label = "Azure Crown Resort" },

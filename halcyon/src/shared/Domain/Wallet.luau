@@ -23,6 +23,16 @@ local function validAmount(amount: any): boolean
 	return type(amount) == "number" and amount == amount and amount > 0 and math.floor(amount) == amount
 end
 
+-- Resets the per-day counters when the UTC day changes (also mid-session).
+function Wallet.rollover(data: any, unix: number)
+	local today = unix // 86400
+	if data.stats.earnedDay ~= today then
+		data.stats.earnedDay = today
+		data.stats.earnedToday = 0
+		data.stats.cashProductsToday = 0
+	end
+end
+
 function Wallet.grant(data: any, amount: number, source: Source): (boolean, string?)
 	if not validAmount(amount) then
 		return false, "invalid amount"

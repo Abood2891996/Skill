@@ -256,6 +256,29 @@ local CUTSCENES = {
 			'"Find them. Then decide what this city deserves." - Iris Vale',
 		},
 	},
+	second_ledger = {
+		color = Theme.Colors.Gold,
+		lines = {
+			'"The Blackout was never Victor\'s doing alone. The whole council knew - and looked away."',
+			'"I hid the Heart, and then I hid myself, so nobody could make me give it back."',
+			'"Now the city has its light again. The only question left is whether it deserves its founder."',
+		},
+	},
+	iris_revealed = {
+		color = Theme.Colors.Lumen,
+		focus = "spire_lobby",
+		lines = {
+			"The Halcyon Wire runs a special edition. The ferry horn sounds three times.",
+			"Iris Vale steps into the sunlight at Port Lumen for the first time in ten years.",
+		},
+	},
+	iris_secret = {
+		color = Theme.Colors.TextDim,
+		lines = {
+			"You close the Second Ledger and hand it back.",
+			'"Thank you," she says. "Some stories are better kept." The archive goes quiet again.',
+		},
+	},
 	ending_public = {
 		color = Theme.Colors.Lumen,
 		focus = "spire_lobby",

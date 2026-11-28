@@ -796,6 +796,49 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 		})
 		Kit.prompt(exit, "Climb up", "To Ironworks", 0.5, 10)
 		L.undercity_arrival = p + Vector3.new(-80, 2, 0)
+
+		-- The Deep Archive (Chapter 6): shelves of records and a terminal that still hums.
+		local a = L.deep_archive
+		local archive = Kit.model("DeepArchive", f("deep_archive"))
+		for i = -2, 2 do
+			Kit.part({
+				Name = "Shelf",
+				Size = Vector3.new(2, 14, 18),
+				CFrame = CFrame.new(a + Vector3.new(i * 7, 7, 14)),
+				Color = Color3.fromRGB(70, 55, 40),
+				Material = Enum.Material.WoodPlanks,
+				Parent = archive,
+			})
+		end
+		local terminal = storyProp(
+			archive,
+			"archive_terminal",
+			a + Vector3.new(0, 3, -6),
+			Vector3.new(5, 4, 2),
+			Color3.fromRGB(40, 60, 70),
+			"Wake terminal",
+			"Archive terminal",
+			2
+		)
+		Kit.light(terminal, Color3.fromRGB(90, 230, 255), 24, 1.5)
+		Kit.part({
+			Name = "Desk",
+			Size = Vector3.new(6, 2.6, 3),
+			CFrame = CFrame.new(a + Vector3.new(12, 1.3, -6)),
+			Color = Color3.fromRGB(80, 60, 45),
+			Material = Enum.Material.Wood,
+			Parent = archive,
+		})
+		storyProp(
+			archive,
+			"second_ledger",
+			a + Vector3.new(12, 2.9, -6),
+			Vector3.new(2.4, 0.5, 1.8),
+			Color3.fromRGB(30, 60, 110),
+			"Read",
+			"The Second Ledger",
+			1.5
+		)
 	end
 
 	--------------------------------------------------------------- CORAL COAST
@@ -929,27 +972,112 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 		end
 	end
 	do
+		-- Velvet Lounge: a real hollow room. Entry is through the VipDoor prompt (VIP or
+		-- Insider perk, checked on the server); the walls are closed so nobody walks in.
 		local p = L.vip_lounge + Vector3.new(0, 2, 0)
-		local m = building(
-			f("vip_lounge"),
-			"VelvetLounge",
-			p,
-			Vector3.new(36, 16, 30),
-			Color3.fromRGB(70, 20, 40),
-			Enum.Material.Fabric,
-			"VELVET LOUNGE"
+		local m = Kit.model("VelvetLounge", f("vip_lounge"), true)
+		local w, l, h = 40, 32, 16
+		local wall = Color3.fromRGB(70, 20, 40)
+		Kit.part({
+			Name = "Floor",
+			Size = Vector3.new(w, 1, l),
+			CFrame = CFrame.new(p + Vector3.new(0, 0.5, 0)),
+			Color = Color3.fromRGB(25, 12, 20),
+			Material = Enum.Material.Marble,
+			Parent = m,
+		})
+		Kit.part({
+			Name = "Roof",
+			Size = Vector3.new(w, 1, l),
+			CFrame = CFrame.new(p + Vector3.new(0, h, 0)),
+			Color = wall,
+			Material = Enum.Material.Fabric,
+			Parent = m,
+		})
+		for _, side in { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } } do
+			local size = if side[1] ~= 0 then Vector3.new(1, h, l) else Vector3.new(w, h, 1)
+			Kit.part({
+				Name = "Wall",
+				Size = size,
+				CFrame = CFrame.new(p + Vector3.new(side[1] * w / 2, h / 2, side[2] * l / 2)),
+				Color = wall,
+				Material = Enum.Material.Fabric,
+				Parent = m,
+			})
+		end
+		local sign = Kit.part({
+			Name = "Sign",
+			Size = Vector3.new(26, 4, 0.6),
+			CFrame = CFrame.new(p + Vector3.new(0, h + 2.5, -l / 2 - 0.4)),
+			Color = Color3.fromRGB(16, 18, 26),
+			Parent = m,
+		})
+		Kit.sign(
+			sign,
+			"VELVET LOUNGE",
+			{
+				face = Enum.NormalId.Front,
+				color = Color3.fromRGB(255, 200, 120),
+				background = Color3.fromRGB(16, 18, 26),
+			}
 		)
+		local bar = Kit.part({
+			Name = "Bar",
+			Size = Vector3.new(20, 4, 3),
+			CFrame = CFrame.new(p + Vector3.new(0, 2.5, l / 2 - 4)),
+			Color = Color3.fromRGB(200, 160, 60),
+			Material = Enum.Material.Foil,
+			Parent = m,
+		})
+		Kit.light(bar, Color3.fromRGB(255, 120, 180), 26, 1.2)
+		Kit.part({
+			Name = "NeonStrip",
+			Size = Vector3.new(w - 2, 0.4, 0.4),
+			CFrame = CFrame.new(p + Vector3.new(0, h - 1.5, l / 2 - 1)),
+			Color = Color3.fromRGB(255, 60, 160),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+			Parent = m,
+			Tags = { "NightLight" },
+		})
+		for i = -1, 1, 2 do
+			local sofa = Kit.part({
+				Name = "Sofa",
+				Size = Vector3.new(4, 2.4, 12),
+				CFrame = CFrame.new(p + Vector3.new(i * (w / 2 - 4), 1.7, 0)),
+				Color = Color3.fromRGB(120, 20, 60),
+				Material = Enum.Material.Fabric,
+				Parent = m,
+			})
+			local seat = Instance.new("Seat")
+			seat.Size = Vector3.new(3, 1, 10)
+			seat.CFrame = sofa.CFrame * CFrame.new(0, 1.4, 0)
+			seat.Anchored = true
+			seat.Transparency = 1
+			seat.Parent = m
+		end
 		local vipDoor = Kit.part({
 			Name = "VipDoor",
 			Size = Vector3.new(6, 10, 0.6),
-			CFrame = CFrame.new(p + Vector3.new(0, 5.8, -15.4)),
+			CFrame = CFrame.new(p + Vector3.new(0, 5.8, -l / 2 - 0.4)),
 			Color = Color3.fromRGB(200, 160, 60),
 			Material = Enum.Material.Foil,
 			Parent = m,
 			Tags = { "VipDoor" },
 		})
 		Kit.prompt(vipDoor, "Enter", "Velvet Lounge (VIP & Insider)", 0, 10)
-		L.vip_inside = p + Vector3.new(0, 3, 0)
+		local exit = Kit.part({
+			Name = "VipExit",
+			Size = Vector3.new(6, 10, 0.6),
+			CFrame = CFrame.new(p + Vector3.new(0, 5.8, -l / 2 + 0.9)),
+			Color = Color3.fromRGB(80, 50, 40),
+			Material = Enum.Material.Wood,
+			Parent = m,
+			Tags = { "VipExit" },
+		})
+		Kit.prompt(exit, "Leave", "Neon Pier", 0, 10)
+		L.vip_inside = p + Vector3.new(0, 2, 0)
+		L.vip_outside = p + Vector3.new(0, 1, -l / 2 - 10)
 	end
 	do
 		local p = L.stage + Vector3.new(0, 2, 0)

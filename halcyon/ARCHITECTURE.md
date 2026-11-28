@@ -9,17 +9,18 @@ halcyon/
     Config/      all tunable data: economy, districts, vehicles, homes, jobs, products,
                  events, collectibles, cosmetics, sounds, Story/{Quests,Characters}
     Domain/      PURE game logic (no engine APIs, fully unit-tested):
-                 QuestEngine, JobEngine, Wallet, Progression, Prosperity, Standing,
-                 Stamps, DailyRotation
+                 QuestEngine, JobEngine, RaceEngine, CrewEngine, TradeEngine, DistrictCup,
+                 Season, Wallet, Progression, Prosperity, Standing, Stamps, DailyRotation
     Util/        Signal, Schema (network validation), RateLimiter, Rng, TableUtil, Format
     Net/         client networking helper
   src/server  → ServerScriptService.Server
     init.server.luau          bootstrap: Init all services, then Start (Data last)
     Data/        SessionStore, ReceiptProcessor (pure + tested), Template (save shape)
-    Services/    18 services (below)
+    Services/    23 services + Telemetry (below)
     World/       CityBuilder, Styles, Landmarks, VehicleFactory, InteriorBuilder, Kit
   src/client  → StarterPlayerScripts.Client
-    Controllers/ State, HUD, Phone, Dialogue, Vehicle, WorldFX, Intro
+    Controllers/ State, HUD, Phone, Dialogue, Vehicle, WorldFX, Intro, Race, Trade, MapView,
+                 PhotoMode, Radio
     UI/          Theme, Components
   tests/         run.luau (runner), specs/, mock/Roblox.luau, compile.luau, check.sh
   tools/luaurun  Rust host for the official Luau VM (test runner)
@@ -46,7 +47,12 @@ halcyon/
 | CollectibleService | 30 Lumen Shards, milestones. |
 | NPCService | 6 story characters, 18 ambient townsfolk that follow players around the city. |
 | SocialService | Nameplates (name/title/class/reputation), titles, trails, daily stamps, Premium thanks. |
-| InteractionService | Story props, Spire elevators, Undercity hatch, telescope, kiosks. Teleports stream first. |
+| InteractionService | Story props, Spire elevators, Undercity hatch, Velvet Lounge doors, telescope, kiosks. Teleports stream first. |
+| RaceService | Race lobbies, countdowns, checkpoint validation (RaceEngine), rewards, records. |
+| CupService | Weekly District Cup: buffered points → shared DataStore every 2 min (UpdateAsync), weekly rewards. |
+| SeasonService | Current season, decorations, season broadcast. Seasonal quests rotate in QuestService. |
+| CrewService | Crews persisted per crew key; every change is a CrewEngine op inside UpdateAsync. |
+| TradeService | Vehicle trades (TradeEngine), proximity checks, immediate saves, trade log. |
 
 ## Security model (server authority)
 
@@ -83,7 +89,8 @@ Roblox prompt → player confirms → ProcessReceipt(receipt)
 
 ## Performance
 
-- Measured on the mock build: **3,686 parts**, 364 models, 142 point lights, 108 signs.
+- Measured on the simulated build: **3,706 parts**, 365 models, 144 point lights (plus
+  ~72 seasonal decoration parts and 36 lights at runtime).
 - `StreamingEnabled` (target radius 768), buildings are `Atomic` models, towers use
   `StreamingMesh` LOD, the Spire and Ferris wheel are `Persistent` landmarks.
 - Anchored static world; small parts have shadows off; decorative parts are non-colliding.
@@ -103,4 +110,5 @@ Roblox prompt → player confirms → ProcessReceipt(receipt)
 | Content | Every quest/NPC/location/job/vehicle reference resolves | `QuestContent.spec`, `Config.spec` |
 | World | Real CityBuilder/VehicleFactory/InteriorBuilder against an engine mock | `WorldSmoke.spec` |
 | Build | Rojo builds the place file | `rojo build` |
+| End-to-end | Engine simulation: all services + real client UI, multiple players, fuzzing | `Integration.spec`, `Features.spec`, `tests/mock/Roblox.luau` |
 | In-engine | **Not run** (no Studio here) — checklist in docs/RUNBOOK.md | — |

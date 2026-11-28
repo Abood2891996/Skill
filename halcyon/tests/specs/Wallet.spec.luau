@@ -5,6 +5,16 @@ local function data()
 end
 
 describe("Wallet", function()
+	it("rolls daily counters over at UTC midnight, even mid-session", function()
+		local d = { stats = { earnedDay = 10, earnedToday = 500, cashProductsToday = 5 } }
+		Wallet.rollover(d, 10 * 86400 + 100)
+		expect(d.stats.earnedToday).toBe(500)
+		Wallet.rollover(d, 11 * 86400 + 1)
+		expect(d.stats.earnedToday).toBe(0)
+		expect(d.stats.cashProductsToday).toBe(0)
+		expect(d.stats.earnedDay).toBe(11)
+	end)
+
 	it("grants valid amounts and tracks earned cash only for play sources", function()
 		local d = data()
 		expect((Wallet.grant(d, 50, "job"))).toBeTruthy()

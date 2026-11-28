@@ -4,6 +4,10 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local EventsConfig = require(ReplicatedStorage.Shared.Config.Events)
+local Standing = require(ReplicatedStorage.Shared.Domain.Standing)
+
+local GALA_MIN_NET_WORTH = 750_000 -- Elite class and above
+local GALA_INVITES = 3
 
 local EventService = {}
 local S: any
@@ -11,6 +15,8 @@ local S: any
 local activeEvent: any = nil
 local endsAt = 0
 local joined: { [Player]: boolean } = {}
+local galaInvites: { [Player]: number } = {} -- invites sent this event
+local galaGuests: { [Player]: boolean } = {}
 
 function EventService.active()
 	return activeEvent
@@ -65,6 +71,7 @@ local function credit(player: Player)
 	S.Economy.addRep(player, 5)
 	S.Economy.grantCash(player, 400, "event")
 	S.Quests.event(player, { type = "event_join" })
+	S.Cup.add(player, "event")
 	S.Prosperity.contribute(activeEvent.district, "event")
 	S.State.notify(
 		player,
@@ -76,6 +83,8 @@ local function startEvent(def)
 	activeEvent = def
 	endsAt = Workspace:GetServerTimeNow() + def.duration
 	joined = {}
+	galaInvites = {}
+	galaGuests = {}
 	if def.effects.weather then
 		Workspace:SetAttribute("Weather", def.effects.weather)
 	end
@@ -141,7 +150,67 @@ function EventService:Init(services)
 	S = services
 end
 
+-- Exposed for tests and admin tools: starts an event by id right now.
+function EventService.startNow(id: string)
+	for _, e in EventsConfig.List do
+		if e.id == id then
+			startEvent(e)
+			return true
+		end
+	end
+	return false
+end
+
+function EventService.canHostGala(player: Player): boolean
+	local profile = S.Data.get(player)
+	return activeEvent ~= nil
+		and activeEvent.id == "golden_hour"
+		and profile ~= nil
+		and Standing.netWorth(profile.data) >= GALA_MIN_NET_WORTH
+end
+
 function EventService:Start()
+	S.Net.handle("GalaInvite", { S.Net.Schema.integer(1, 2 ^ 53) }, 0.5, 3, function(player, userId)
+		if not activeEvent or activeEvent.id ~= "golden_hour" then
+			return false, "Gala invitations open during the Golden Hour Gala."
+		end
+		if not EventService.canHostGala(player) then
+			return false, "Only Elite residents (net worth $750k+) can invite guests."
+		end
+		local guest = game:GetService("Players"):GetPlayerByUserId(userId)
+		if not guest or guest == player or not S.Data.get(guest) then
+			return false, "That player isn't here."
+		end
+		if galaGuests[guest] then
+			return false, guest.DisplayName .. " is already on the guest list."
+		end
+		if (galaInvites[player] or 0) >= GALA_INVITES then
+			return false, "You've used all " .. GALA_INVITES .. " invitations for this Gala."
+		end
+		galaInvites[player] = (galaInvites[player] or 0) + 1
+		galaGuests[guest] = true
+		S.Economy.applyReward(guest, { rep = 10, title = "title_gala_guest" }, "event")
+		S.Economy.addRep(player, 5)
+		S.State.notify(
+			guest,
+			{
+				kind = "event",
+				title = "You're invited!",
+				text = player.DisplayName
+					.. " invited you to the Golden Hour Gala in Crestview Hills. +10 reputation",
+			}
+		)
+		S.State.notify(
+			player,
+			{
+				kind = "social",
+				title = "Invitation sent",
+				text = guest.DisplayName .. " is on your guest list.",
+			}
+		)
+		return true
+	end)
+
 	Workspace:SetAttribute("Weather", "clear")
 	S.Zone.DistrictEntered:Connect(function(player, district)
 		if activeEvent and activeEvent.district == district then
@@ -153,6 +222,8 @@ function EventService:Start()
 	end)
 	Players.PlayerRemoving:Connect(function(p)
 		joined[p] = nil
+		galaInvites[p] = nil
+		galaGuests[p] = nil
 	end)
 	task.spawn(function()
 		task.wait(90) -- let new servers settle before the first event

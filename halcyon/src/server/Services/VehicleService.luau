@@ -169,6 +169,22 @@ local function spawnModel(player: Player, def, isJob: boolean): (Model?, string?
 	return model, nil
 end
 
+-- True when the player sits in the driver seat of their OWN personal vehicle (not a job
+-- vehicle). `boat` selects boats vs land vehicles.
+function VehicleService.isDriving(player: Player, boat: boolean): boolean
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local seat = humanoid and humanoid.SeatPart
+	if not seat or seat.Name ~= "DriveSeat" then
+		return false
+	end
+	local model = seat.Parent
+	if not model or model:GetAttribute("OwnerId") ~= player.UserId or model:GetAttribute("JobVehicle") then
+		return false
+	end
+	return (model:GetAttribute("Class") == "boat") == boat
+end
+
 function VehicleService.despawn(player: Player)
 	local m = active[player]
 	if m then

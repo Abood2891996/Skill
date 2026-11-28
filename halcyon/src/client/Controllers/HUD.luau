@@ -21,6 +21,7 @@ local player = Players.LocalPlayer
 local gui: ScreenGui
 local refs: { [string]: any } = {}
 local trackedTarget: Vector3? = nil
+local gpsOverride: Vector3? = nil -- set from the Phone ("GPS to start" etc.)
 local districtName = {}
 for _, d in Districts.List do
 	districtName[d.id] = d
@@ -49,15 +50,12 @@ local function statusCard()
 		"Newcomer",
 		{ Parent = card, Position = UDim2.fromOffset(0, 34), Font = Theme.Fonts.Heading, TextSize = 14 }
 	)
-	refs.rep = C.label(
-		"Unknown · 0 rep",
-		{
-			Parent = card,
-			Position = UDim2.fromOffset(0, 52),
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-		}
-	)
+	refs.rep = C.label("Unknown · 0 rep", {
+		Parent = card,
+		Position = UDim2.fromOffset(0, 52),
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+	})
 	local bar = C.new("Frame", {
 		Parent = card,
 		Position = UDim2.fromOffset(0, 76),
@@ -218,6 +216,14 @@ local function showNextToast()
 	end)
 end
 
+function HUD.target(): Vector3?
+	return gpsOverride or trackedTarget
+end
+
+function HUD.setGps(pos: Vector3?)
+	gpsOverride = pos
+end
+
 function HUD.toast(note)
 	if #toastQueue > 6 then
 		table.remove(toastQueue, 1) -- never let toasts pile up into spam
@@ -340,7 +346,7 @@ local function waypoint()
 		CastShadow = false,
 	})
 	RunService.RenderStepped:Connect(function()
-		local target = trackedTarget
+		local target = gpsOverride or trackedTarget
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		if not target or not root then
 			bb.Enabled = false
@@ -351,6 +357,9 @@ local function waypoint()
 		beacon.Position = target + Vector3.new(0, 6, 0)
 		pillar.Position = target + Vector3.new(0, 150, 0)
 		local d = (root.Position - target).Magnitude
+		if gpsOverride and d < 40 then
+			gpsOverride = nil
+		end
 		pillar.Transparency = if d < 60 then 1 else 0.7
 		dist.Text = string.format("%dm", math.floor(d * 0.28))
 		icon.BackgroundColor3 = if State.data

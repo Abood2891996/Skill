@@ -295,6 +295,22 @@ local Vehicles: { Vehicle } = {
 	},
 }
 
+-- Halcyon Insider: one exclusive paint per calendar month, kept forever once granted.
+local INSIDER_COLORS = {
+	{ "Ice Lumen", { 170, 240, 255 } },
+	{ "Valentine Neon", { 255, 70, 140 } },
+	{ "Spring Mint", { 150, 240, 190 } },
+	{ "Storm Slate", { 90, 100, 120 } },
+	{ "Bloom Lilac", { 200, 160, 255 } },
+	{ "Tide Cyan", { 40, 210, 230 } },
+	{ "Solar Flare", { 255, 170, 40 } },
+	{ "Coral Reef", { 255, 110, 110 } },
+	{ "Harvest Amber", { 220, 140, 50 } },
+	{ "Lantern Red", { 200, 40, 40 } },
+	{ "Frost Pearl", { 235, 240, 250 } },
+	{ "Winter Glow", { 255, 230, 160 } },
+}
+
 local Paints = {
 	{ id = "paint_stock", name = "Factory", price = 0, color = nil },
 	{ id = "paint_midnight", name = "Midnight Blue", price = 1_500, color = { 20, 30, 70 } },
@@ -322,6 +338,39 @@ local Paints = {
 		material = "Foil",
 	},
 }
+
+-- Seasonal paints: earned by finishing that season's mission chain (never sold).
+for _, entry in
+	{
+		{ "paint_bloom", "Blossom Pink", { 255, 170, 210 } },
+		{ "paint_tide", "Tidewater", { 40, 200, 220 } },
+		{ "paint_harvest", "Lantern Orange", { 255, 140, 50 } },
+		{ "paint_winter", "Glacier", { 210, 235, 255 } },
+	}
+do
+	table.insert(
+		Paints,
+		{
+			id = entry[1],
+			name = entry[2],
+			price = nil,
+			color = entry[3],
+			material = "Foil",
+			note = "Seasonal reward",
+		}
+	)
+end
+
+for month, entry in INSIDER_COLORS do
+	table.insert(Paints, {
+		id = "paint_insider_" .. month,
+		name = "Insider: " .. entry[1],
+		price = nil,
+		color = entry[2],
+		material = "Neon",
+		note = "Halcyon Insider exclusive (month " .. month .. ")",
+	})
+end
 
 return {
 	List = Vehicles,

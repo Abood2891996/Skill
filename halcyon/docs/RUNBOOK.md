@@ -38,6 +38,14 @@ Without it the game runs on in-memory data and warns: "Using IN-MEMORY data".
 - [ ] At night, street lights and windows light up.
 - [ ] Device emulator (Test → Device): iPhone SE and a tablet. Check the HUD, Phone and dialogue fit.
 - [ ] Team Test with 2 players: co-op firefighter crew bonus, Open House visit and like.
+- [ ] Races: drive the scoot to Grid Sprint's start (Phone > Jobs > Races > GPS), join,
+      and check the coral checkpoint rings line up with the roads.
+- [ ] Crews and trading with a second player (both level 5+/10+ via play or Studio command bar).
+- [ ] Photo mode (K) hides the interface; the minimap follows you.
+
+To test level-locked features quickly in Studio, open the command bar while playing
+(server) and run, for example:
+`require(game.ServerScriptService.Server.Services.EconomyService).addXp(game.Players:GetPlayers()[1], 50000)`
 
 ## E. Set up monetization (Creator Dashboard)
 1. Publish the place (File → Publish to Roblox).
@@ -58,7 +66,7 @@ Audio, check the license). Paste asset ids (`rbxassetid://123...`) into
 `src/shared/Config/Sounds.luau`. Empty slots stay silent; nothing breaks.
 
 ## G. Before every publish
-From `halcyon/`: `bash tests/check.sh` (lint, compile, 67 tests, Rojo build). It must end
+From `halcyon/`: `bash tests/check.sh` (lint, compile, 143 tests, Rojo build). It must end
 with `ALL CHECKS PASSED`.
 
 ## H. Recommended next tools (on your computer)

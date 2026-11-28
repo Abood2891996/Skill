@@ -333,6 +333,92 @@ quest({
 	rewards = { cash = 10_000, xp = 1_000, rep = 50, news = "headline_finale" },
 })
 
+------------------------------------------------------------------ CHAPTER 6: THE SECOND LEDGER
+quest({
+	id = "ch6_static",
+	kind = "main",
+	chapter = 6,
+	title = "Static",
+	premise = "Weeks after the Spire lit up, the Halcyon Wire receives a transmission from beneath the city. It is signed 'I.V.'",
+	requires = { "ch5_headline" },
+	stages = {
+		{ text = "Ask Juno about the transmission.", objectives = { { type = "talk", npc = "juno" } } },
+		{
+			text = "Return to the Lumen Vault.",
+			objectives = { { type = "reach", location = "ledger_vault" } },
+		},
+	},
+	rewards = { cash = 15_000, xp = 1_500, rep = 50 },
+})
+quest({
+	id = "ch6_archive",
+	kind = "main",
+	chapter = 6,
+	title = "The Deep Archive",
+	premise = "Behind the Vault, a door that wasn't there before stands open.",
+	requires = { "ch6_static" },
+	stages = {
+		{ text = "Find the Deep Archive.", objectives = { { type = "reach", location = "deep_archive" } } },
+		{
+			text = "Wake the archive terminal.",
+			objectives = { { type = "interact", target = "archive_terminal" } },
+		},
+		{ text = "Speak to the Archivist.", objectives = { { type = "talk", npc = "archivist" } } },
+	},
+	rewards = { cash = 18_000, xp = 1_800, rep = 60 },
+})
+quest({
+	id = "ch6_proof",
+	kind = "main",
+	chapter = 6,
+	title = "Proof of Heart",
+	premise = "The Archivist won't say more until you prove the city trusts you - and that you finished what Iris started.",
+	requires = { "ch6_archive" },
+	stages = {
+		{ text = "Collect 25 Lumen Shards.", objectives = { { type = "stat", stat = "shards", min = 25 } } },
+		{ text = "Finish 10 job tasks for the city.", objectives = { { type = "job", count = 10 } } },
+		{ text = "Return to the Archivist.", objectives = { { type = "talk", npc = "archivist" } } },
+	},
+	rewards = { cash = 30_000, xp = 2_500, rep = 100 },
+})
+quest({
+	id = "ch6_choice",
+	kind = "main",
+	chapter = 6,
+	title = "The Second Ledger",
+	premise = "Iris Vale is alive. She hands you the Second Ledger: the true record of the Blackout. What the city learns is up to you.",
+	requires = { "ch6_proof" },
+	stages = {
+		{
+			text = "Read the Second Ledger.",
+			objectives = { { type = "interact", target = "second_ledger" } },
+		},
+		{
+			text = "Decide Iris Vale's future.",
+			objectives = {
+				{
+					type = "choice",
+					choiceId = "iris",
+					options = {
+						{
+							id = "reveal",
+							label = "Tell Halcyon the truth: Iris Vale is alive.",
+							flag = "iris_revealed",
+						},
+						{ id = "secret", label = "Keep her secret. Let her rest.", flag = "iris_secret" },
+					},
+				},
+			},
+		},
+		{ text = "Tell Marlo.", objectives = { { type = "talk", npc = "marlo" } } },
+	},
+	rewards = { cash = 40_000, xp = 3_000, rep = 120 },
+	flagRewards = {
+		iris_revealed = { title = "title_truthteller", rep = 80 },
+		iris_secret = { title = "title_keeper", cash = 60_000 },
+	},
+})
+
 ------------------------------------------------------------------ SIDE QUESTS
 quest({
 	id = "side_open_water",
@@ -427,10 +513,31 @@ quest({
 	rewards = { cash = 50_000, xp = 2_000, rep = 100, title = "title_courier_legend" },
 })
 
+quest({
+	id = "side_street_legal",
+	kind = "side",
+	title = "Street Legal",
+	giver = "dex",
+	premise = "Dex wants to see if the newcomer can drive like the Foundry crew used to.",
+	requires = { "ch2_pier" },
+	stages = {
+		{ text = "Finish 2 races (Phone > Jobs > Races).", objectives = { { type = "race", count = 2 } } },
+		{ text = "Tell Dex how it went.", objectives = { { type = "talk", npc = "dex" } } },
+	},
+	rewards = { cash = 6_000, xp = 500, rep = 30 },
+})
+
 ------------------------------------------------------------------ DAILY / WEEKLY POOLS
 -- The DailyRotation module picks 3 dailies and 2 weeklies per period from these pools,
 -- seeded by date so every server shows the same missions.
 local Daily = {
+	{
+		id = "d_race",
+		kind = "daily",
+		title = "Green Light",
+		stages = { { text = "Finish a race.", objectives = { { type = "race", count = 1 } } } },
+		rewards = { cash = 2_000, xp = 200 },
+	},
 	{
 		id = "d_courier3",
 		kind = "daily",
@@ -523,6 +630,13 @@ local Daily = {
 }
 local Weekly = {
 	{
+		id = "w_races3",
+		kind = "weekly",
+		title = "Circuit Week",
+		stages = { { text = "Finish 3 races.", objectives = { { type = "race", count = 3 } } } },
+		rewards = { cash = 15_000, xp = 1_400, rep = 40 },
+	},
+	{
 		id = "w_jobs40",
 		kind = "weekly",
 		title = "Pillar of the Bay",
@@ -559,8 +673,106 @@ local Weekly = {
 	},
 }
 
+------------------------------------------------------------------ SEASONAL CHAINS
+-- Active only during their season (Config/Seasons). Same missions return next year.
+local Seasonal = {}
+local function seasonal(def)
+	def.kind = "seasonal"
+	table.insert(Seasonal, def)
+end
+for _, season in
+	{
+		{
+			id = "bloom",
+			name = "Spring Bloom",
+			hub = "maple_park",
+			job = "barista",
+			jobText = "café orders for the flower market",
+			final = "Rosa",
+			npc = "rosa",
+		},
+		{
+			id = "tide",
+			name = "Season of the Tide",
+			hub = "boardwalk",
+			job = nil,
+			jobText = "races",
+			final = "Marlo",
+			npc = "marlo",
+		},
+		{
+			id = "harvest",
+			name = "Harvest Lights",
+			hub = "spire_lobby",
+			job = "courier",
+			jobText = "lantern deliveries",
+			final = "Juno",
+			npc = "juno",
+		},
+		{
+			id = "winter",
+			name = "Winter Glow",
+			hub = "fire_hq",
+			job = "firefighter",
+			jobText = "gift-drive call-outs",
+			final = "Chief Ama",
+			npc = "chief_ama",
+		},
+	}
+do
+	seasonal({
+		id = "s_" .. season.id .. "_1",
+		season = season.id,
+		title = season.name .. ": Opening Day",
+		premise = "The city is dressed up for " .. season.name .. ". Go and see it.",
+		stages = {
+			{ text = "Visit the celebration.", objectives = { { type = "reach", location = season.hub } } },
+			{ text = "Join a city event.", objectives = { { type = "event_join", count = 1 } } },
+		},
+		rewards = { cash = 4_000, xp = 400, rep = 15 },
+	})
+	seasonal({
+		id = "s_" .. season.id .. "_2",
+		season = season.id,
+		requires = { "s_" .. season.id .. "_1" },
+		title = season.name .. ": Helping Hands",
+		premise = "Busy season. The city needs " .. season.jobText .. ".",
+		stages = {
+			{
+				text = "Help out: " .. season.jobText .. ".",
+				objectives = if season.job
+					then { { type = "job", job = season.job, count = 8 } }
+					else { { type = "race", count = 3 } },
+			},
+		},
+		rewards = { cash = 8_000, xp = 800, rep = 25 },
+	})
+	seasonal({
+		id = "s_" .. season.id .. "_3",
+		season = season.id,
+		requires = { "s_" .. season.id .. "_2" },
+		title = season.name .. ": Season's Pride",
+		premise = season.final .. " has something for whoever made this season special.",
+		stages = {
+			{
+				text = "Share the season: tour 2 Open Houses.",
+				objectives = { { type = "open_house", count = 2, label = "Open Houses toured" } },
+			},
+			{ text = "See " .. season.final .. ".", objectives = { { type = "talk", npc = season.npc } } },
+		},
+		rewards = {
+			cash = 12_000,
+			xp = 1_200,
+			rep = 40,
+			title = "title_" .. season.id,
+			cosmetic = "paint_" .. season.id,
+		},
+	})
+end
+
 return {
 	Story = Q,
+	Seasonal = Seasonal,
 	Daily = Daily,
 	Weekly = Weekly,
 	DailyCount = 3,

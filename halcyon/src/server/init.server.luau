@@ -26,6 +26,11 @@ local S = {
 	NPCs = require(Services.NPCService),
 	Social = require(Services.SocialService),
 	Interaction = require(Services.InteractionService),
+	Races = require(Services.RaceService),
+	Cup = require(Services.CupService),
+	Seasons = require(Services.SeasonService),
+	Crews = require(Services.CrewService),
+	Trades = require(Services.TradeService),
 }
 
 local ORDER = {
@@ -47,6 +52,11 @@ local ORDER = {
 	"NPCs",
 	"Social",
 	"Interaction",
+	"Races",
+	"Cup",
+	"Seasons",
+	"Crews",
+	"Trades",
 }
 
 for _, name in ORDER do

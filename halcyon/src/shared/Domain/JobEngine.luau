@@ -222,6 +222,8 @@ export type PayoutModifiers = {
 	event: number?, -- multiplier from active world event
 	vip: boolean?,
 	helpers: number?, -- other players who helped (co-op jobs)
+	tip: number?, -- taxi rider tip multiplier (1.0 - 1.4)
+	crew: boolean?, -- a crewmate is working nearby (+5%)
 }
 
 -- Returns cash, xp, rep for a finished task.
@@ -242,6 +244,10 @@ function JobEngine.payout(task: Task, now: number, mods: PayoutModifiers): (numb
 	mult *= mods.event or 1
 	if mods.vip then
 		mult *= 1.1
+	end
+	mult *= math.clamp(mods.tip or 1, 1, 1.5)
+	if mods.crew then
+		mult *= 1.05
 	end
 	local helpers = math.min(mods.helpers or 0, JobsConfig.CoopMaxHelpers)
 	if job.coop and helpers > 0 then

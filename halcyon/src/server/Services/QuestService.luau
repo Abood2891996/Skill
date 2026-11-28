@@ -10,6 +10,7 @@ local Quests = require(Shared.Config.Story.Quests)
 local Characters = require(Shared.Config.Story.Characters)
 local Standing = require(Shared.Domain.Standing)
 local Telemetry = require(script.Parent.Telemetry)
+local Season = require(Shared.Domain.Season)
 
 local QuestService = {}
 local S: any
@@ -24,6 +25,21 @@ for _, q in Quests.Daily do
 end
 for _, q in Quests.Weekly do
 	table.insert(all, q)
+end
+for _, q in Quests.Seasonal do
+	table.insert(all, q)
+end
+
+-- Main story always; seasonal chains only during their season.
+local function autoFilter(def): boolean
+	if def.kind == "main" then
+		return true
+	end
+	if def.kind == "seasonal" then
+		local current = Season.at(os.time())
+		return def.season == current.id
+	end
+	return false
 end
 
 local function ctx(player: Player)
@@ -61,6 +77,15 @@ local function rotate(player: Player)
 	end
 	swap(DailyRotation.dayKey(now), "dailyKey", Quests.Daily, Quests.DailyCount, "daily")
 	swap(DailyRotation.weekKey(now), "weeklyKey", Quests.Weekly, Quests.WeeklyCount, "weekly")
+	-- New season: clear last season's chain so it can be played again next year.
+	local _, seasonKey = Season.at(now)
+	if q.seasonKey ~= seasonKey then
+		q.seasonKey = seasonKey
+		for _, def in Quests.Seasonal do
+			q.active[def.id] = nil
+			q.completed[def.id] = nil
+		end
+	end
 end
 
 local function process(player: Player, results)
@@ -114,12 +139,23 @@ local function process(player: Player, results)
 				"story"
 			)
 			S.Net.push(player, "Cutscene", "ending_public")
+		elseif r.flag == "iris_revealed" then
+			S.News.post(
+				string.format(
+					"IRIS VALE IS ALIVE: %s brings Halcyon's founder home after ten years",
+					player.DisplayName
+				),
+				"story"
+			)
+			S.Net.push(player, "Cutscene", "iris_revealed")
+		elseif r.flag == "iris_secret" then
+			S.Net.push(player, "Cutscene", "iris_secret")
 		elseif r.flag == "ending_private" then
 			S.News.post("Ashgrove Holdings announces 'exclusive' power deal. Critics outraged.", "story")
 			S.Net.push(player, "Cutscene", "ending_private")
 		end
 	end
-	local started = engine:autoStart(profile.data.quests, ctx(player))
+	local started = engine:autoStart(profile.data.quests, ctx(player), autoFilter)
 	for _, id in started do
 		local def = engine:get(id)
 		S.State.notify(player, {
@@ -167,10 +203,10 @@ function QuestService.views(player: Player)
 			table.insert(list, v)
 		end
 	end
-	local order = { main = 1, side = 2, daily = 3, weekly = 4 }
+	local order = { main = 1, side = 2, seasonal = 3, daily = 4, weekly = 5 }
 	table.sort(list, function(a, b)
 		if a.kind ~= b.kind then
-			return order[a.kind] < order[b.kind]
+			return (order[a.kind] or 9) < (order[b.kind] or 9)
 		end
 		return a.id < b.id
 	end)
@@ -237,7 +273,7 @@ function QuestService:Start()
 	S.Data.ProfileLoaded:Connect(function(player)
 		rotate(player)
 		local q = state(player)
-		engine:autoStart(q, ctx(player))
+		engine:autoStart(q, ctx(player), autoFilter)
 		QuestService.refresh(player)
 	end)
 	-- Daily rotation for long sessions

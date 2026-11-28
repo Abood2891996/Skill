@@ -28,7 +28,7 @@
 | Product | Pocket Money / Payday / Windfall | 49 / 199 / 699 | +$8k / +$40k / +$160k (max 5 per day) |
 | Product | Sky Show | 99 | 2-minute server-wide fireworks with your name in the news |
 | Product | Billboard Shout-out | 39 | Your filtered message on city boards for 10 min, labelled "paid message" |
-| Subscription | Halcyon Insider | (set on dashboard) | Monthly paint, Insider title and trail, +$1,500 per daily stamp, lounge access |
+| Subscription | Halcyon Insider | (set on dashboard) | An exclusive neon paint every month (12 different, kept forever), Insider title and trail, +$1,500 per daily stamp, Velvet Lounge access |
 
 Prices are starting points. Use Roblox's price optimization tools after launch.
 

@@ -864,6 +864,7 @@ lighting.ClockTime = 9
 M.pushes = {}
 M.prompts = {}
 M.ownedPasses = {}
+M.subscribed = {}
 M.closeHandlers = {}
 M.isClient = false
 M.dataStores = {}
@@ -1022,8 +1023,9 @@ M.services = {
 		UserOwnsGamePassAsync = function(_, userId, passId)
 			return M.ownedPasses[userId .. ":" .. passId] == true
 		end,
-		GetUserSubscriptionStatusAsync = function()
-			return { IsSubscribed = false, IsRenewing = false }
+		GetUserSubscriptionStatusAsync = function(_, player, subId)
+			local on = M.subscribed[player.UserId .. ":" .. subId] == true
+			return { IsSubscribed = on, IsRenewing = on }
 		end,
 		PromptGamePassPurchase = function(_, player, id)
 			table.insert(M.prompts, { kind = "pass", player = player, id = id })

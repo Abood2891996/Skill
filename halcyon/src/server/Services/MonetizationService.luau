@@ -10,6 +10,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local Products = require(Shared.Config.Products)
 local ReceiptProcessor = require(script.Parent.Parent.Data.ReceiptProcessor)
+local Wallet = require(Shared.Domain.Wallet)
 local Telemetry = require(script.Parent.Telemetry)
 
 local MonetizationService = {}
@@ -89,6 +90,24 @@ local function applyPassContents(player: Player)
 			end
 		end
 		d.cosmetics.trail_insider = true
+		-- This month's exclusive Insider paint (kept forever once granted)
+		local month = (os.date("!*t", os.time()) :: any).month
+		local paintId = "paint_insider_" .. month
+		if not d.cosmetics[paintId] then
+			d.cosmetics[paintId] = true
+			S.State.notify(
+				player,
+				{
+					kind = "purchase",
+					title = "Insider paint",
+					text = "This month's exclusive paint is in your garage.",
+				}
+			)
+		end
+	end
+	-- Gold nameplate is applied automatically the first time (players can change it later)
+	if d.cosmetics.nameplate_gold and not d.cosmetics.nameplate_equipped then
+		d.cosmetics.nameplate_equipped = "nameplate_gold"
 	end
 	S.State.dirty(player)
 	S.Social.refreshNameplate(player)
@@ -263,14 +282,9 @@ function MonetizationService:Start()
 		return true, filtered
 	end)
 
-	-- Reset the per-day cash product counter with the daily stamp day.
+	-- Reset the per-day counters with the UTC day.
 	S.Data.ProfileLoaded:Connect(function(_, profile)
-		local today = os.time() // 86400
-		if profile.data.stats.earnedDay ~= today then
-			profile.data.stats.earnedDay = today
-			profile.data.stats.earnedToday = 0
-			profile.data.stats.cashProductsToday = 0
-		end
+		Wallet.rollover(profile.data, os.time())
 	end)
 end
 

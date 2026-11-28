@@ -1,48 +1,43 @@
 # DEVELOPMENT_ROADMAP — Halcyon
 
-## Where we are (v0.1 "First Ferry" — this build)
+## Where we are: v0.2 "Second Ledger"
 
-P0 and P1 are built, most of P2 is built, and parts of P3 are started. **No in-engine
-testing has been done yet** (this was built without Roblox Studio). The first milestone is
-therefore *Studio verification*, not new features.
+Everything that v0.1's roadmap listed for Milestones 2–4 that can be built without Roblox
+Studio is now built and covered by the end-to-end simulation. That includes Chapter 6,
+races, crews, trading, the District Cup, seasons, taxi riders, mentoring, Gala
+invitations, the map and minimap, photo mode and the radio. See docs/FEATURES.md for the
+exact list and what is still a placeholder.
 
-## Milestone 1 — Studio verification (owner, ~1–2 days)
-Follow `docs/RUNBOOK.md` §First run checklist:
-1. Sync with Rojo, press Play, read the Output window for errors.
-2. Tune vehicle feel (`WheelDirection`, steering sign, torque) — physics can only be
-   tuned in the engine.
-3. Walk the Chapter 1 path end to end. Check NPCs stand on the ground and the waypoints line up.
-4. Test on a phone (Studio device emulator + a real phone via Team Test).
-5. Enable API Services, then test saving: rejoin and check your cash persists.
-6. Create the passes/products on the Creator Dashboard and paste the ids into `Config/Products`.
+## Milestone 1 — Studio verification (owner, first)
+Follow `docs/RUNBOOK.md` §D. Everything has passed automated checks, but **nothing has run
+inside Roblox yet**:
+1. Sync with Rojo, Play, and read Output for errors.
+2. Tune vehicle feel (`WheelDirection`, steering sign, torque) and check that race checkpoints sit on roads.
+3. Play Chapter 1 on a phone (device emulator + Team Test).
+4. Enable API Services and confirm saving, crews and the District Cup persist.
+5. Create the passes/products/subscription and paste the ids into `Config/Products`.
 
-## Milestone 2 — Polish (P1/P2 finish)
-- Licensed audio: engines, horns, UI, ambience (slots in `Config/Sounds`).
-- Replace the code-built pedestrians' default look with outfits (HumanoidDescription accessories).
-- Mini-map / full map in the Phone with district prosperity heat.
-- Taxi rider stories (branching tips), photo mode.
-- Swap `SessionStore` for ProfileStore if preferred (contained change in `DataService`).
-- Turn on `--!strict` type checking with luau-lsp in VS Code and fix the reports.
+## Milestone 2 — Content polish (needs Studio or assets)
+- Licensed audio: engines, horns, UI, ambience, radio stations (`Config/Sounds`).
+- Pedestrian clothing and accessories (HumanoidDescription asset ids).
+- Turn on `--!strict` with luau-lsp in VS Code and fix the reports.
+- Optional: swap SessionStore for ProfileStore (contained change in `DataService`).
 
-## Milestone 3 — Social season (P2)
-- Crews (social clubs) with a shared clubhouse home and crew Open Houses.
-- Weekly Block Party finals: districts compete on prosperity and the winner gets a city-wide party.
-- Apprentice system (veterans mentor newcomers on co-op jobs).
-- Gala invitations for Elite+ players.
-
-## Milestone 4 — Live ops (P3)
-- Seasonal map variants (Season of the Tide), seasonal titles and paints.
-- Optional seasonal pass, only if retention data says players want more structure. It
-  must be free-track-first, with no FOMO timers on Robux items.
-- Chapter 6 "The Second Ledger" (Undercity expansion).
-- Safe trading desk (after a security review; escrow + session lock).
+## Milestone 3 — Next features (P3)
+- Crew clubhouses (a shared crew home with crew Open Houses).
+- Seasonal map variants (flooded docks in the Tide season, snow in winter).
+- Photo contest on the news screens; free camera for photo mode.
+- City Council weekly vote on the next week's events.
+- Vintage car restoration chain at Rustbelt Garage.
+- Chapter 7, after the Iris choice.
+- Optional seasonal pass, **only if** analytics show players want more structure
+  (free track first, no timers on Robux items).
 
 ## Update cadence (suggested)
-- Weekly: rotate the event weights, tune economy from analytics, write fresh news headlines.
-- Monthly: one new side-mission chain plus a new earnable paint or title.
-- Quarterly: a district or chapter.
+- Weekly: tune event weights and economy from analytics, write fresh headlines; the Cup resets itself.
+- Monthly: a new side-mission chain and a new earnable paint or title; Insider paints rotate on their own.
+- Quarterly: a new chapter, district or race track (all data-driven).
 
-## Metrics to watch (AnalyticsService, already instrumented)
-Onboarding funnel (joined → intro → met Marlo → first job → first vehicle → chapter 1),
-economy sources/sinks by transaction type, level-ups, quest completions, passes
-purchased, and products granted. Use them to remove friction, **not** to pressure spending.
+## Metrics to watch (already instrumented)
+Onboarding funnel, economy sources and sinks, level-ups, quest completions, passes,
+products and trades. Use them to remove friction, never to pressure spending.

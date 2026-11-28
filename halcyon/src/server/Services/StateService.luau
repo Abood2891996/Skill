@@ -43,6 +43,8 @@ local function build(player: Player, data: any)
 		quests = S.Quests.views(player),
 		flags = data.quests.flags,
 		shards = data.shards,
+		races = data.races,
+		crew = S.Crews.view(player),
 		shardCount = data.stats.shards,
 		stamps = { count = data.stamps.count, next = nextStamp },
 		jobs = jobs,
