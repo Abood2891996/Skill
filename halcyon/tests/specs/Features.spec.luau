@@ -633,6 +633,28 @@ describe("v0.3 playability", function()
 		noErrors("car button")
 	end)
 
+	it("asking for a car in the middle of a block puts it on the nearest real street", function()
+		local CityLayout = use("src/shared/Domain/CityLayout")
+		invoke(dee, "DespawnVehicle")
+		M.moveTo(dee, Vector3.new(0, 1, 120)) -- a block centre, far from the road centre lines
+		M.advance(9)
+		local ok, err = invoke(dee, "SpawnVehicle", "scoot")
+		expect(ok).toBeTruthy()
+		local car = vehicleOf(dee)
+		local p = car.PrimaryPart.Position
+		local road = CityLayout.nearestRoad(p.X, p.Z, 5)
+		expect(road ~= nil).toBeTruthy() -- the car sits on a road centre line
+		-- inside a home (far above the city) it explains what to do instead of failing
+		M.moveTo(dee, Vector3.new(0, 3000, 0))
+		M.advance(9)
+		local ok2, why = invoke(dee, "SpawnVehicle", "scoot")
+		expect(ok2).toBeFalsy()
+		expect(why:find("outside") ~= nil).toBeTruthy()
+		M.moveTo(dee, Vector3.new(0, 1, 120))
+		_ = err
+		noErrors("car on road")
+	end)
+
 	it("free car stands give anyone a City Rental (and it can't be summoned otherwise)", function()
 		local stand = tagged("RentalStand")
 		M.advance(9)

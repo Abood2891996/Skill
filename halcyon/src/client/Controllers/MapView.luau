@@ -251,23 +251,20 @@ local function drawOverlay()
 		local e =
 			rect(overlayLayer, ev.center.X, ev.center.Z, 60 / s, 60 / s, s, Theme.Colors.Coral, 0.15, 6, 12)
 		e.Rotation = 45
-		C.label(
-			"LIVE: " .. ev.name,
-			{
-				Parent = e,
-				Rotation = -45,
-				AnchorPoint = Vector2.new(0.5, 0),
-				Position = UDim2.new(0.5, 0, 1, 6),
-				Size = UDim2.fromOffset(160, 16),
-				TextSize = 12,
-				Font = Theme.Fonts.Heading,
-				TextXAlignment = Enum.TextXAlignment.Center,
-				TextColor3 = Theme.Colors.Coral,
-				TextStrokeTransparency = 0.3,
-				TextWrapped = false,
-				ZIndex = 13,
-			}
-		)
+		C.label("LIVE: " .. ev.name, {
+			Parent = e,
+			Rotation = -45,
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.new(0.5, 0, 1, 6),
+			Size = UDim2.fromOffset(160, 16),
+			TextSize = 12,
+			Font = Theme.Fonts.Heading,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			TextColor3 = Theme.Colors.Coral,
+			TextStrokeTransparency = 0.3,
+			TextWrapped = false,
+			ZIndex = 13,
+		})
 	end
 	if not hidden.shops then
 		for _, id in MapIcons.FreeCars do
@@ -296,19 +293,15 @@ local function drawOverlay()
 		local steps = math.clamp(math.floor(delta.Magnitude / 12), 1, 120)
 		for i = 0, steps, 2 do
 			local p = a + delta * (i / steps)
-			C.new(
-				"Frame",
-				{
-					Parent = overlayLayer,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					Position = UDim2.fromOffset(p.X, p.Y),
-					Size = UDim2.fromOffset(5, 5),
-					BackgroundColor3 = Theme.Colors.Gold,
-					BorderSizePixel = 0,
-					ZIndex = 12,
-				},
-				{ C.corner(UDim.new(1, 0)) }
-			)
+			C.new("Frame", {
+				Parent = overlayLayer,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromOffset(p.X, p.Y),
+				Size = UDim2.fromOffset(5, 5),
+				BackgroundColor3 = Theme.Colors.Gold,
+				BorderSizePixel = 0,
+				ZIndex = 12,
+			}, { C.corner(UDim.new(1, 0)) })
 		end
 		local t = rect(overlayLayer, target.X, target.Z, 18 / s, 18 / s, s, Theme.Colors.Gold, 0, 3, 14)
 		t.Rotation = 45
@@ -350,41 +343,31 @@ end
 
 function MapView.open(gui: ScreenGui)
 	MapView.close()
-	local root = C.new(
-		"Frame",
-		{
-			Parent = gui,
-			Name = "MapScreen",
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.fromRGB(8, 12, 20),
-			BackgroundTransparency = 0.05,
-			ZIndex = 60,
-		}
-	)
+	local root = C.new("Frame", {
+		Parent = gui,
+		Name = "MapScreen",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.fromRGB(8, 12, 20),
+		BackgroundTransparency = 0.05,
+		ZIndex = 60,
+	})
 	screen = root
-	local viewport = C.new(
-		"Frame",
-		{
-			Parent = root,
-			Name = "Viewport",
-			Position = UDim2.fromOffset(16, 64),
-			Size = UDim2.new(1, -252, 1, -80),
-			BackgroundColor3 = OCEAN,
-			ClipsDescendants = true,
-			ZIndex = 60,
-		},
-		{ C.corner(UDim.new(0, 12)) }
-	)
-	local canvas = C.new(
-		"Frame",
-		{
-			Parent = viewport,
-			Name = "Canvas",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromOffset(WORLD_W * BASE_SCALE, WORLD_H * BASE_SCALE),
-			ZIndex = 61,
-		}
-	)
+	local viewport = C.new("Frame", {
+		Parent = root,
+		Name = "Viewport",
+		Position = UDim2.fromOffset(16, 64),
+		Size = UDim2.new(1, -252, 1, -80),
+		BackgroundColor3 = OCEAN,
+		ClipsDescendants = true,
+		ZIndex = 60,
+	}, { C.corner(UDim.new(0, 12)) })
+	local canvas = C.new("Frame", {
+		Parent = viewport,
+		Name = "Canvas",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(WORLD_W * BASE_SCALE, WORLD_H * BASE_SCALE),
+		ZIndex = 61,
+	})
 	zoomScale = C.new("UIScale", { Parent = canvas, Scale = zoom })
 	canvasRef = canvas
 	drawBase(canvas, BASE_SCALE, true)
@@ -397,55 +380,42 @@ function MapView.open(gui: ScreenGui)
 			end)
 		end
 	end
-	overlayLayer = C.new(
-		"Frame",
-		{
-			Parent = canvas,
-			Name = "Live",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromScale(1, 1),
-			ZIndex = 62,
-		}
-	)
+	overlayLayer = C.new("Frame", {
+		Parent = canvas,
+		Name = "Live",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 62,
+	})
 
 	-- header
-	C.label(
-		"HALCYON BAY",
-		{
-			Parent = root,
-			Position = UDim2.fromOffset(20, 14),
-			Size = UDim2.fromOffset(400, 36),
-			Font = Theme.Fonts.Display,
-			TextSize = 30,
-			TextColor3 = Theme.Colors.Lumen,
-			ZIndex = 61,
-		}
-	)
-	C.label(
-		"Tap a place to set your GPS · drag to move · + / - to zoom",
-		{
-			Parent = root,
-			Position = UDim2.fromOffset(280, 22),
-			Size = UDim2.fromOffset(500, 20),
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-			ZIndex = 61,
-			TextWrapped = false,
-		}
-	)
-	C.button(
-		"✕  Close",
-		MapView.close,
-		{
-			Parent = root,
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -16, 0, 12),
-			Size = UDim2.fromOffset(120, 42),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-			ZIndex = 62,
-		}
-	)
+	C.label("HALCYON BAY", {
+		Parent = root,
+		Position = UDim2.fromOffset(20, 14),
+		Size = UDim2.fromOffset(400, 36),
+		Font = Theme.Fonts.Display,
+		TextSize = 30,
+		TextColor3 = Theme.Colors.Lumen,
+		ZIndex = 61,
+	})
+	C.label("Tap a place to set your GPS · drag to move · + / - to zoom", {
+		Parent = root,
+		Position = UDim2.fromOffset(280, 22),
+		Size = UDim2.fromOffset(500, 20),
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+		ZIndex = 61,
+		TextWrapped = false,
+	})
+	C.button("✕  Close", MapView.close, {
+		Parent = root,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -16, 0, 12),
+		Size = UDim2.fromOffset(120, 42),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+		ZIndex = 62,
+	})
 
 	-- side panel: zoom, legend, district cup
 	local side = C.panel({
@@ -476,48 +446,37 @@ function MapView.open(gui: ScreenGui)
 			centerOn(me.Position)
 		end
 	end, { Parent = zoomRow, Size = UDim2.fromOffset(44, 40), ZIndex = 62 })
-	C.button(
-		"◎ Me",
-		function()
-			local me = rootCFrame()
-			if me then
-				centerOn(me.Position)
-			end
-		end,
-		{
-			Parent = zoomRow,
-			Size = UDim2.fromOffset(100, 40),
-			ZIndex = 62,
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
-	C.label(
-		"LEGEND (tap to show/hide)",
-		{
-			Parent = side,
-			TextSize = 12,
-			Font = Theme.Fonts.Heading,
-			TextColor3 = Theme.Colors.TextDim,
-			ZIndex = 62,
-		}
-	)
+	C.button("◎ Me", function()
+		local me = rootCFrame()
+		if me then
+			centerOn(me.Position)
+		end
+	end, {
+		Parent = zoomRow,
+		Size = UDim2.fromOffset(100, 40),
+		ZIndex = 62,
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
+	C.label("LEGEND (tap to show/hide)", {
+		Parent = side,
+		TextSize = 12,
+		Font = Theme.Fonts.Heading,
+		TextColor3 = Theme.Colors.TextDim,
+		ZIndex = 62,
+	})
 	for key, cat in MapIcons.Categories do
-		C.button(
-			(if hidden[key] then "○  " else "●  ") .. cat.name,
-			function()
-				hidden[key] = not hidden[key] or nil
-				MapView.open(gui)
-			end,
-			{
-				Parent = side,
-				Size = UDim2.new(1, 0, 0, 34),
-				TextSize = 13,
-				Color = if hidden[key] then Theme.Colors.PanelSoft else rgb(cat.color),
-				TextColor3 = Theme.Colors.Ink,
-				ZIndex = 62,
-			}
-		)
+		C.button((if hidden[key] then "○  " else "●  ") .. cat.name, function()
+			hidden[key] = not hidden[key] or nil
+			MapView.open(gui)
+		end, {
+			Parent = side,
+			Size = UDim2.new(1, 0, 0, 34),
+			TextSize = 13,
+			Color = if hidden[key] then Theme.Colors.PanelSoft else rgb(cat.color),
+			TextColor3 = Theme.Colors.Ink,
+			ZIndex = 62,
+		})
 	end
 	local cupLines = {}
 	for i, s in State.cup or {} do
@@ -542,16 +501,13 @@ function MapView.open(gui: ScreenGui)
 			ZIndex = 62,
 		}
 	)
-	C.label(
-		"🟨 gold outline = booming district\n🆓 = free car stand\n▲ = you",
-		{
-			Parent = side,
-			TextSize = 12,
-			AutomaticSize = Enum.AutomaticSize.Y,
-			TextColor3 = Theme.Colors.TextDim,
-			ZIndex = 62,
-		}
-	)
+	C.label("🟨 gold outline = booming district\n🆓 = free car stand\n▲ = you", {
+		Parent = side,
+		TextSize = 12,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		TextColor3 = Theme.Colors.TextDim,
+		ZIndex = 62,
+	})
 
 	-- drag to pan (mouse and touch)
 	local dragging, last = false, Vector2.zero
@@ -605,17 +561,13 @@ end
 ------------------------------------------------------------------ Phone card
 function MapView.render(parent: Instance, width: number, onPick: (string) -> ())
 	local scale = width / WORLD_W
-	local holder = C.new(
-		"Frame",
-		{
-			Parent = parent,
-			Size = UDim2.fromOffset(width, WORLD_H * scale),
-			BackgroundColor3 = OCEAN,
-			BorderSizePixel = 0,
-			ClipsDescendants = true,
-		},
-		{ C.corner(UDim.new(0, 10)) }
-	)
+	local holder = C.new("Frame", {
+		Parent = parent,
+		Size = UDim2.fromOffset(width, WORLD_H * scale),
+		BackgroundColor3 = OCEAN,
+		BorderSizePixel = 0,
+		ClipsDescendants = true,
+	}, { C.corner(UDim.new(0, 10)) })
 	drawBase(holder, scale, true)
 	for _, entry in MapIcons.Icons do
 		local at = State.locations[entry.location]
@@ -625,22 +577,19 @@ function MapView.render(parent: Instance, width: number, onPick: (string) -> ())
 	end
 	local me = rootCFrame()
 	if me then
-		C.label(
-			"▲",
-			{
-				Parent = holder,
-				Name = "Me",
-				AnchorPoint = Vector2.new(0.5, 0.5),
-				Position = px(me.X, me.Z, scale),
-				Size = UDim2.fromOffset(20, 20),
-				TextSize = 18,
-				Font = Theme.Fonts.Display,
-				TextXAlignment = Enum.TextXAlignment.Center,
-				TextColor3 = Theme.Colors.Lumen,
-				TextStrokeTransparency = 0,
-				ZIndex = 15,
-			}
-		)
+		C.label("▲", {
+			Parent = holder,
+			Name = "Me",
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = px(me.X, me.Z, scale),
+			Size = UDim2.fromOffset(20, 20),
+			TextSize = 18,
+			Font = Theme.Fonts.Display,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			TextColor3 = Theme.Colors.Lumen,
+			TextStrokeTransparency = 0,
+			ZIndex = 15,
+		})
 	end
 	return holder
 end
@@ -671,15 +620,12 @@ function MapView.startMinimap(
 		BackgroundColor3 = OCEAN,
 		BackgroundTransparency = 0,
 	})
-	local canvas = C.new(
-		"Frame",
-		{
-			Parent = frame,
-			Name = "Canvas",
-			BackgroundTransparency = 1,
-			Size = UDim2.fromOffset(WORLD_W * SCALE, WORLD_H * SCALE),
-		}
-	)
+	local canvas = C.new("Frame", {
+		Parent = frame,
+		Name = "Canvas",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromOffset(WORLD_W * SCALE, WORLD_H * SCALE),
+	})
 	drawBase(canvas, SCALE, false)
 	for _, entry in MapIcons.Icons do
 		local at = State.locations[entry.location]
@@ -687,63 +633,50 @@ function MapView.startMinimap(
 			icon(canvas, entry, at, SCALE, 14, false, nil)
 		end
 	end
-	local targetDot = C.new(
-		"Frame",
-		{
-			Parent = canvas,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Size = UDim2.fromOffset(12, 12),
-			BackgroundColor3 = Theme.Colors.Gold,
-			Rotation = 45,
-			Visible = false,
-			ZIndex = 20,
-		}
-	)
-	local me = C.label(
-		"▲",
-		{
-			Parent = frame,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromOffset(22, 22),
-			TextSize = 20,
-			Font = Theme.Fonts.Display,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Lumen,
-			TextStrokeTransparency = 0,
-			ZIndex = 30,
-		}
-	)
-	local edge = C.label(
-		"➤",
-		{
-			Parent = frame,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Size = UDim2.fromOffset(20, 20),
-			TextSize = 18,
-			Font = Theme.Fonts.Display,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Gold,
-			TextStrokeTransparency = 0,
-			Visible = false,
-			ZIndex = 31,
-		}
-	)
-	C.button(
-		"M  MAP",
-		function()
-			MapView.toggle(gui)
-		end,
-		{
-			Parent = gui,
-			Name = "MapButton",
-			Position = UDim2.fromOffset(16, 140 + SIZE + 6),
-			Size = UDim2.fromOffset(SIZE, 34),
-			TextSize = 13,
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
+	local targetDot = C.new("Frame", {
+		Parent = canvas,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(12, 12),
+		BackgroundColor3 = Theme.Colors.Gold,
+		Rotation = 45,
+		Visible = false,
+		ZIndex = 20,
+	})
+	local me = C.label("▲", {
+		Parent = frame,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromOffset(22, 22),
+		TextSize = 20,
+		Font = Theme.Fonts.Display,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Lumen,
+		TextStrokeTransparency = 0,
+		ZIndex = 30,
+	})
+	local edge = C.label("➤", {
+		Parent = frame,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(20, 20),
+		TextSize = 18,
+		Font = Theme.Fonts.Display,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Gold,
+		TextStrokeTransparency = 0,
+		Visible = false,
+		ZIndex = 31,
+	})
+	C.button("M  MAP", function()
+		MapView.toggle(gui)
+	end, {
+		Parent = gui,
+		Name = "MapButton",
+		Position = UDim2.fromOffset(16, 140 + SIZE + 6),
+		Size = UDim2.fromOffset(SIZE, 34),
+		TextSize = 13,
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
 	-- the minimap's icons may load before locations: rebuild once locations arrive
 	local built = next(State.locations) ~= nil
 	State.Changed:Connect(function()

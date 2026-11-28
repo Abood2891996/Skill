@@ -717,7 +717,9 @@ function methods:GetPartBoundsInRadius()
 end
 -- Terrain
 function methods:Clear() end
-function methods:FillBlock(c, size)
+M.terrainFills = {}
+function methods:FillBlock(c, size, material)
+	table.insert(M.terrainFills, { center = c.Position, size = size, material = material })
 	checkFinite(c.Position, "terrain")
 	checkFinite(size, "terrain size")
 end

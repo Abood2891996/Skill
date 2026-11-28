@@ -1334,24 +1334,16 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 				Parent = stand,
 				Tags = { "RentalStand" },
 			})
-			Kit.sign(
-				post,
-				"FREE CAR",
-				{
-					face = Enum.NormalId.Front,
-					color = Color3.fromRGB(255, 255, 255),
-					background = Color3.fromRGB(40, 170, 100),
-				}
-			)
-			Kit.sign(
-				post,
-				"FREE CAR",
-				{
-					face = Enum.NormalId.Back,
-					color = Color3.fromRGB(255, 255, 255),
-					background = Color3.fromRGB(40, 170, 100),
-				}
-			)
+			Kit.sign(post, "FREE CAR", {
+				face = Enum.NormalId.Front,
+				color = Color3.fromRGB(255, 255, 255),
+				background = Color3.fromRGB(40, 170, 100),
+			})
+			Kit.sign(post, "FREE CAR", {
+				face = Enum.NormalId.Back,
+				color = Color3.fromRGB(255, 255, 255),
+				background = Color3.fromRGB(40, 170, 100),
+			})
 			Kit.part({
 				Name = "Pole",
 				Size = Vector3.new(0.6, 4, 0.6),
@@ -1366,15 +1358,12 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 			Kit.prompt(post, "Get a free car", "City Rental", 0, 16)
 			-- show-car so the stand reads as "cars here"
 			if rentalDef then
-				local car = VehicleFactory.build(
-					rentalDef,
-					{
-						cframe = CFrame.new(base + Vector3.new(4, 3.4, 0)),
-						ownerId = 0,
-						wheelDirection = 1,
-						plate = "RENT ME",
-					}
-				)
+				local car = VehicleFactory.build(rentalDef, {
+					cframe = CFrame.new(base + Vector3.new(4, 3.4, 0)),
+					ownerId = 0,
+					wheelDirection = 1,
+					plate = "RENT ME",
+				})
 				for _, part in car:GetDescendants() do
 					if part:IsA("BasePart") then
 						part.Anchored = true

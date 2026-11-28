@@ -256,20 +256,16 @@ render.guide = function(view)
 		"• Yellow ! over someone = they're part of your mission. Blue ? = they have a side mission.\n• Press E (or tap) to talk.\n• Phone > Me: crews, trading and visiting homes.",
 		Theme.Colors.Text
 	)
-	C.button(
-		"Show the welcome screen again",
-		function()
-			Phone.close()
-			local guide = require(script.Parent.Guide)
-			guide.showWelcome()
-		end,
-		{
-			Parent = content,
-			Size = UDim2.new(1, -8, 0, 44),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
+	C.button("Show the welcome screen again", function()
+		Phone.close()
+		local guide = require(script.Parent.Guide)
+		guide.showWelcome()
+	end, {
+		Parent = content,
+		Size = UDim2.new(1, -8, 0, 44),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
 end
 
 render.map = function(_view)
@@ -811,18 +807,14 @@ local function crewCard(view)
 				)
 			end
 		end
-		C.button(
-			"Leave crew",
-			function()
-				request("CrewLeave")
-			end,
-			{
-				Parent = card,
-				LayoutOrder = 30,
-				Color = Theme.Colors.PanelSoft,
-				TextColor3 = Theme.Colors.Text,
-			}
-		)
+		C.button("Leave crew", function()
+			request("CrewLeave")
+		end, {
+			Parent = card,
+			LayoutOrder = 30,
+			Color = Theme.Colors.PanelSoft,
+			TextColor3 = Theme.Colors.Text,
+		})
 		return
 	end
 	if crew and crew.invite then

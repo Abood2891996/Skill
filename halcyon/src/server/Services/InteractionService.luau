@@ -153,14 +153,11 @@ function InteractionService:Start()
 		)
 		local ok, err = S.Vehicles.spawnRental(player, at * CFrame.new(-4, 0, 0))
 		if ok then
-			S.State.notify(
-				player,
-				{
-					kind = "purchase",
-					title = "Free car!",
-					text = "Your City Rental is on the green pad. Hop in (sit in the driver's seat).",
-				}
-			)
+			S.State.notify(player, {
+				kind = "purchase",
+				title = "Free car!",
+				text = "Your City Rental is on the green pad. Hop in (sit in the driver's seat).",
+			})
 		else
 			S.State.notify(player, { kind = "warn", title = "Free car", text = tostring(err) })
 		end

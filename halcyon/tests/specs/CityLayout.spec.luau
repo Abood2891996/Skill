@@ -37,6 +37,38 @@ describe("CityLayout", function()
 		end
 	end)
 
+	it("finds the nearest street for summoning a car", function()
+		local r = CityLayout.nearestRoad(10, 25, 200)
+		expect(r ~= nil).toBeTruthy()
+		expect(r.distance < 60).toBeTruthy()
+		-- the point really is on a road segment's centre line
+		local onRoad = false
+		for _, s in CityLayout.segments() do
+			if
+				math.abs(s.z1 - s.z0) < 1
+				and math.abs(r.z - s.z0) < 0.01
+				and r.x >= math.min(s.x0, s.x1) - 0.01
+				and r.x <= math.max(s.x0, s.x1) + 0.01
+			then
+				onRoad = true
+			elseif
+				math.abs(s.x1 - s.x0) < 1
+				and math.abs(r.x - s.x0) < 0.01
+				and r.z >= math.min(s.z0, s.z1) - 0.01
+				and r.z <= math.max(s.z0, s.z1) + 0.01
+			then
+				onRoad = true
+			end
+		end
+		expect(onRoad).toBeTruthy()
+		expect(math.abs(r.dirX) + math.abs(r.dirZ)).toBeNear(1, 0.001)
+		-- on the Crestview plateau, the street height is the plateau's
+		local crest = CityLayout.nearestRoad(780, -480, 200)
+		expect(crest.y > 30).toBeTruthy()
+		-- out at sea: nothing nearby
+		expect(CityLayout.nearestRoad(3000, 3000, 200)).toBe(nil)
+	end)
+
 	it("returns the same cached network to every caller (server and map agree)", function()
 		expect(CityLayout.segments()).toBe(CityLayout.segments())
 		expect(#CityLayout.land()).toBe(5)

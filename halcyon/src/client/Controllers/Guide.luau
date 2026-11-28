@@ -47,15 +47,13 @@ function Guide.summonCar()
 	if not ok and favourite ~= "scoot" then
 		ok, err = Net.request("SpawnVehicle", "scoot")
 	end
-	State.Notify:Fire(
-		if ok
-			then {
-				kind = "purchase",
-				title = "Your ride is here",
-				text = "Walk up to it and sit in the driver's seat.",
-			}
-			else { kind = "warn", title = "Car", text = tostring(err or "Try again on a road.") }
-	)
+	State.Notify:Fire(if ok
+		then {
+			kind = "purchase",
+			title = "Your ride is here",
+			text = "Walk up to it and sit in the driver's seat.",
+		}
+		else { kind = "warn", title = "Car", text = tostring(err or "Try again on a road.") })
 end
 
 ------------------------------------------------------------------ welcome / controls
@@ -81,17 +79,14 @@ function Guide.showWelcome()
 	if welcome then
 		welcome:Destroy()
 	end
-	local overlay = C.new(
-		"Frame",
-		{
-			Parent = gui,
-			Name = "Welcome",
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.new(0, 0, 0),
-			BackgroundTransparency = 0.4,
-			ZIndex = 80,
-		}
-	)
+	local overlay = C.new("Frame", {
+		Parent = gui,
+		Name = "Welcome",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.4,
+		ZIndex = 80,
+	})
 	local panel = C.panel({
 		Parent = overlay,
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -103,16 +98,13 @@ function Guide.showWelcome()
 	C.new("UISizeConstraint", { Parent = panel, MaxSize = Vector2.new(620, 900) })
 	C.padding(20).Parent = panel
 	C.list(Enum.FillDirection.Vertical, 8).Parent = panel
-	C.label(
-		"Welcome to Halcyon Bay!",
-		{
-			Parent = panel,
-			Font = Theme.Fonts.Display,
-			TextSize = 26,
-			TextColor3 = Theme.Colors.Lumen,
-			ZIndex = 82,
-		}
-	)
+	C.label("Welcome to Halcyon Bay!", {
+		Parent = panel,
+		Font = Theme.Fonts.Display,
+		TextSize = 26,
+		TextColor3 = Theme.Colors.Lumen,
+		ZIndex = 82,
+	})
 	C.label(
 		"You just arrived on the last ferry with $500 and a mysterious postcard. Here's how to start:",
 		{ Parent = panel, TextSize = 15, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 82 }
@@ -125,54 +117,42 @@ function Guide.showWelcome()
 			"Make money with jobs (Phone > Jobs). Buy cars, homes and style.",
 		}
 	do
-		C.label(
-			i .. ".  " .. step,
-			{
-				Parent = panel,
-				TextSize = 15,
-				AutomaticSize = Enum.AutomaticSize.Y,
-				TextColor3 = Theme.Colors.Gold,
-				ZIndex = 82,
-			}
-		)
-	end
-	C.label(
-		"CONTROLS",
-		{
+		C.label(i .. ".  " .. step, {
 			Parent = panel,
-			Font = Theme.Fonts.Heading,
-			TextSize = 14,
-			TextColor3 = Theme.Colors.TextDim,
+			TextSize = 15,
+			AutomaticSize = Enum.AutomaticSize.Y,
+			TextColor3 = Theme.Colors.Gold,
 			ZIndex = 82,
-		}
-	)
+		})
+	end
+	C.label("CONTROLS", {
+		Parent = panel,
+		Font = Theme.Fonts.Heading,
+		TextSize = 14,
+		TextColor3 = Theme.Colors.TextDim,
+		ZIndex = 82,
+	})
 	for _, row in (if isTouch() then CONTROLS_TOUCH else CONTROLS_PC) do
 		local r = C.new(
 			"Frame",
 			{ Parent = panel, BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 22), ZIndex = 82 }
 		)
-		C.label(
-			row[1],
-			{
-				Parent = r,
-				Size = UDim2.new(0.32, 0, 1, 0),
-				Font = Theme.Fonts.Heading,
-				TextSize = 14,
-				TextColor3 = Theme.Colors.Lumen,
-				ZIndex = 82,
-				TextWrapped = false,
-			}
-		)
-		C.label(
-			row[2],
-			{
-				Parent = r,
-				Position = UDim2.fromScale(0.34, 0),
-				Size = UDim2.new(0.66, 0, 1, 0),
-				TextSize = 14,
-				ZIndex = 82,
-			}
-		)
+		C.label(row[1], {
+			Parent = r,
+			Size = UDim2.new(0.32, 0, 1, 0),
+			Font = Theme.Fonts.Heading,
+			TextSize = 14,
+			TextColor3 = Theme.Colors.Lumen,
+			ZIndex = 82,
+			TextWrapped = false,
+		})
+		C.label(row[2], {
+			Parent = r,
+			Position = UDim2.fromScale(0.34, 0),
+			Size = UDim2.new(0.66, 0, 1, 0),
+			TextSize = 14,
+			ZIndex = 82,
+		})
 	end
 	C.button("Let's go!", function()
 		overlay:Destroy()
@@ -209,31 +189,25 @@ local function updateMarkers()
 			local mark = wanted[id]
 			local gui_ = head:FindFirstChild("QuestMarker") :: BillboardGui?
 			if mark and not gui_ then
-				local bb = C.new(
-					"BillboardGui",
-					{
-						Name = "QuestMarker",
-						Parent = head,
-						Size = UDim2.fromOffset(46, 56),
-						StudsOffset = Vector3.new(0, 5.2, 0),
-						AlwaysOnTop = true,
-						MaxDistance = 400,
-						LightInfluence = 0,
-					}
-				)
-				C.label(
-					mark,
-					{
-						Parent = bb,
-						Name = "Mark",
-						Size = UDim2.fromScale(1, 1),
-						Font = Theme.Fonts.Display,
-						TextScaled = true,
-						TextXAlignment = Enum.TextXAlignment.Center,
-						TextStrokeTransparency = 0,
-						TextColor3 = if mark == "!" then Theme.Colors.Gold else Theme.Colors.Lumen,
-					}
-				)
+				local bb = C.new("BillboardGui", {
+					Name = "QuestMarker",
+					Parent = head,
+					Size = UDim2.fromOffset(46, 56),
+					StudsOffset = Vector3.new(0, 5.2, 0),
+					AlwaysOnTop = true,
+					MaxDistance = 400,
+					LightInfluence = 0,
+				})
+				C.label(mark, {
+					Parent = bb,
+					Name = "Mark",
+					Size = UDim2.fromScale(1, 1),
+					Font = Theme.Fonts.Display,
+					TextScaled = true,
+					TextXAlignment = Enum.TextXAlignment.Center,
+					TextStrokeTransparency = 0,
+					TextColor3 = if mark == "!" then Theme.Colors.Gold else Theme.Colors.Lumen,
+				})
 			elseif mark and gui_ then
 				local label = gui_:FindFirstChild("Mark") :: TextLabel?
 				if label then
@@ -251,10 +225,23 @@ end
 local function buildArrow(): Model
 	local m = Instance.new("Model")
 	m.Name = "GuideArrow"
-	local shaft = C.new(
-		"Part",
-		{
-			Name = "Shaft",
+	local shaft = C.new("Part", {
+		Name = "Shaft",
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		CastShadow = false,
+		Material = Enum.Material.Neon,
+		Color = Theme.Colors.Gold,
+		Size = Vector3.new(0.7, 0.4, 3.2),
+		Transparency = 1,
+		Parent = m,
+	})
+	-- chevron head: two bars meeting at the tip
+	for _, name in { "ArmL", "ArmR" } do
+		C.new("Part", {
+			Name = name,
 			Anchored = true,
 			CanCollide = false,
 			CanQuery = false,
@@ -262,29 +249,10 @@ local function buildArrow(): Model
 			CastShadow = false,
 			Material = Enum.Material.Neon,
 			Color = Theme.Colors.Gold,
-			Size = Vector3.new(0.7, 0.4, 3.2),
+			Size = Vector3.new(0.7, 0.4, 2.2),
 			Transparency = 1,
 			Parent = m,
-		}
-	)
-	-- chevron head: two bars meeting at the tip
-	for _, name in { "ArmL", "ArmR" } do
-		C.new(
-			"Part",
-			{
-				Name = name,
-				Anchored = true,
-				CanCollide = false,
-				CanQuery = false,
-				CanTouch = false,
-				CastShadow = false,
-				Material = Enum.Material.Neon,
-				Color = Theme.Colors.Gold,
-				Size = Vector3.new(0.7, 0.4, 2.2),
-				Transparency = 1,
-				Parent = m,
-			}
-		)
+		})
 	end
 	m.PrimaryPart = shaft
 	m.Parent = Workspace
@@ -308,59 +276,46 @@ function Guide.start(parent: ScreenGui, objective: () -> string?, target: () -> 
 	})
 	C.stroke(Theme.Colors.Gold, 2, 0.1).Parent = banner
 	C.padding(8).Parent = banner
-	C.label(
-		"NEXT",
-		{
-			Parent = banner,
-			Size = UDim2.fromOffset(52, 30),
-			Font = Theme.Fonts.Display,
-			TextSize = 16,
-			TextColor3 = Theme.Colors.Ink,
-			BackgroundTransparency = 0,
-			BackgroundColor3 = Theme.Colors.Gold,
-			TextXAlignment = Enum.TextXAlignment.Center,
-		}
-	)
-	bannerText = C.label(
-		"",
-		{
-			Parent = banner,
-			Position = UDim2.fromOffset(60, 0),
-			Size = UDim2.new(1, -140, 1, 0),
-			Font = Theme.Fonts.Heading,
-			TextSize = 15,
-			TextColor3 = Theme.Colors.Text,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			TextWrapped = false,
-		}
-	)
-	bannerDist = C.label(
-		"",
-		{
-			Parent = banner,
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, 0, 0, 0),
-			Size = UDim2.new(0, 72, 1, 0),
-			Font = Theme.Fonts.Display,
-			TextSize = 16,
-			TextColor3 = Theme.Colors.Gold,
-			TextXAlignment = Enum.TextXAlignment.Right,
-		}
-	)
+	C.label("NEXT", {
+		Parent = banner,
+		Size = UDim2.fromOffset(52, 30),
+		Font = Theme.Fonts.Display,
+		TextSize = 16,
+		TextColor3 = Theme.Colors.Ink,
+		BackgroundTransparency = 0,
+		BackgroundColor3 = Theme.Colors.Gold,
+		TextXAlignment = Enum.TextXAlignment.Center,
+	})
+	bannerText = C.label("", {
+		Parent = banner,
+		Position = UDim2.fromOffset(60, 0),
+		Size = UDim2.new(1, -140, 1, 0),
+		Font = Theme.Fonts.Heading,
+		TextSize = 15,
+		TextColor3 = Theme.Colors.Text,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		TextWrapped = false,
+	})
+	bannerDist = C.label("", {
+		Parent = banner,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.new(0, 72, 1, 0),
+		Font = Theme.Fonts.Display,
+		TextSize = 16,
+		TextColor3 = Theme.Colors.Gold,
+		TextXAlignment = Enum.TextXAlignment.Right,
+	})
 
 	-- 🚗 CAR button (next to the Phone button)
-	C.button(
-		"🚗  CAR",
-		Guide.summonCar,
-		{
-			Parent = gui,
-			Name = "CarButton",
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -152, 0, 16),
-			Size = UDim2.fromOffset(110, 48),
-			Color = Theme.Colors.Good,
-		}
-	)
+	C.button("🚗  CAR", Guide.summonCar, {
+		Parent = gui,
+		Name = "CarButton",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -152, 0, 16),
+		Size = UDim2.fromOffset(110, 48),
+		Color = Theme.Colors.Good,
+	})
 	ContextActionService:BindAction("HalcyonCar", function(_, inputState)
 		if inputState == Enum.UserInputState.Begin then
 			Guide.summonCar()

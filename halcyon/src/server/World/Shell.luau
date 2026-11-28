@@ -255,15 +255,12 @@ local function layout(kind: string, w: number, d: number): { Piece }
 					t,
 					{ o = { i * (w / 3.4), 0, j * 9 - 2 }, s = { 6, 3, 3 }, c = wood, m = "Wood" }
 				)
-				table.insert(
-					t,
-					{
-						o = { i * (w / 3.4), 3, j * 9 - 1.6 },
-						s = { 2.6, 1.8, 0.3 },
-						c = { 60, 200, 240 },
-						neon = true,
-					}
-				)
+				table.insert(t, {
+					o = { i * (w / 3.4), 3, j * 9 - 1.6 },
+					s = { 2.6, 1.8, 0.3 },
+					c = { 60, 200, 240 },
+					neon = true,
+				})
 			end
 		end
 		table.insert(t, { o = { 0, 2, bz }, s = { w * 0.6, 7, 0.4 }, c = { 20, 24, 30 } }) -- wall board
@@ -280,24 +277,18 @@ local function layout(kind: string, w: number, d: number): { Piece }
 		local t = { { o = { 0, 0, -4 }, s = { 12, 4, 3 }, c = white } }
 		for i = -1, 1, 2 do
 			for j = 0, 1 do
-				table.insert(
-					t,
-					{
-						o = { i * (bx - 3), 0, j * 10 + 2 },
-						s = { 4, 2, 8 },
-						c = { 240, 240, 250 },
-						seat = true,
-					}
-				)
-				table.insert(
-					t,
-					{
-						o = { i * (bx - 3) - i * 3, 0, j * 10 + 2 },
-						s = { 0.2, 8, 8 },
-						c = { 140, 200, 200 },
-						glass = true,
-					}
-				)
+				table.insert(t, {
+					o = { i * (bx - 3), 0, j * 10 + 2 },
+					s = { 4, 2, 8 },
+					c = { 240, 240, 250 },
+					seat = true,
+				})
+				table.insert(t, {
+					o = { i * (bx - 3) - i * 3, 0, j * 10 + 2 },
+					s = { 0.2, 8, 8 },
+					c = { 140, 200, 200 },
+					glass = true,
+				})
 			end
 		end
 		return t
@@ -321,15 +312,12 @@ local function layout(kind: string, w: number, d: number): { Piece }
 		for i = -2, 2 do
 			if i ~= 0 then
 				table.insert(t, { o = { i * 4.5, 0, 2 }, s = { 3, 6, 2.5 }, c = { 30, 30, 40 } })
-				table.insert(
-					t,
-					{
-						o = { i * 4.5, 4, 0.6 },
-						s = { 2.4, 1.8, 0.2 },
-						c = if i % 2 == 0 then { 255, 60, 170 } else { 60, 220, 255 },
-						neon = true,
-					}
-				)
+				table.insert(t, {
+					o = { i * 4.5, 4, 0.6 },
+					s = { 2.4, 1.8, 0.2 },
+					c = if i % 2 == 0 then { 255, 60, 170 } else { 60, 220, 255 },
+					neon = true,
+				})
 			end
 		end
 		return t

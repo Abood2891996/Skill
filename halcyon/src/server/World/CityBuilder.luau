@@ -111,25 +111,91 @@ function CityBuilder.build(): World
 	terrain.WaterWaveSize = 0.12
 	terrain.WaterWaveSpeed = 8
 	terrain:FillBlock(CFrame.new(0, -32, 200), Vector3.new(5200, 60, 5200), Enum.Material.Water)
-	-- Mainland
-	local mainCenter = Vector3.new((MAIN.minX + MAIN.maxX) / 2, -10, (MAIN.minZ + MAIN.maxZ) / 2)
-	terrain:FillBlock(
-		CFrame.new(mainCenter),
-		Vector3.new(MAIN.maxX - MAIN.minX + 80, 20, MAIN.maxZ - MAIN.minZ + 60),
-		Enum.Material.Ground
+	-- LAND is built from Parts, not Terrain. Terrain snaps heights to a 4-stud grid, so its
+	-- surface rose above the roads and pavements and hid them (and showed green everywhere).
+	-- Parts give exact heights: every road (top 0.4) and pavement (top 0.8) sits on top.
+	-- Terrain is only used for the sea, the eastern cliffs and the islands.
+	local ground = Instance.new("Folder")
+	ground.Name = "Ground"
+	ground.Parent = city
+	local PAVEMENT = Color3.fromRGB(118, 120, 124)
+	local function slab(
+		name: string,
+		minX: number,
+		maxX: number,
+		minZ: number,
+		maxZ: number,
+		top: number,
+		depth: number,
+		color: Color3,
+		material: Enum.Material
 	)
-	-- Port strip extends west
-	terrain:FillBlock(CFrame.new(-1000, -10, 40), Vector3.new(420, 20, 900), Enum.Material.Concrete)
-	-- Crestview plateau
-	terrain:FillBlock(
-		CFrame.new(crest.center[1], crest.elevation / 2 - 10, crest.center[2]),
-		Vector3.new(crest.size[1] + 40, crest.elevation + 20, crest.size[2] + 40),
-		Enum.Material.Grass
+		-- Parts are limited to 2048 studs per axis: split big areas into tiles.
+		local tile = 2000
+		local x = minX
+		while x < maxX do
+			local x2 = math.min(x + tile, maxX)
+			local z = minZ
+			while z < maxZ do
+				local z2 = math.min(z + tile, maxZ)
+				Kit.part({
+					Name = name,
+					Size = Vector3.new(x2 - x, depth, z2 - z),
+					CFrame = CFrame.new((x + x2) / 2, top - depth / 2, (z + z2) / 2),
+					Color = color,
+					Material = material,
+					CastShadow = false,
+					Parent = ground,
+				})
+				z = z2
+			end
+			x = x2
+		end
+	end
+	-- Mainland and the Port Lumen strip (city pavement, not grass)
+	slab(
+		"Ground",
+		MAIN.minX - 40,
+		MAIN.maxX + 40,
+		MAIN.minZ - 30,
+		MAIN.maxZ + 30,
+		0,
+		12,
+		PAVEMENT,
+		Enum.Material.Concrete
 	)
+	slab("Ground", -1210, MAIN.minX - 40, -410, 490, 0, 12, PAVEMENT, Enum.Material.Concrete)
+	-- Crestview plateau: rock cliffs with a lawn on top (roads and pavements sit above it)
+	do
+		local minX, maxX = crest.center[1] - crest.size[1] / 2 - 20, crest.center[1] + crest.size[1] / 2 + 20
+		local minZ, maxZ = crest.center[2] - crest.size[2] / 2 - 20, crest.center[2] + crest.size[2] / 2 + 20
+		slab(
+			"Cliff",
+			minX,
+			maxX,
+			minZ,
+			maxZ,
+			crest.elevation - 1,
+			crest.elevation + 11,
+			Color3.fromRGB(112, 102, 92),
+			Enum.Material.Slate
+		)
+		slab(
+			"Ground",
+			minX,
+			maxX,
+			minZ,
+			maxZ,
+			crest.elevation,
+			1,
+			Color3.fromRGB(96, 140, 84),
+			Enum.Material.Grass
+		)
+	end
 	terrain:FillBlock(CFrame.new(1120, 0, -480), Vector3.new(200, 80, 600), Enum.Material.Rock) -- cliffs to the east
-	-- Coral Coast beach slopes into the sea
-	terrain:FillBlock(CFrame.new(300, -6, 930), Vector3.new(1400, 12, 160), Enum.Material.Sand)
-	terrain:FillBlock(CFrame.new(300, -10, 1040), Vector3.new(1400, 8, 80), Enum.Material.Sand)
+	-- Coral Coast: sand at street level, then a lower strip down to the water
+	slab("Sand", -400, 1000, MAIN.maxZ + 30, 1010, 0, 12, Color3.fromRGB(226, 205, 150), Enum.Material.Sand)
+	slab("Sand", -400, 1000, 1010, 1090, -0.6, 10, Color3.fromRGB(214, 192, 138), Enum.Material.Sand)
 	-- Islands for exploration (boat-only shards)
 	terrain:FillBall(Vector3.new(900, -14, 1120), 40, Enum.Material.Sand)
 	terrain:FillBall(Vector3.new(1400, -20, 400), 70, Enum.Material.Grass)

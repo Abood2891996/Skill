@@ -248,6 +248,32 @@ describe("Playability (mock engine)", function()
 		end
 	end)
 
+	it("roads and pavements are never buried: land is made of exact Parts, not Terrain", function()
+		for _, fill in M.terrainFills do
+			local name = fill.material and fill.material.Name
+			if name ~= "Water" and name ~= "Rock" then
+				-- terrain is allowed only for the sea and the eastern cliffs (no roads there)
+				error("terrain " .. tostring(name) .. " used for land at " .. tostring(fill.center))
+			end
+		end
+		local maxGround = -math.huge
+		for _, d in world.folder.Ground:GetChildren() do
+			local top = d.Position.Y + d.Size.Y / 2
+			if top < 30 then
+				maxGround = math.max(maxGround, top)
+			end
+		end
+		expect(maxGround <= 0.001).toBeTruthy()
+		for _, r in world.folder.Roads:GetChildren() do
+			if r.Name == "Road" then
+				local top = r.Position.Y + r.Size.Y / 2
+				if top < 30 and top < 0.39 then
+					error("road below street level")
+				end
+			end
+		end
+	end)
+
 	it("leaves no accidental empty fields: most mainland blocks have buildings", function()
 		local parks, blocks = 0, 0
 		for _, d in world.folder:GetDescendants() do

@@ -103,23 +103,49 @@ function CityLayout.segments(): { Segment }
 		end
 	end
 	-- Hill road from the Grid up to Crestview (x = 660 is a city road line)
-	table.insert(
-		out,
-		{
-			x0 = 660,
-			z0 = cMaxZ + 130,
-			x1 = 660,
-			z1 = cMaxZ,
-			y0 = 0,
-			y1 = crest.elevation,
-			width = ROAD + 6,
-			kind = "ramp",
-		}
-	)
+	table.insert(out, {
+		x0 = 660,
+		z0 = cMaxZ + 130,
+		x1 = 660,
+		z1 = cMaxZ,
+		y0 = 0,
+		y1 = crest.elevation,
+		width = ROAD + 6,
+		kind = "ramp",
+	})
 	-- Coastal boulevard
 	add(-380, 860, 1000, 860, 0.2, ROAD + 8, "boulevard")
 	cache = out
 	return out
+end
+
+-- Nearest point on any road to (x, z). Returns { x, y, z, dirX, dirZ, distance } or nil
+-- if no road is within maxDistance. Used to put summoned cars on a real street.
+function CityLayout.nearestRoad(x: number, z: number, maxDistance: number)
+	local best, bestD = nil, maxDistance
+	for _, seg in CityLayout.segments() do
+		local ax, az, bx, bz = seg.x0, seg.z0, seg.x1, seg.z1
+		local dx, dz = bx - ax, bz - az
+		local len2 = dx * dx + dz * dz
+		local t = if len2 > 0 then math.clamp(((x - ax) * dx + (z - az) * dz) / len2, 0, 1) else 0
+		-- keep cars off the very ends of a road (junction edges)
+		local px, pz = ax + dx * t, az + dz * t
+		local d = math.sqrt((x - px) ^ 2 + (z - pz) ^ 2)
+		if d < bestD then
+			local len = math.sqrt(len2)
+			bestD = d
+			best = {
+				x = px,
+				z = pz,
+				y = seg.y0 + (seg.y1 - seg.y0) * t,
+				dirX = if len > 0 then dx / len else 0,
+				dirZ = if len > 0 then dz / len else 1,
+				distance = d,
+				kind = seg.kind,
+			}
+		end
+	end
+	return best
 end
 
 -- Land areas for the map (rectangles in studs): mainland, port strip, plateau, beach, pier.

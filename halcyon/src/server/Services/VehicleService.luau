@@ -11,6 +11,7 @@ local Shared = ReplicatedStorage.Shared
 local VehiclesConfig = require(Shared.Config.Vehicles)
 local PropertiesConfig = require(Shared.Config.Properties)
 local VehicleFactory = require(script.Parent.Parent.World.VehicleFactory)
+local CityLayout = require(Shared.Domain.CityLayout)
 local Telemetry = require(script.Parent.Telemetry)
 
 local VehicleService = {}
@@ -29,19 +30,6 @@ for _, p in PropertiesConfig.List do
 	propertyGarage[p.id] = p.garage
 end
 
-local DRIVABLE = {
-	Road = true,
-	Sidewalk = true,
-	HillRoad = true,
-	Lawn = true,
-	Deck = true,
-	Boardwalk = true,
-	Runway = true,
-	Walkway = true,
-	Plinth = true,
-	RentalPad = true,
-	Line = true,
-}
 local active: { [Player]: Model } = {}
 local jobVehicles: { [Player]: Model } = {}
 local lastSpawn: { [Player]: number } = {}
@@ -113,24 +101,27 @@ local function groundSpawn(player: Player, def): (CFrame?, string?)
 		end
 		return CFrame.new((best :: BasePart).Position + Vector3.new(0, 4, 0)), nil
 	end
-	local look = root.CFrame.LookVector * Vector3.new(1, 0, 1)
-	if look.Magnitude < 0.1 then
-		look = Vector3.new(0, 0, -1)
+	local pos = root.Position
+	if pos.Y > 1000 or pos.Y < -60 then
+		return nil, "Go outside to a street first."
 	end
-	local target = root.Position + look.Unit * 12
-	local params = RaycastParams.new()
-	params.FilterDescendantsInstances = { character, folder }
-	params.FilterType = Enum.RaycastFilterType.Exclude
-	local hit = Workspace:Raycast(target + Vector3.new(0, 30, 0), Vector3.new(0, -80, 0), params)
-	if not hit then
-		return nil, "No room to park here."
+	-- Put the car on the nearest real street (from the same road data the city is built from).
+	local road = CityLayout.nearestRoad(pos.X, pos.Z, 260)
+	if not road then
+		return nil, "No street nearby. Walk to a road and try again."
 	end
-	-- Only outdoor driving surfaces (never rooftops or building interiors).
-	if not (hit.Instance:IsA("Terrain") or DRIVABLE[hit.Instance.Name]) or hit.Normal.Y < 0.7 then
-		return nil, "Find an open road to summon your vehicle."
+	local dir = Vector3.new(road.dirX, 0, road.dirZ)
+	-- face the way the player is looking, along the road
+	local look = root.CFrame.LookVector
+	if dir:Dot(look) < 0 then
+		dir = -dir
 	end
-	local pos = hit.Position + Vector3.new(0, def.size[2] * 0.6 + 2, 0)
-	return CFrame.lookAt(pos, pos + look), nil
+	local at = Vector3.new(road.x, road.y + def.size[2] * 0.6 + 2, road.z)
+	-- don't drop it on top of the player's own head if they're standing on the road
+	if (Vector3.new(at.X, pos.Y, at.Z) - pos).Magnitude < 6 then
+		at += dir * 10
+	end
+	return CFrame.lookAt(at, at + dir), nil
 end
 
 local function setOwnership(model: Model, player: Player?)
