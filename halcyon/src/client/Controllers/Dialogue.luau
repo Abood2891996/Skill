@@ -33,17 +33,14 @@ local function show(d)
 	C.new("UISizeConstraint", { Parent = p, MaxSize = Vector2.new(760, 1000) })
 	C.padding(16).Parent = p
 	C.list(Enum.FillDirection.Vertical, 8).Parent = p
-	C.label(
-		d.name,
-		{
-			Parent = p,
-			Font = Theme.Fonts.Display,
-			TextSize = 20,
-			TextColor3 = Theme.Colors.Gold,
-			LayoutOrder = 1,
-			ZIndex = 21,
-		}
-	)
+	C.label(d.name, {
+		Parent = p,
+		Font = Theme.Fonts.Display,
+		TextSize = 20,
+		TextColor3 = Theme.Colors.Gold,
+		LayoutOrder = 1,
+		ZIndex = 21,
+	})
 	C.label(
 		d.role,
 		{ Parent = p, TextSize = 13, TextColor3 = Theme.Colors.TextDim, LayoutOrder = 2, ZIndex = 21 }
@@ -52,17 +49,13 @@ local function show(d)
 		"",
 		{ Parent = p, TextSize = 18, LayoutOrder = 3, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
 	)
-	local actions = C.new(
-		"Frame",
-		{
-			Parent = p,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y,
-			LayoutOrder = 4,
-		},
-		{ C.list(Enum.FillDirection.Vertical, 6) }
-	)
+	local actions = C.new("Frame", {
+		Parent = p,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 4,
+	}, { C.list(Enum.FillDirection.Vertical, 6) })
 	panel = p
 	local index = 0
 	local function nextLine()
@@ -102,27 +95,20 @@ local function show(d)
 					Net.request("AcceptQuest", offer.id)
 					close()
 				end, { Parent = actions, ZIndex = 21, Color = Theme.Colors.Gold })
-				C.label(
-					offer.premise or "",
-					{
-						Parent = actions,
-						TextSize = 13,
-						TextColor3 = Theme.Colors.TextDim,
-						AutomaticSize = Enum.AutomaticSize.Y,
-						ZIndex = 21,
-					}
-				)
-			end
-			C.button(
-				"Maybe later",
-				close,
-				{
+				C.label(offer.premise or "", {
 					Parent = actions,
+					TextSize = 13,
+					TextColor3 = Theme.Colors.TextDim,
+					AutomaticSize = Enum.AutomaticSize.Y,
 					ZIndex = 21,
-					Color = Theme.Colors.PanelSoft,
-					TextColor3 = Theme.Colors.Text,
-				}
-			)
+				})
+			end
+			C.button("Maybe later", close, {
+				Parent = actions,
+				ZIndex = 21,
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			})
 			d.offers = {}
 			return
 		end

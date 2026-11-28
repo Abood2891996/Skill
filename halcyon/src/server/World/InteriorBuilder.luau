@@ -199,16 +199,12 @@ function InteriorBuilder.build(
 		Color = Color3.fromRGB(20, 20, 26),
 		Parent = model,
 	})
-	Kit.sign(
-		plaque,
-		ownerName .. "'s " .. def.name,
-		{
-			face = Enum.NormalId.Back,
-			color = rgb(theme, "accent"),
-			background = Color3.fromRGB(20, 20, 26),
-			font = Enum.Font.Garamond,
-		}
-	)
+	Kit.sign(plaque, ownerName .. "'s " .. def.name, {
+		face = Enum.NormalId.Back,
+		color = rgb(theme, "accent"),
+		background = Color3.fromRGB(20, 20, 26),
+		font = Enum.Font.Garamond,
+	})
 	local exit = Kit.part({
 		Name = "ExitDoor",
 		Size = Vector3.new(6, 9, 0.6),

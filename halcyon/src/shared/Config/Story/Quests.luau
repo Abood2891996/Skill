@@ -362,7 +362,10 @@ quest({
 	premise = "Rosa at the Porchlight Café needs help with the morning rush.",
 	requires = { "ch1_first_shift" },
 	stages = {
-		{ text = "Complete 5 barista orders.", objectives = { { type = "job", job = "barista", count = 5 } } },
+		{
+			text = "Complete 5 barista orders.",
+			objectives = { { type = "job", job = "barista", count = 5 } },
+		},
 		{ text = "Talk to Rosa.", objectives = { { type = "talk", npc = "rosa" } } },
 	},
 	rewards = { cash = 3_500, xp = 300, rep = 25, cosmetic = "nameplate_latte" },
@@ -468,7 +471,10 @@ local Daily = {
 		kind = "daily",
 		title = "City Tour",
 		stages = {
-			{ text = "Visit 4 different districts.", objectives = { { type = "visit_district", count = 4 } } },
+			{
+				text = "Visit 4 different districts.",
+				objectives = { { type = "visit_district", count = 4 } },
+			},
 		},
 		rewards = { cash = 1_500, xp = 150 },
 	},

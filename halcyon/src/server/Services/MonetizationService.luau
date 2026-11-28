@@ -184,14 +184,11 @@ function MonetizationService:Start()
 			owned[player][passByNumber[passId]] = true
 			applyPassContents(player)
 			local pass = Products.GamePasses[passByNumber[passId]]
-			S.State.notify(
-				player,
-				{
-					kind = "purchase",
-					title = pass.name,
-					text = "Unlocked. Enjoy - and thank you for supporting Halcyon!",
-				}
-			)
+			S.State.notify(player, {
+				kind = "purchase",
+				title = pass.name,
+				text = "Unlocked. Enjoy - and thank you for supporting Halcyon!",
+			})
 			Telemetry.custom(
 				player,
 				"PassPurchased",

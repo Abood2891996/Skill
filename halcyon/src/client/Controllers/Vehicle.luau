@@ -55,27 +55,21 @@ function Vehicle.start(gui: ScreenGui)
 		Size = UDim2.fromOffset(150, 78),
 		Visible = false,
 	})
-	speedLabel = C.label(
-		"0",
-		{
-			Parent = speedo,
-			Size = UDim2.new(1, 0, 0, 50),
-			Font = Theme.Fonts.Display,
-			TextSize = 44,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Lumen,
-		}
-	)
-	C.label(
-		"MPH",
-		{
-			Parent = speedo,
-			Position = UDim2.fromOffset(0, 48),
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.TextDim,
-			TextSize = 13,
-		}
-	)
+	speedLabel = C.label("0", {
+		Parent = speedo,
+		Size = UDim2.new(1, 0, 0, 50),
+		Font = Theme.Fonts.Display,
+		TextSize = 44,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Lumen,
+	})
+	C.label("MPH", {
+		Parent = speedo,
+		Position = UDim2.fromOffset(0, 48),
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.TextDim,
+		TextSize = 13,
+	})
 
 	local lastModel: Model? = nil
 	RunService.Heartbeat:Connect(function()

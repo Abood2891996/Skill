@@ -165,15 +165,11 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 					pick(rng, names.towerSigns),
 					{ color = Color3.fromRGB(120, 230, 255), background = Color3.fromRGB(10, 10, 14) }
 				)
-				Kit.sign(
-					sign,
-					pick(rng, names.towerSigns),
-					{
-						face = Enum.NormalId.Back,
-						color = Color3.fromRGB(255, 120, 200),
-						background = Color3.fromRGB(10, 10, 14),
-					}
-				)
+				Kit.sign(sign, pick(rng, names.towerSigns), {
+					face = Enum.NormalId.Back,
+					color = Color3.fromRGB(255, 120, 200),
+					background = Color3.fromRGB(10, 10, 14),
+				})
 			end
 			Kit.part({
 				Name = "Entrance",
@@ -228,16 +224,12 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 				Color = Color3.fromRGB(20, 20, 26),
 				Parent = m,
 			})
-			Kit.sign(
-				sign,
-				pick(rng, names.shopNames),
-				{
-					face = Enum.NormalId.Back,
-					color = Color3.fromRGB(255, 235, 200),
-					background = Color3.fromRGB(30, 26, 24),
-					font = Enum.Font.FredokaOne,
-				}
-			)
+			Kit.sign(sign, pick(rng, names.shopNames), {
+				face = Enum.NormalId.Back,
+				color = Color3.fromRGB(255, 235, 200),
+				background = Color3.fromRGB(30, 26, 24),
+				font = Enum.Font.FredokaOne,
+			})
 			table.insert(fronts, base + Vector3.new(x, 1, -16))
 		end
 	elseif style == "houses" then

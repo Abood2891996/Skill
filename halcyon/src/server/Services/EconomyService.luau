@@ -128,14 +128,11 @@ function EconomyService.addXp(player: Player, amount: number)
 	S.State.dirty(player)
 	if after > before then
 		EconomyService.LevelUp:Fire(player, after)
-		S.State.notify(
-			player,
-			{
-				kind = "levelup",
-				title = "Level " .. after,
-				text = "New vehicles, homes and jobs may now be unlocked.",
-			}
-		)
+		S.State.notify(player, {
+			kind = "levelup",
+			title = "Level " .. after,
+			text = "New vehicles, homes and jobs may now be unlocked.",
+		})
 		Telemetry.custom(player, "LevelUp", after)
 	end
 end

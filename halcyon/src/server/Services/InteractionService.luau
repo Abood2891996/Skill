@@ -61,14 +61,11 @@ function InteractionService:Start()
 		local id = part:GetAttribute("PropId")
 		if id == "undercity_hatch" then
 			if not storyReady(player, "ch4_hatch", 2) then
-				S.State.notify(
-					player,
-					{
-						kind = "info",
-						title = "Sealed",
-						text = "Rusted shut. Someone must know where the key is.",
-					}
-				)
+				S.State.notify(player, {
+					kind = "info",
+					title = "Sealed",
+					text = "Rusted shut. Someone must know where the key is.",
+				})
 				return
 			end
 			S.Quests.event(player, { type = "interact", target = id })
@@ -91,14 +88,11 @@ function InteractionService:Start()
 
 	bind("SpireElevator", function(player)
 		if not storyReady(player, "ch5_ascent") then
-			S.State.notify(
-				player,
-				{
-					kind = "info",
-					title = "Restricted",
-					text = "The rooftop is closed. (Unlocks in Chapter 5.)",
-				}
-			)
+			S.State.notify(player, {
+				kind = "info",
+				title = "Restricted",
+				text = "The rooftop is closed. (Unlocks in Chapter 5.)",
+			})
 			return
 		end
 		teleport(player, S.World.location("spire_roof"))

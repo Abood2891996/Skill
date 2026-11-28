@@ -50,27 +50,20 @@ local function request(action: string, ...: any)
 end
 
 local function header(text: string, sub: string?)
-	local f = C.new(
-		"Frame",
-		{
-			Parent = content,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, -8, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y,
-		},
-		{ C.list(Enum.FillDirection.Vertical, 2) }
-	)
+	local f = C.new("Frame", {
+		Parent = content,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, -8, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+	}, { C.list(Enum.FillDirection.Vertical, 2) })
 	C.label(text, { Parent = f, Font = Theme.Fonts.Display, TextSize = 22 })
 	if sub then
-		C.label(
-			sub,
-			{
-				Parent = f,
-				TextSize = 14,
-				TextColor3 = Theme.Colors.TextDim,
-				AutomaticSize = Enum.AutomaticSize.Y,
-			}
-		)
+		C.label(sub, {
+			Parent = f,
+			TextSize = 14,
+			TextColor3 = Theme.Colors.TextDim,
+			AutomaticSize = Enum.AutomaticSize.Y,
+		})
 	end
 end
 
@@ -86,26 +79,20 @@ local function itemCard(title: string, body: string, accent: Color3?)
 	local card = C.card(content)
 	C.padding(12).Parent = card
 	C.list(Enum.FillDirection.Vertical, 4).Parent = card
-	C.label(
-		title,
-		{
-			Parent = card,
-			Font = Theme.Fonts.Heading,
-			TextSize = 17,
-			TextColor3 = accent or Theme.Colors.Text,
-			LayoutOrder = 1,
-		}
-	)
-	C.label(
-		body,
-		{
-			Parent = card,
-			TextSize = 14,
-			TextColor3 = Theme.Colors.TextDim,
-			LayoutOrder = 2,
-			AutomaticSize = Enum.AutomaticSize.Y,
-		}
-	)
+	C.label(title, {
+		Parent = card,
+		Font = Theme.Fonts.Heading,
+		TextSize = 17,
+		TextColor3 = accent or Theme.Colors.Text,
+		LayoutOrder = 1,
+	})
+	C.label(body, {
+		Parent = card,
+		TextSize = 14,
+		TextColor3 = Theme.Colors.TextDim,
+		LayoutOrder = 2,
+		AutomaticSize = Enum.AutomaticSize.Y,
+	})
 	return card
 end
 
@@ -148,34 +135,26 @@ render.missions = function(view)
 		for _, o in q.objectives do
 			if o.type == "choice" and o.options then
 				for i, option in o.options do
-					C.button(
-						option.label,
-						function()
-							request("Choose", o.choiceId, option.id)
-						end,
-						{
-							Parent = card,
-							LayoutOrder = 4 + i,
-							Color = if i == 1 then Theme.Colors.Lumen else Theme.Colors.Coral,
-						}
-					)
+					C.button(option.label, function()
+						request("Choose", o.choiceId, option.id)
+					end, {
+						Parent = card,
+						LayoutOrder = 4 + i,
+						Color = if i == 1 then Theme.Colors.Lumen else Theme.Colors.Coral,
+					})
 				end
 			end
 		end
 		if q.kind == "side" then
-			C.button(
-				"Abandon",
-				function()
-					request("AbandonQuest", q.id)
-				end,
-				{
-					Parent = card,
-					LayoutOrder = 20,
-					Size = UDim2.fromOffset(120, 36),
-					Color = Theme.Colors.PanelSoft,
-					TextColor3 = Theme.Colors.TextDim,
-				}
-			)
+			C.button("Abandon", function()
+				request("AbandonQuest", q.id)
+			end, {
+				Parent = card,
+				LayoutOrder = 20,
+				Size = UDim2.fromOffset(120, 36),
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.TextDim,
+			})
 		end
 	end
 	local nextStamp = view.stamps.next
@@ -218,19 +197,15 @@ render.jobs = function(view)
 			Theme.Colors.Lumen
 		)
 		local active = view.job and view.job.jobId == job.id
-		C.button(
-			if active then "On shift" else "Start shift",
-			function()
-				if not active and request("StartShift", job.id) then
-					Phone.close()
-				end
-			end,
-			{
-				Parent = card,
-				LayoutOrder = 5,
-				Color = if active then Theme.Colors.PanelSoft else Theme.Colors.Lumen,
-			}
-		)
+		C.button(if active then "On shift" else "Start shift", function()
+			if not active and request("StartShift", job.id) then
+				Phone.close()
+			end
+		end, {
+			Parent = card,
+			LayoutOrder = 5,
+			Color = if active then Theme.Colors.PanelSoft else Theme.Colors.Lumen,
+		})
 	end
 end
 
@@ -298,22 +273,18 @@ render.garage = function(view)
 			"Current: " .. (if view.vehicles.plate ~= "" then view.vehicles.plate else "(standard)"),
 			Theme.Colors.Lumen
 		)
-		local box = C.new(
-			"TextBox",
-			{
-				Parent = card,
-				Size = UDim2.new(1, 0, 0, 40),
-				PlaceholderText = "Up to 8 letters/numbers",
-				Text = "",
-				BackgroundColor3 = Theme.Colors.Ink,
-				TextColor3 = Theme.Colors.Text,
-				Font = Theme.Fonts.Mono,
-				TextSize = 18,
-				LayoutOrder = 5,
-				ClearTextOnFocus = false,
-			},
-			{ C.corner(UDim.new(0, 8)) }
-		)
+		local box = C.new("TextBox", {
+			Parent = card,
+			Size = UDim2.new(1, 0, 0, 40),
+			PlaceholderText = "Up to 8 letters/numbers",
+			Text = "",
+			BackgroundColor3 = Theme.Colors.Ink,
+			TextColor3 = Theme.Colors.Text,
+			Font = Theme.Fonts.Mono,
+			TextSize = 18,
+			LayoutOrder = 5,
+			ClearTextOnFocus = false,
+		}, { C.corner(UDim.new(0, 8)) })
 		C.button("Save plate", function()
 			request("SetPlate", box.Text:sub(1, 8))
 		end, { Parent = card, LayoutOrder = 6 })
@@ -450,18 +421,15 @@ end
 
 -- Two-step purchase: our confirm sheet (exact price + contents) -> Roblox's own prompt.
 local function confirmPurchase(kind: string, key: string, name: string, price: number?, summary: string)
-	local overlay = C.new(
-		"TextButton",
-		{
-			Parent = gui,
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.new(0, 0, 0),
-			BackgroundTransparency = 0.45,
-			Text = "",
-			AutoButtonColor = false,
-			ZIndex = 50,
-		}
-	)
+	local overlay = C.new("TextButton", {
+		Parent = gui,
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0.45,
+		Text = "",
+		AutoButtonColor = false,
+		ZIndex = 50,
+	})
 	local sheet = C.panel({
 		Parent = overlay,
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -493,16 +461,13 @@ local function confirmPurchase(kind: string, key: string, name: string, price: n
 			ZIndex = 52,
 		}
 	)
-	C.label(
-		"Roblox will ask you to confirm next. Nothing is charged until you confirm there.",
-		{
-			Parent = sheet,
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-			AutomaticSize = Enum.AutomaticSize.Y,
-			ZIndex = 52,
-		}
-	)
+	C.label("Roblox will ask you to confirm next. Nothing is charged until you confirm there.", {
+		Parent = sheet,
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		ZIndex = 52,
+	})
 	C.button("Continue", function()
 		overlay:Destroy()
 		request("PromptPurchase", kind, key)
@@ -535,20 +500,16 @@ render.store = function(view)
 		)
 		if not owned then
 			local available = pass.id ~= 0
-			C.button(
-				if available then "R$ " .. pass.price else "Coming soon",
-				function()
-					if available then
-						confirmPurchase("pass", key, pass.name, pass.price, pass.summary)
-					end
-				end,
-				{
-					Parent = card,
-					LayoutOrder = 5,
-					Size = UDim2.fromOffset(160, 44),
-					Color = if available then Theme.Colors.Robux else Theme.Colors.PanelSoft,
-				}
-			)
+			C.button(if available then "R$ " .. pass.price else "Coming soon", function()
+				if available then
+					confirmPurchase("pass", key, pass.name, pass.price, pass.summary)
+				end
+			end, {
+				Parent = card,
+				LayoutOrder = 5,
+				Size = UDim2.fromOffset(160, 44),
+				Color = if available then Theme.Colors.Robux else Theme.Colors.PanelSoft,
+			})
 		end
 	end
 	for key, sub in Products.Subscriptions do
@@ -559,20 +520,16 @@ render.store = function(view)
 			Theme.Colors.Lumen
 		)
 		if not active then
-			C.button(
-				if sub.id ~= "" then "Subscribe" else "Coming soon",
-				function()
-					if sub.id ~= "" then
-						confirmPurchase("subscription", key, sub.name, nil, sub.summary)
-					end
-				end,
-				{
-					Parent = card,
-					LayoutOrder = 5,
-					Size = UDim2.fromOffset(160, 44),
-					Color = if sub.id ~= "" then Theme.Colors.Robux else Theme.Colors.PanelSoft,
-				}
-			)
+			C.button(if sub.id ~= "" then "Subscribe" else "Coming soon", function()
+				if sub.id ~= "" then
+					confirmPurchase("subscription", key, sub.name, nil, sub.summary)
+				end
+			end, {
+				Parent = card,
+				LayoutOrder = 5,
+				Size = UDim2.fromOffset(160, 44),
+				Color = if sub.id ~= "" then Theme.Colors.Robux else Theme.Colors.PanelSoft,
+			})
 		end
 	end
 	local remaining = Products.Limits.MaxCashProductsPerDay - (view.cashProductsToday or 0)
@@ -594,54 +551,42 @@ render.store = function(view)
 		if not (product.grant.cash and remaining <= 0) then
 			local card = itemCard(product.name, product.summary, Theme.Colors.Text)
 			if key == "BillboardSpot" then
-				local box = C.new(
-					"TextBox",
-					{
-						Parent = card,
-						Size = UDim2.new(1, 0, 0, 40),
-						PlaceholderText = "Your message (filtered, max 80)",
-						Text = "",
-						BackgroundColor3 = Theme.Colors.Ink,
-						TextColor3 = Theme.Colors.Text,
-						Font = Theme.Fonts.Body,
-						TextSize = 15,
-						LayoutOrder = 4,
-						ClearTextOnFocus = false,
-					},
-					{ C.corner(UDim.new(0, 8)) }
-				)
-				C.button(
-					"Check message",
-					function()
-						local ok, filtered = request("SetShoutout", box.Text:sub(1, 80))
-						if ok then
-							toast({ kind = "info", title = "Message ready", text = filtered })
-						end
-					end,
-					{
-						Parent = card,
-						LayoutOrder = 5,
-						Size = UDim2.fromOffset(170, 40),
-						Color = Theme.Colors.PanelSoft,
-						TextColor3 = Theme.Colors.Text,
-					}
-				)
+				local box = C.new("TextBox", {
+					Parent = card,
+					Size = UDim2.new(1, 0, 0, 40),
+					PlaceholderText = "Your message (filtered, max 80)",
+					Text = "",
+					BackgroundColor3 = Theme.Colors.Ink,
+					TextColor3 = Theme.Colors.Text,
+					Font = Theme.Fonts.Body,
+					TextSize = 15,
+					LayoutOrder = 4,
+					ClearTextOnFocus = false,
+				}, { C.corner(UDim.new(0, 8)) })
+				C.button("Check message", function()
+					local ok, filtered = request("SetShoutout", box.Text:sub(1, 80))
+					if ok then
+						toast({ kind = "info", title = "Message ready", text = filtered })
+					end
+				end, {
+					Parent = card,
+					LayoutOrder = 5,
+					Size = UDim2.fromOffset(170, 40),
+					Color = Theme.Colors.PanelSoft,
+					TextColor3 = Theme.Colors.Text,
+				})
 			end
 			local available = product.id ~= 0
-			C.button(
-				if available then "R$ " .. product.price else "Coming soon",
-				function()
-					if available then
-						confirmPurchase("product", key, product.name, product.price, product.summary)
-					end
-				end,
-				{
-					Parent = card,
-					LayoutOrder = 6,
-					Size = UDim2.fromOffset(160, 44),
-					Color = if available then Theme.Colors.Robux else Theme.Colors.PanelSoft,
-				}
-			)
+			C.button(if available then "R$ " .. product.price else "Coming soon", function()
+				if available then
+					confirmPurchase("product", key, product.name, product.price, product.summary)
+				end
+			end, {
+				Parent = card,
+				LayoutOrder = 6,
+				Size = UDim2.fromOffset(160, 44),
+				Color = if available then Theme.Colors.Robux else Theme.Colors.PanelSoft,
+			})
 		end
 	end
 end
@@ -665,32 +610,24 @@ render.me = function(view)
 	local tr = row(titles)
 	tr.AutomaticSize = Enum.AutomaticSize.Y;
 	(tr:FindFirstChildOfClass("UIListLayout") :: UIListLayout).Wraps = true
-	C.button(
-		"None",
-		function()
-			request("EquipTitle", "none")
-		end,
-		{
-			Parent = tr,
-			Size = UDim2.fromOffset(110, 40),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
+	C.button("None", function()
+		request("EquipTitle", "none")
+	end, {
+		Parent = tr,
+		Size = UDim2.fromOffset(110, 40),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
 	for id in view.titles do
-		C.button(
-			Status.Titles[id] or id,
-			function()
-				request("EquipTitle", id)
-			end,
-			{
-				Parent = tr,
-				Size = UDim2.fromOffset(190, 40),
-				Color = if view.title == id then Theme.Colors.Gold else Theme.Colors.PanelSoft,
-				TextColor3 = if view.title == id then Theme.Colors.Ink else Theme.Colors.Text,
-				TextSize = 13,
-			}
-		)
+		C.button(Status.Titles[id] or id, function()
+			request("EquipTitle", id)
+		end, {
+			Parent = tr,
+			Size = UDim2.fromOffset(190, 40),
+			Color = if view.title == id then Theme.Colors.Gold else Theme.Colors.PanelSoft,
+			TextColor3 = if view.title == id then Theme.Colors.Ink else Theme.Colors.Text,
+			TextSize = 13,
+		})
 	end
 	local style = itemCard(
 		"Style",
@@ -709,19 +646,15 @@ render.me = function(view)
 	end
 	for id, def in Cosmetics.Nameplates do
 		if id == "nameplate_default" or view.cosmetics[id] then
-			C.button(
-				"Plate: " .. def.name,
-				function()
-					request("EquipCosmetic", "nameplate", id)
-				end,
-				{
-					Parent = sr,
-					Size = UDim2.fromOffset(150, 40),
-					TextSize = 13,
-					Color = Theme.Colors.PanelSoft,
-					TextColor3 = Theme.Colors.Text,
-				}
-			)
+			C.button("Plate: " .. def.name, function()
+				request("EquipCosmetic", "nameplate", id)
+			end, {
+				Parent = sr,
+				Size = UDim2.fromOffset(150, 40),
+				TextSize = 13,
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			})
 		end
 	end
 	local shards = {}
@@ -825,33 +758,25 @@ function Phone.start(parent: ScreenGui, toastFn: (any) -> ())
 			draw()
 		end, { Parent = tabs, Size = UDim2.new(1 / #TABS, -6, 1, 0), TextSize = if touch then 13 else 15 })
 	end
-	C.button(
-		"✕",
-		Phone.close,
-		{
-			Parent = root,
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, 0, 0, 0),
-			Size = UDim2.fromOffset(44, 44),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
+	C.button("✕", Phone.close, {
+		Parent = root,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, 0, 0, 0),
+		Size = UDim2.fromOffset(44, 44),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
 	content = C.scroll({ Parent = root, Position = UDim2.fromOffset(0, 56), Size = UDim2.new(1, 0, 1, -56) })
 
 	-- Phone button (always visible; big enough for thumbs)
-	C.button(
-		"☰  PHONE",
-		Phone.toggle,
-		{
-			Parent = gui,
-			Name = "PhoneButton",
-			AnchorPoint = Vector2.new(1, 0),
-			Position = UDim2.new(1, -16, 0, 16),
-			Size = UDim2.fromOffset(130, 48),
-			Color = Theme.Colors.Lumen,
-		}
-	)
+	C.button("☰  PHONE", Phone.toggle, {
+		Parent = gui,
+		Name = "PhoneButton",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -16, 0, 16),
+		Size = UDim2.fromOffset(130, 48),
+		Color = Theme.Colors.Lumen,
+	})
 
 	ContextActionService:BindAction("HalcyonPhone", function(_, inputState)
 		if inputState == Enum.UserInputState.Begin then

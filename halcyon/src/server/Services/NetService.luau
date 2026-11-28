@@ -85,6 +85,16 @@ function NetService.handle(
 	handlers[action] = { check = Schema.args(checkers), limiter = RateLimiter.new(rate, burst), fn = fn }
 end
 
+-- Names of every registered action (used by tests to fuzz each one).
+function NetService.actions(): { string }
+	local list = {}
+	for name in handlers do
+		table.insert(list, name)
+	end
+	table.sort(list)
+	return list
+end
+
 function NetService.push(player: Player, event: string, ...: any)
 	push:FireClient(player, event, ...)
 end

@@ -107,15 +107,12 @@ local function showroom(owner: Player, model: Model, def, origin: Vector3)
 		local v = vehicleById[id]
 		if v and v.class ~= "boat" and shown < 3 then
 			shown += 1
-			local car = VehicleFactory.build(
-				v,
-				{
-					cframe = CFrame.new(origin + Vector3.new(-def.size[1] / 2 + 12 + (shown - 1) * 14, 4, 0))
-						* CFrame.Angles(0, math.rad(90), 0),
-					ownerId = owner.UserId,
-					wheelDirection = 1,
-				}
-			)
+			local car = VehicleFactory.build(v, {
+				cframe = CFrame.new(origin + Vector3.new(-def.size[1] / 2 + 12 + (shown - 1) * 14, 4, 0))
+					* CFrame.Angles(0, math.rad(90), 0),
+				ownerId = owner.UserId,
+				wheelDirection = 1,
+			})
 			for _, p in car:GetDescendants() do
 				if p:IsA("BasePart") then
 					p.Anchored = true
@@ -182,18 +179,15 @@ function PropertyService.openHouses()
 			for _ in pocket.guests do
 				guests += 1
 			end
-			table.insert(
-				list,
-				{
-					userId = owner.UserId,
-					name = owner.DisplayName,
-					home = def.name,
-					tier = def.tier,
-					guests = guests,
-					capacity = cap,
-					likes = d.properties.likes,
-				}
-			)
+			table.insert(list, {
+				userId = owner.UserId,
+				name = owner.DisplayName,
+				home = def.name,
+				tier = def.tier,
+				guests = guests,
+				capacity = cap,
+				likes = d.properties.likes,
+			})
 		end
 	end
 	table.sort(list, function(a, b)
@@ -246,14 +240,11 @@ function PropertyService:Start()
 			return false, if err == "not enough cash" then "Not enough cash." else err
 		end
 		d.properties.owned[propertyId] = true
-		S.State.notify(
-			player,
-			{
-				kind = "purchase",
-				title = def.name,
-				text = "The keys are yours. Use the front door or Phone > Homes.",
-			}
-		)
+		S.State.notify(player, {
+			kind = "purchase",
+			title = def.name,
+			text = "The keys are yours. Use the front door or Phone > Homes.",
+		})
 		if def.tier >= 5 then
 			S.News.post(
 				string.format("NEW NEIGHBOURS: %s just moved into the %s", player.DisplayName, def.name),

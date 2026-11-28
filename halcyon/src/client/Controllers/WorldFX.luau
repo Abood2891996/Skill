@@ -98,16 +98,13 @@ local function refreshShards()
 		end
 		local highlight = part:FindFirstChild("Reveal")
 		if reveal and not collected and not highlight then
-			C.new(
-				"Highlight",
-				{
-					Name = "Reveal",
-					Parent = part,
-					FillColor = Theme.Colors.Lumen,
-					OutlineColor = Color3.new(1, 1, 1),
-					DepthMode = Enum.HighlightDepthMode.AlwaysOnTop,
-				}
-			)
+			C.new("Highlight", {
+				Name = "Reveal",
+				Parent = part,
+				FillColor = Theme.Colors.Lumen,
+				OutlineColor = Color3.new(1, 1, 1),
+				DepthMode = Enum.HighlightDepthMode.AlwaysOnTop,
+			})
 		elseif (not reveal or collected) and highlight then
 			highlight:Destroy()
 		end
@@ -128,19 +125,16 @@ local function applyWeather()
 		):Play()
 	end
 	if storm and not rainPart then
-		local p = C.new(
-			"Part",
-			{
-				Name = "Rain",
-				Anchored = true,
-				CanCollide = false,
-				CanQuery = false,
-				CanTouch = false,
-				Transparency = 1,
-				Size = Vector3.new(120, 1, 120),
-				Parent = Workspace,
-			}
-		)
+		local p = C.new("Part", {
+			Name = "Rain",
+			Anchored = true,
+			CanCollide = false,
+			CanQuery = false,
+			CanTouch = false,
+			Transparency = 1,
+			Size = Vector3.new(120, 1, 120),
+			Parent = Workspace,
+		})
 		C.new("ParticleEmitter", {
 			Parent = p,
 			Rate = if lowGraphics then 250 else 900,
@@ -163,18 +157,15 @@ end
 
 ------------------------------------------------------------------ FIREWORKS
 local function burst(at: Vector3)
-	local p = C.new(
-		"Part",
-		{
-			Anchored = true,
-			CanCollide = false,
-			CanQuery = false,
-			Transparency = 1,
-			Size = Vector3.one,
-			Position = at,
-			Parent = Workspace,
-		}
-	)
+	local p = C.new("Part", {
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		Transparency = 1,
+		Size = Vector3.one,
+		Position = at,
+		Parent = Workspace,
+	})
 	local color = Color3.fromHSV(math.random(), 0.8, 1)
 	local e = C.new("ParticleEmitter", {
 		Parent = p,
@@ -209,41 +200,32 @@ end
 
 ------------------------------------------------------------------ CINEMATICS
 local function letterbox(lines: { string }, color: Color3, focus: Vector3?)
-	local top = C.new(
-		"Frame",
-		{
-			Parent = gui,
-			Size = UDim2.new(1, 0, 0, 0),
-			BackgroundColor3 = Color3.new(0, 0, 0),
-			BorderSizePixel = 0,
-			ZIndex = 90,
-		}
-	)
-	local bottom = C.new(
-		"Frame",
-		{
-			Parent = gui,
-			AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.fromScale(0, 1),
-			Size = UDim2.new(1, 0, 0, 0),
-			BackgroundColor3 = Color3.new(0, 0, 0),
-			BorderSizePixel = 0,
-			ZIndex = 90,
-		}
-	)
+	local top = C.new("Frame", {
+		Parent = gui,
+		Size = UDim2.new(1, 0, 0, 0),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BorderSizePixel = 0,
+		ZIndex = 90,
+	})
+	local bottom = C.new("Frame", {
+		Parent = gui,
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1),
+		Size = UDim2.new(1, 0, 0, 0),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BorderSizePixel = 0,
+		ZIndex = 90,
+	})
 	C.tween(top, { Size = UDim2.new(1, 0, 0.12, 0) }, Theme.TweenSlow)
 	C.tween(bottom, { Size = UDim2.new(1, 0, 0.16, 0) }, Theme.TweenSlow)
-	local text = C.label(
-		"",
-		{
-			Parent = bottom,
-			Size = UDim2.fromScale(1, 1),
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextSize = 20,
-			TextColor3 = color,
-			ZIndex = 91,
-		}
-	)
+	local text = C.label("", {
+		Parent = bottom,
+		Size = UDim2.fromScale(1, 1),
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextSize = 20,
+		TextColor3 = color,
+		ZIndex = 91,
+	})
 	local oldType = camera.CameraType
 	if focus then
 		camera.CameraType = Enum.CameraType.Scriptable

@@ -38,55 +38,46 @@ local function statusCard()
 		Size = UDim2.fromOffset(270, 112),
 	})
 	C.padding(12).Parent = card
-	refs.cash = C.label(
-		"$0",
-		{
-			Parent = card,
-			Font = Theme.Fonts.Display,
-			TextSize = 28,
-			TextColor3 = Theme.Colors.Gold,
-			Size = UDim2.new(1, 0, 0, 32),
-		}
-	)
+	refs.cash = C.label("$0", {
+		Parent = card,
+		Font = Theme.Fonts.Display,
+		TextSize = 28,
+		TextColor3 = Theme.Colors.Gold,
+		Size = UDim2.new(1, 0, 0, 32),
+	})
 	refs.tier = C.label(
 		"Newcomer",
 		{ Parent = card, Position = UDim2.fromOffset(0, 34), Font = Theme.Fonts.Heading, TextSize = 14 }
 	)
 	refs.rep = C.label(
 		"Unknown · 0 rep",
-		{ Parent = card, Position = UDim2.fromOffset(0, 52), TextSize = 13, TextColor3 = Theme.Colors.TextDim }
-	)
-	local bar = C.new(
-		"Frame",
 		{
 			Parent = card,
-			Position = UDim2.fromOffset(0, 76),
-			Size = UDim2.new(1, 0, 0, 10),
-			BackgroundColor3 = Theme.Colors.Ink,
-			BorderSizePixel = 0,
-		},
-		{ C.corner(UDim.new(1, 0)) }
-	)
-	refs.xpFill = C.new(
-		"Frame",
-		{
-			Parent = bar,
-			Size = UDim2.fromScale(0, 1),
-			BackgroundColor3 = Theme.Colors.Lumen,
-			BorderSizePixel = 0,
-		},
-		{ C.corner(UDim.new(1, 0)) }
-	)
-	refs.level = C.label(
-		"LVL 1",
-		{
-			Parent = card,
-			Position = UDim2.new(0, 0, 0, 86),
-			TextSize = 12,
-			Font = Theme.Fonts.Heading,
-			TextColor3 = Theme.Colors.Lumen,
+			Position = UDim2.fromOffset(0, 52),
+			TextSize = 13,
+			TextColor3 = Theme.Colors.TextDim,
 		}
 	)
+	local bar = C.new("Frame", {
+		Parent = card,
+		Position = UDim2.fromOffset(0, 76),
+		Size = UDim2.new(1, 0, 0, 10),
+		BackgroundColor3 = Theme.Colors.Ink,
+		BorderSizePixel = 0,
+	}, { C.corner(UDim.new(1, 0)) })
+	refs.xpFill = C.new("Frame", {
+		Parent = bar,
+		Size = UDim2.fromScale(0, 1),
+		BackgroundColor3 = Theme.Colors.Lumen,
+		BorderSizePixel = 0,
+	}, { C.corner(UDim.new(1, 0)) })
+	refs.level = C.label("LVL 1", {
+		Parent = card,
+		Position = UDim2.new(0, 0, 0, 86),
+		TextSize = 12,
+		Font = Theme.Fonts.Heading,
+		TextColor3 = Theme.Colors.Lumen,
+	})
 end
 
 local function trackerPanel()
@@ -101,31 +92,25 @@ local function trackerPanel()
 	})
 	C.padding(12).Parent = tracker
 	C.list(Enum.FillDirection.Vertical, 4).Parent = tracker
-	refs.trackerTitle = C.label(
-		"",
-		{
-			Parent = tracker,
-			Font = Theme.Fonts.Heading,
-			TextSize = 15,
-			TextColor3 = Theme.Colors.Gold,
-			LayoutOrder = 1,
-		}
-	)
+	refs.trackerTitle = C.label("", {
+		Parent = tracker,
+		Font = Theme.Fonts.Heading,
+		TextSize = 15,
+		TextColor3 = Theme.Colors.Gold,
+		LayoutOrder = 1,
+	})
 	refs.trackerText = C.label(
 		"",
 		{ Parent = tracker, TextSize = 14, LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.Y }
 	)
-	refs.trackerObjectives = C.label(
-		"",
-		{
-			Parent = tracker,
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-			LayoutOrder = 3,
-			AutomaticSize = Enum.AutomaticSize.Y,
-			RichText = true,
-		}
-	)
+	refs.trackerObjectives = C.label("", {
+		Parent = tracker,
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+		LayoutOrder = 3,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		RichText = true,
+	})
 	refs.tracker = tracker
 end
 
@@ -141,60 +126,43 @@ local function jobPanel()
 	})
 	C.padding(12).Parent = panel
 	C.list(Enum.FillDirection.Vertical, 6, Enum.HorizontalAlignment.Center).Parent = panel
-	refs.jobTitle = C.label(
-		"",
-		{
-			Parent = panel,
-			Font = Theme.Fonts.Heading,
-			TextSize = 16,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Lumen,
-			LayoutOrder = 1,
-		}
-	)
-	refs.jobText = C.label(
-		"",
-		{
-			Parent = panel,
-			TextSize = 14,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			LayoutOrder = 2,
-			AutomaticSize = Enum.AutomaticSize.Y,
-		}
-	)
-	refs.jobButtons = C.new(
-		"Frame",
-		{
-			Parent = panel,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y,
-			LayoutOrder = 3,
-		},
-		{
-			C.new(
-				"UIGridLayout",
-				{
-					CellSize = UDim2.fromOffset(120, 44),
-					CellPadding = UDim2.fromOffset(8, 8),
-					HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				}
-			),
-		}
-	)
-	C.button(
-		"End shift",
-		function()
-			Net.request("EndShift")
-		end,
-		{
-			Parent = panel,
-			Size = UDim2.fromOffset(140, 36),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-			LayoutOrder = 4,
-		}
-	)
+	refs.jobTitle = C.label("", {
+		Parent = panel,
+		Font = Theme.Fonts.Heading,
+		TextSize = 16,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Lumen,
+		LayoutOrder = 1,
+	})
+	refs.jobText = C.label("", {
+		Parent = panel,
+		TextSize = 14,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		LayoutOrder = 2,
+		AutomaticSize = Enum.AutomaticSize.Y,
+	})
+	refs.jobButtons = C.new("Frame", {
+		Parent = panel,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 3,
+	}, {
+		C.new("UIGridLayout", {
+			CellSize = UDim2.fromOffset(120, 44),
+			CellPadding = UDim2.fromOffset(8, 8),
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		}),
+	})
+	C.button("End shift", function()
+		Net.request("EndShift")
+	end, {
+		Parent = panel,
+		Size = UDim2.fromOffset(140, 36),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+		LayoutOrder = 4,
+	})
 	refs.job = panel
 end
 
@@ -259,33 +227,27 @@ function HUD.toast(note)
 end
 
 local function banner(text: string, sub: string, color: Color3)
-	local b = C.label(
-		text,
-		{
-			Parent = gui,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.28),
-			Size = UDim2.fromOffset(700, 60),
-			Font = Theme.Fonts.Display,
-			TextSize = 46,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = color,
-			TextTransparency = 1,
-			TextStrokeTransparency = 1,
-		}
-	)
-	local s = C.label(
-		sub,
-		{
-			Parent = b,
-			Position = UDim2.new(0, 0, 1, 0),
-			Size = UDim2.new(1, 0, 0, 24),
-			TextSize = 18,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Text,
-			TextTransparency = 1,
-		}
-	)
+	local b = C.label(text, {
+		Parent = gui,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.28),
+		Size = UDim2.fromOffset(700, 60),
+		Font = Theme.Fonts.Display,
+		TextSize = 46,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = color,
+		TextTransparency = 1,
+		TextStrokeTransparency = 1,
+	})
+	local s = C.label(sub, {
+		Parent = b,
+		Position = UDim2.new(0, 0, 1, 0),
+		Size = UDim2.new(1, 0, 0, 24),
+		TextSize = 18,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Text,
+		TextTransparency = 1,
+	})
 	C.tween(b, { TextTransparency = 0, TextStrokeTransparency = 0.6 }, Theme.TweenSlow)
 	C.tween(s, { TextTransparency = 0 }, Theme.TweenSlow)
 	task.delay(2.6, function()
@@ -315,15 +277,12 @@ local function eventBanner(e)
 		"LIVE · " .. e.name .. " · " .. (e.districtName or ""),
 		{ Parent = panel, Font = Theme.Fonts.Heading, TextSize = 14, TextColor3 = Theme.Colors.Coral }
 	)
-	local timer = C.label(
-		"",
-		{
-			Parent = panel,
-			Position = UDim2.fromOffset(0, 20),
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-		}
-	)
+	local timer = C.label("", {
+		Parent = panel,
+		Position = UDim2.fromOffset(0, 20),
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+	})
 	refs.event = panel
 	task.spawn(function()
 		while refs.event == panel do
@@ -335,64 +294,51 @@ local function eventBanner(e)
 end
 
 local function waypoint()
-	local beacon = C.new(
-		"Part",
-		{
-			Name = "HalcyonWaypoint",
-			Anchored = true,
-			CanCollide = false,
-			CanQuery = false,
-			CanTouch = false,
-			Transparency = 1,
-			Size = Vector3.one,
-			Parent = Workspace,
-		}
-	)
+	local beacon = C.new("Part", {
+		Name = "HalcyonWaypoint",
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Transparency = 1,
+		Size = Vector3.one,
+		Parent = Workspace,
+	})
 	local bb = C.new(
 		"BillboardGui",
 		{ Parent = beacon, Size = UDim2.fromOffset(120, 54), AlwaysOnTop = true, LightInfluence = 0 }
 	)
-	local icon = C.new(
-		"Frame",
-		{
-			Parent = bb,
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.fromScale(0.5, 0),
-			Size = UDim2.fromOffset(22, 22),
-			BackgroundColor3 = Theme.Colors.Gold,
-			Rotation = 45,
-		},
-		{ C.corner(UDim.new(0, 4)), C.stroke(Theme.Colors.Ink, 2) }
-	)
-	local dist = C.label(
-		"",
-		{
-			Parent = bb,
-			Position = UDim2.fromOffset(0, 28),
-			Size = UDim2.new(1, 0, 0, 22),
-			TextXAlignment = Enum.TextXAlignment.Center,
-			Font = Theme.Fonts.Heading,
-			TextSize = 16,
-			TextStrokeTransparency = 0.3,
-		}
-	)
+	local icon = C.new("Frame", {
+		Parent = bb,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0),
+		Size = UDim2.fromOffset(22, 22),
+		BackgroundColor3 = Theme.Colors.Gold,
+		Rotation = 45,
+	}, { C.corner(UDim.new(0, 4)), C.stroke(Theme.Colors.Ink, 2) })
+	local dist = C.label("", {
+		Parent = bb,
+		Position = UDim2.fromOffset(0, 28),
+		Size = UDim2.new(1, 0, 0, 22),
+		TextXAlignment = Enum.TextXAlignment.Center,
+		Font = Theme.Fonts.Heading,
+		TextSize = 16,
+		TextStrokeTransparency = 0.3,
+	})
 	-- Light pillar so targets are visible across the city
-	local pillar = C.new(
-		"Part",
-		{
-			Name = "Pillar",
-			Anchored = true,
-			CanCollide = false,
-			CanQuery = false,
-			CanTouch = false,
-			Material = Enum.Material.Neon,
-			Color = Theme.Colors.Gold,
-			Transparency = 0.65,
-			Size = Vector3.new(2, 300, 2),
-			Parent = beacon,
-			CastShadow = false,
-		}
-	)
+	local pillar = C.new("Part", {
+		Name = "Pillar",
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Material = Enum.Material.Neon,
+		Color = Theme.Colors.Gold,
+		Transparency = 0.65,
+		Size = Vector3.new(2, 300, 2),
+		Parent = beacon,
+		CastShadow = false,
+	})
 	RunService.RenderStepped:Connect(function()
 		local target = trackedTarget
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?

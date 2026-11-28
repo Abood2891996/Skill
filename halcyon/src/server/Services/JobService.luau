@@ -153,15 +153,12 @@ local function finishTask(player: Player)
 	S.Economy.addXp(player, xp)
 	S.Economy.addRep(player, rep)
 	S.Prosperity.contribute(shift.district, "job")
-	S.State.notify(
-		player,
-		{
-			kind = "pay",
-			title = "+" .. cash,
-			text = JobEngine.Jobs[shift.jobId].name
-				.. (if helpers > 0 then string.format(" (crew bonus x%d)", helpers) else ""),
-		}
-	)
+	S.State.notify(player, {
+		kind = "pay",
+		title = "+" .. cash,
+		text = JobEngine.Jobs[shift.jobId].name
+			.. (if helpers > 0 then string.format(" (crew bonus x%d)", helpers) else ""),
+	})
 	if data.stats.jobsDone == 1 then
 		Telemetry.onboarding(player, "first_job")
 	end
@@ -343,11 +340,18 @@ function JobService:Start()
 			task.wait(0.4)
 			local now = os.clock()
 			for player, shift in shifts do
-				if not shift.task then
-					if now >= shift.nextAt then
-						newTask(player)
+				-- One player's problem must never stop the loop for everyone.
+				local ok, err = pcall(function()
+					if not shift.task then
+						if now >= shift.nextAt then
+							newTask(player)
+						end
+						return
 					end
-				else
+					if now - shift.task.startedAt > JobsConfig.MaxTaskSeconds then
+						JobService.input(player, player, "arrive") -- expires the task
+						return
+					end
 					local step = currentStep(shift)
 					local pos = S.Zone.rootPosition(player)
 					if step and pos and step.pos and (step.kind == "goto" or step.kind == "deliver") then
@@ -355,9 +359,9 @@ function JobService:Start()
 							JobService.input(player, player, "arrive")
 						end
 					end
-					if now - shift.task.startedAt > JobsConfig.MaxTaskSeconds then
-						JobService.input(player, player, "arrive")
-					end
+				end)
+				if not ok then
+					warn("[Jobs] " .. player.Name .. ": " .. tostring(err))
 				end
 			end
 		end

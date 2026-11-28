@@ -27,35 +27,44 @@ local function requireProxy(proxy)
 	end
 	local file = path .. ".luau"
 	local src = __readfile(file)
-	local isInit = false
 	if not src then
 		file = path .. "/init.luau"
 		src = __readfile(file)
-		isInit = true
 	end
 	assert(src, "module not found: " .. path)
 	local fn = __load("local script, require, game = ...; " .. src, file)
-	-- For init.luau, `script` is the folder itself (Rojo semantics).
-	local scriptProxy = if isInit then makeProxy(path) else makeProxy(path)
-	local result = fn(scriptProxy, requireProxy, fakeGame)
+	-- Rojo semantics: for init.luau / init.client.luau / init.server.luau, `script` is the
+	-- folder itself.
+	local scriptPath = path:gsub("/init%.%a+$", "")
+	local result = fn(makeProxy(scriptPath), requireProxy, fakeGame)
 	cache[path] = result
 	return result
 end
 
-fakeGame = {
+local function mocked(name)
+	local services = rawget(_G, "__mockServices")
+	return services and services[name]
+end
+
+fakeGame = setmetatable({
 	GetService = function(_, name)
+		local m = mocked(name)
+		if m then
+			return m
+		end
 		if name == "ReplicatedStorage" then
 			return { Shared = makeProxy(ROOT .. "/src/shared") }
 		elseif name == "ServerScriptService" then
 			return { Server = makeProxy(ROOT .. "/src/server") }
 		end
-		local mocked = rawget(_G, "__mockServices")
-		if mocked and mocked[name] then
-			return mocked[name]
-		end
 		error("service not available in unit tests: " .. name)
 	end,
-}
+}, {
+	__index = function(_, key)
+		local g = rawget(_G, "__mockGame")
+		return g and g[key]
+	end,
+})
 
 -- Tiny test framework --------------------------------------------------------
 local passed, failed = 0, 0
@@ -142,10 +151,18 @@ local env = {
 	end,
 	deepEqual = deepEqual,
 }
+local mockInstance = nil
 env.loadMock = function()
+	if mockInstance then
+		return mockInstance
+	end
 	local src = __readfile(ROOT .. "/tests/mock/Roblox.luau")
 	local M = __load(src, "tests/mock/Roblox.luau")()
+	M.services.ReplicatedStorage:SetProp("Shared", makeProxy(ROOT .. "/src/shared"))
+	M.services.ServerScriptService:SetProp("Server", makeProxy(ROOT .. "/src/server"))
 	_G.__mockServices = M.services
+	_G.__mockGame = M.game
+	mockInstance = M
 	return M
 end
 
@@ -161,17 +178,21 @@ local SPECS = {
 	"Economy.spec",
 	"Config.spec",
 	"WorldSmoke.spec",
+	"Integration.spec",
 }
 
+local only = rawget(_G, "__onlySpec")
 for _, name in SPECS do
-	local file = ROOT .. "/tests/specs/" .. name .. ".luau"
-	local src = __readfile(file)
-	assert(src, "missing spec " .. file)
-	local fn = __load("local describe, it, expect, use, deepEqual, loadMock = ...; " .. src, file)
-	local ok, err = pcall(fn, env.describe, env.it, env.expect, env.use, env.deepEqual, env.loadMock)
-	if not ok then
-		failed += 1
-		table.insert(failures, name .. " (load error)\n    " .. tostring(err))
+	if only == nil or only == name then
+		local file = ROOT .. "/tests/specs/" .. name .. ".luau"
+		local src = __readfile(file)
+		assert(src, "missing spec " .. file)
+		local fn = __load("local describe, it, expect, use, deepEqual, loadMock = ...; " .. src, file)
+		local ok, err = pcall(fn, env.describe, env.it, env.expect, env.use, env.deepEqual, env.loadMock)
+		if not ok then
+			failed += 1
+			table.insert(failures, name .. " (load error)\n    " .. tostring(err))
+		end
 	end
 end
 

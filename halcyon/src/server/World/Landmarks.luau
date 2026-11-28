@@ -40,24 +40,16 @@ local function building(
 			Color = Color3.fromRGB(16, 18, 26),
 			Parent = m,
 		})
-		Kit.sign(
-			sign,
-			label,
-			{
-				face = Enum.NormalId.Front,
-				color = Color3.fromRGB(255, 240, 210),
-				background = Color3.fromRGB(16, 18, 26),
-			}
-		)
-		Kit.sign(
-			sign,
-			label,
-			{
-				face = Enum.NormalId.Back,
-				color = Color3.fromRGB(255, 240, 210),
-				background = Color3.fromRGB(16, 18, 26),
-			}
-		)
+		Kit.sign(sign, label, {
+			face = Enum.NormalId.Front,
+			color = Color3.fromRGB(255, 240, 210),
+			background = Color3.fromRGB(16, 18, 26),
+		})
+		Kit.sign(sign, label, {
+			face = Enum.NormalId.Back,
+			color = Color3.fromRGB(255, 240, 210),
+			background = Color3.fromRGB(16, 18, 26),
+		})
 	end
 	return m, body
 end
@@ -72,17 +64,13 @@ local function screen(parent: Instance, cf: CFrame, size: Vector3, tag: string):
 		Parent = parent,
 		Tags = { tag },
 	})
-	local label = Kit.sign(
-		frame,
-		"HALCYON BAY",
-		{
-			face = Enum.NormalId.Front,
-			color = Color3.fromRGB(120, 230, 255),
-			background = Color3.fromRGB(8, 10, 16),
-			ppu = 14,
-			brightness = 2,
-		}
-	)
+	local label = Kit.sign(frame, "HALCYON BAY", {
+		face = Enum.NormalId.Front,
+		color = Color3.fromRGB(120, 230, 255),
+		background = Color3.fromRGB(8, 10, 16),
+		ppu = 14,
+		brightness = 2,
+	})
 	label.Name = "Text"
 	return frame
 end
@@ -139,15 +127,11 @@ local function door(parent: Instance, propertyIds: { string }, pos: Vector3, lab
 		Color = Color3.fromRGB(20, 22, 30),
 		Parent = m,
 	})
-	Kit.sign(
-		sign,
-		label,
-		{
-			color = Color3.fromRGB(255, 220, 150),
-			background = Color3.fromRGB(20, 22, 30),
-			font = Enum.Font.Garamond,
-		}
-	)
+	Kit.sign(sign, label, {
+		color = Color3.fromRGB(255, 220, 150),
+		background = Color3.fromRGB(20, 22, 30),
+		font = Enum.Font.Garamond,
+	})
 end
 
 function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: Folder }, _districts)

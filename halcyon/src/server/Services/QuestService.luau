@@ -122,14 +122,11 @@ local function process(player: Player, results)
 	local started = engine:autoStart(profile.data.quests, ctx(player))
 	for _, id in started do
 		local def = engine:get(id)
-		S.State.notify(
-			player,
-			{
-				kind = "quest",
-				title = if def.chapter then "Chapter " .. def.chapter else "New mission",
-				text = def.title,
-			}
-		)
+		S.State.notify(player, {
+			kind = "quest",
+			title = if def.chapter then "Chapter " .. def.chapter else "New mission",
+			text = def.title,
+		})
 	end
 	if #started > 0 then
 		process(player, engine:refresh(profile.data.quests, ctx(player)))

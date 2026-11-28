@@ -31,15 +31,12 @@ function C.corner(radius: UDim?): UICorner
 end
 
 function C.stroke(color: Color3?, thickness: number?, transparency: number?): UIStroke
-	return C.new(
-		"UIStroke",
-		{
-			Color = color or Theme.Colors.Line,
-			Thickness = thickness or 1,
-			Transparency = transparency or 0,
-			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-		}
-	)
+	return C.new("UIStroke", {
+		Color = color or Theme.Colors.Line,
+		Thickness = thickness or 1,
+		Transparency = transparency or 0,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	})
 end
 
 function C.padding(px: number): UIPadding

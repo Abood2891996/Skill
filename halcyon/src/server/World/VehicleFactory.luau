@@ -36,18 +36,14 @@ local function plate(parent: BasePart, text: string, cf: CFrame, face: Enum.Norm
 		Parent = parent.Parent,
 	})
 	weld(parent, p)
-	local label = Kit.sign(
-		p,
-		text,
-		{
-			face = face,
-			color = Color3.fromRGB(20, 30, 80),
-			font = Enum.Font.Arcade,
-			ppu = 40,
-			lightInfluence = 1,
-			brightness = 1,
-		}
-	)
+	local label = Kit.sign(p, text, {
+		face = face,
+		color = Color3.fromRGB(20, 30, 80),
+		font = Enum.Font.Arcade,
+		ppu = 40,
+		lightInfluence = 1,
+		brightness = 1,
+	})
 	label.Name = "PlateText"
 end
 

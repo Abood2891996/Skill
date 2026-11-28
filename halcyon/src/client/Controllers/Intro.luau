@@ -18,74 +18,58 @@ function Intro.play(gui: ScreenGui)
 		return
 	end
 	local skipped = false
-	local overlay = C.new(
-		"Frame",
-		{
-			Parent = gui,
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = Color3.new(0, 0, 0),
-			BackgroundTransparency = 0,
-			ZIndex = 100,
-		}
-	)
-	local title = C.label(
-		"HALCYON",
-		{
-			Parent = overlay,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.42),
-			Size = UDim2.fromOffset(800, 110),
-			Font = Theme.Fonts.Display,
-			TextSize = 96,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Lumen,
-			TextTransparency = 1,
-			ZIndex = 101,
-		}
-	)
-	local sub = C.label(
-		"CITY OF FORTUNES",
-		{
-			Parent = overlay,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.52),
-			Size = UDim2.fromOffset(800, 30),
-			Font = Theme.Fonts.Heading,
-			TextSize = 22,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Gold,
-			TextTransparency = 1,
-			ZIndex = 101,
-		}
-	)
-	local caption = C.label(
-		"",
-		{
-			Parent = overlay,
-			AnchorPoint = Vector2.new(0.5, 1),
-			Position = UDim2.new(0.5, 0, 1, -60),
-			Size = UDim2.fromOffset(800, 60),
-			TextSize = 20,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextTransparency = 1,
-			ZIndex = 101,
-		}
-	)
-	C.button(
-		"Skip intro",
-		function()
-			skipped = true
-		end,
-		{
-			Parent = overlay,
-			AnchorPoint = Vector2.new(1, 1),
-			Position = UDim2.new(1, -20, 1, -20),
-			Size = UDim2.fromOffset(140, 44),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-			ZIndex = 102,
-		}
-	)
+	local overlay = C.new("Frame", {
+		Parent = gui,
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(0, 0, 0),
+		BackgroundTransparency = 0,
+		ZIndex = 100,
+	})
+	local title = C.label("HALCYON", {
+		Parent = overlay,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.42),
+		Size = UDim2.fromOffset(800, 110),
+		Font = Theme.Fonts.Display,
+		TextSize = 96,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Lumen,
+		TextTransparency = 1,
+		ZIndex = 101,
+	})
+	local sub = C.label("CITY OF FORTUNES", {
+		Parent = overlay,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.52),
+		Size = UDim2.fromOffset(800, 30),
+		Font = Theme.Fonts.Heading,
+		TextSize = 22,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Gold,
+		TextTransparency = 1,
+		ZIndex = 101,
+	})
+	local caption = C.label("", {
+		Parent = overlay,
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -60),
+		Size = UDim2.fromOffset(800, 60),
+		TextSize = 20,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextTransparency = 1,
+		ZIndex = 101,
+	})
+	C.button("Skip intro", function()
+		skipped = true
+	end, {
+		Parent = overlay,
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(1, -20, 1, -20),
+		Size = UDim2.fromOffset(140, 44),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+		ZIndex = 102,
+	})
 	camera.CameraType = Enum.CameraType.Scriptable
 
 	local shots = {
