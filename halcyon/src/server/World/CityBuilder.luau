@@ -13,13 +13,13 @@ local DistrictsConfig = require(Shared.Config.Districts)
 local Rng = require(Shared.Util.Rng)
 local Kit = require(script.Parent.Kit)
 local Landmarks = require(script.Parent.Landmarks)
+local CityLayout = require(Shared.Domain.CityLayout)
 
 local CityBuilder = {}
 
 local BLOCK = DistrictsConfig.BlockSize
 local ROAD = DistrictsConfig.RoadWidth
 -- Roads run on lines at 60 + k*120 so cell centres sit on multiples of 120.
-local LINE_OFFSET = BLOCK / 2
 local MAIN = { minX = -1140, maxX = 1020, minZ = -860, maxZ = 840 }
 
 local SHOP_NAMES = {
@@ -212,81 +212,27 @@ function CityBuilder.build(): World
 		})
 	end
 
-	-- Splits a straight line into segments that avoid the Crestview plateau rectangle.
-	local cMinX, cMaxX = crest.center[1] - crest.size[1] / 2 - 20, crest.center[1] + crest.size[1] / 2 + 20
-	local cMinZ, cMaxZ = crest.center[2] - crest.size[2] / 2 - 20, crest.center[2] + crest.size[2] / 2 + 20
-	local function lineAlongX(z: number, x0: number, x1: number)
-		if z > cMinZ and z < cMaxZ then
-			if x0 < cMinX then
-				roadSegment(Vector3.new(x0, 0.2, z), Vector3.new(math.min(x1, cMinX), 0.2, z), ROAD)
-			end
-			if x1 > cMaxX then
-				roadSegment(Vector3.new(math.max(x0, cMaxX), 0.2, z), Vector3.new(x1, 0.2, z), ROAD)
-			end
+	-- The network itself comes from Shared/Domain/CityLayout (the map draws the same data).
+	for _, seg in CityLayout.segments() do
+		if seg.kind == "ramp" then
+			local rise = seg.y1 - seg.y0
+			local run = math.abs(seg.z0 - seg.z1)
+			local len = math.sqrt(run * run + rise * rise)
+			local angle = math.atan(rise / run)
+			local mid = Vector3.new(seg.x0, (seg.y0 + seg.y1) / 2, (seg.z0 + seg.z1) / 2)
+			Kit.part({
+				Name = "HillRoad",
+				Size = Vector3.new(seg.width, 1, len + 2),
+				CFrame = CFrame.new(mid) * CFrame.Angles(angle, 0, 0),
+				Color = asphalt,
+				Material = Enum.Material.Asphalt,
+				Parent = roads,
+			})
+			locations.hill_road = Vector3.new(seg.x0, 0, seg.z0)
 		else
-			roadSegment(Vector3.new(x0, 0.2, z), Vector3.new(x1, 0.2, z), ROAD)
+			roadSegment(Vector3.new(seg.x0, seg.y0, seg.z0), Vector3.new(seg.x1, seg.y1, seg.z1), seg.width)
 		end
 	end
-	local function lineAlongZ(x: number, z0: number, z1: number)
-		if x > cMinX and x < cMaxX then
-			if z0 < cMinZ then
-				roadSegment(Vector3.new(x, 0.2, z0), Vector3.new(x, 0.2, math.min(z1, cMinZ)), ROAD)
-			end
-			if z1 > cMaxZ then
-				roadSegment(Vector3.new(x, 0.2, math.max(z0, cMaxZ)), Vector3.new(x, 0.2, z1), ROAD)
-			end
-		else
-			roadSegment(Vector3.new(x, 0.2, z0), Vector3.new(x, 0.2, z1), ROAD)
-		end
-	end
-	local x = MAIN.minX + LINE_OFFSET - (MAIN.minX % BLOCK)
-	while x <= MAIN.maxX do
-		lineAlongZ(x, MAIN.minZ, MAIN.maxZ)
-		x += BLOCK
-	end
-	local z = MAIN.minZ + LINE_OFFSET - (MAIN.minZ % BLOCK)
-	if z < MAIN.minZ then
-		z += BLOCK
-	end
-	while z <= MAIN.maxZ do
-		lineAlongX(z, MAIN.minX, MAIN.maxX)
-		z += BLOCK
-	end
-	-- Crestview's own winding-free grid on the plateau
-	local ce = crest.elevation + 0.2
-	for gx = math.ceil((cMinX + 20) / BLOCK), math.floor((cMaxX - 20) / BLOCK) do
-		local lx = gx * BLOCK + LINE_OFFSET
-		if lx > cMinX + 20 and lx < cMaxX - 20 then
-			roadSegment(Vector3.new(lx, ce, cMinZ + 20), Vector3.new(lx, ce, cMaxZ - 20), ROAD)
-		end
-	end
-	for gz = math.ceil((cMinZ + 20) / BLOCK), math.floor((cMaxZ - 20) / BLOCK) do
-		local lz = gz * BLOCK + LINE_OFFSET
-		if lz > cMinZ + 20 and lz < cMaxZ - 20 then
-			roadSegment(Vector3.new(cMinX + 20, ce, lz), Vector3.new(cMaxX - 20, ce, lz), ROAD)
-		end
-	end
-	-- Hill road: a ramp from the Grid up to Crestview (low end south, high end north).
-	do
-		local rampX = 660 -- an existing north-south road line
-		local lowZ, highZ = cMaxZ + 130, cMaxZ
-		local rise = crest.elevation
-		local run = lowZ - highZ
-		local len = math.sqrt(run * run + rise * rise)
-		local angle = math.atan(rise / run)
-		local mid = Vector3.new(rampX, rise / 2, (lowZ + highZ) / 2)
-		Kit.part({
-			Name = "HillRoad",
-			Size = Vector3.new(ROAD + 6, 1, len + 2),
-			CFrame = CFrame.new(mid) * CFrame.Angles(angle, 0, 0),
-			Color = asphalt,
-			Material = Enum.Material.Asphalt,
-			Parent = roads,
-		})
-		locations.hill_road = Vector3.new(rampX, 0, lowZ)
-	end
-	-- Coastal boulevard along the beach
-	roadSegment(Vector3.new(-380, 0.2, 860), Vector3.new(1000, 0.2, 860), ROAD + 8)
 
 	------------------------------------------------------------------ BLOCKS
 	local addresses: { [string]: { Vector3 } } = {}
@@ -307,6 +253,21 @@ function CityBuilder.build(): World
 	end
 
 	local Styles = require(script.Parent.Styles)
+	-- Nearest block-generating district by distance to its rectangle.
+	local function nearestDistrict(x: number, z: number)
+		local best, bestD = nil, math.huge
+		for _, dd in DistrictsConfig.List do
+			if generatesBlocks(dd) and dd.id ~= "crestview" then
+				local dx = math.max(math.abs(x - dd.center[1]) - dd.size[1] / 2, 0)
+				local dz = math.max(math.abs(z - dd.center[2]) - dd.size[2] / 2, 0)
+				local dist = dx * dx + dz * dz
+				if dist < bestD then
+					best, bestD = dd, dist
+				end
+			end
+		end
+		return best
+	end
 	local lights = 0
 	for cx = math.floor(MAIN.minX / BLOCK) + 1, math.floor(MAIN.maxX / BLOCK) do
 		for cz = math.floor(MAIN.minZ / BLOCK) + 1, math.floor(MAIN.maxZ / BLOCK) do
@@ -314,6 +275,13 @@ function CityBuilder.build(): World
 			local id = districtAt(Vector3.new(wx, 0, wz))
 			local d = id and byId[id]
 			local y = if d then d.elevation else 0
+			-- Blocks between districts take the style of the nearest district, so the whole
+			-- mainland is city (no accidental empty fields). Gameplay still uses districtAt.
+			local filler = false
+			if not d then
+				d = nearestDistrict(wx, wz)
+				filler = true
+			end
 			local inner = BLOCK - ROAD
 			local base = Vector3.new(wx, y, wz)
 			if d and not generatesBlocks(d) then
@@ -329,6 +297,18 @@ function CityBuilder.build(): World
 				Parent = if d then districtFolders[d.id] else city,
 			})
 			table.insert(sidewalkNodes, base + Vector3.new(inner / 2 - 2, 1, inner / 2 - 2))
+			-- Parked cars at the kerb make the streets feel lived-in.
+			if
+				d
+				and (d.style == "towers" or d.style == "shops" or d.style == "houses")
+				and rng:next() < 0.35
+			then
+				Styles.parkedCar(
+					base + Vector3.new(inner / 2 + 4.5, 0.2, rng:range(-30, 30)),
+					rng,
+					if d then districtFolders[d.id] else city
+				)
+			end
 			if (cx + cz) % 2 == 0 and lights < 220 then
 				lights += 1
 				Styles.streetLight(
@@ -342,7 +322,7 @@ function CityBuilder.build(): World
 				end
 				continue
 			end
-			if rng:next() > d.density then
+			if rng:next() > d.density * (if filler then 0.9 else 1) then
 				Styles.park(base, inner, rng, districtFolders[d.id])
 				continue
 			end

@@ -139,7 +139,10 @@ local function placeStoryNPCs()
 			local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
 			local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 			humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
-			model:PivotTo(CFrame.lookAt(at + Vector3.new(0, 4, -26), at + Vector3.new(0, 4, -40)))
+			-- Stand at their spot (inside their building), facing the doorway (-Z).
+			local spot = npc.spot or { 0, -26 }
+			local stand = at + Vector3.new(spot[1], 4.3 + (spot[3] or 0), spot[2])
+			model:PivotTo(CFrame.lookAt(stand, stand + Vector3.new(0, 0, -10)))
 			root.Anchored = true
 			model:SetAttribute("NPC", id)
 			model:AddTag("StoryNPC")

@@ -51,16 +51,13 @@ local function render()
 	C.padding(16).Parent = p
 	C.list(Enum.FillDirection.Vertical, 8).Parent = p
 	C.label("Trading with " .. t.with, { Parent = p, Font = Theme.Fonts.Display, TextSize = 20, ZIndex = 31 })
-	C.label(
-		"Vehicles only. Check both offers carefully - any change resets Ready.",
-		{
-			Parent = p,
-			TextSize = 13,
-			TextColor3 = Theme.Colors.TextDim,
-			AutomaticSize = Enum.AutomaticSize.Y,
-			ZIndex = 31,
-		}
-	)
+	C.label("Vehicles only. Check both offers carefully - any change resets Ready.", {
+		Parent = p,
+		TextSize = 13,
+		TextColor3 = Theme.Colors.TextDim,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		ZIndex = 31,
+	})
 	local theirs = {}
 	for _, id in t.theirs do
 		table.insert(theirs, names[id] or id)
@@ -82,21 +79,14 @@ local function render()
 		"You give (tap to add/remove):",
 		{ Parent = p, Font = Theme.Fonts.Heading, TextSize = 15, ZIndex = 31 }
 	)
-	local grid = C.new(
-		"Frame",
-		{
-			Parent = p,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, 0, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y,
-		},
-		{
-			C.new(
-				"UIGridLayout",
-				{ CellSize = UDim2.fromOffset(150, 40), CellPadding = UDim2.fromOffset(6, 6) }
-			),
-		}
-	)
+	local grid = C.new("Frame", {
+		Parent = p,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+	}, {
+		C.new("UIGridLayout", { CellSize = UDim2.fromOffset(150, 40), CellPadding = UDim2.fromOffset(6, 6) }),
+	})
 	local mine = {}
 	for _, id in t.mine do
 		mine[id] = true
@@ -104,28 +94,24 @@ local function render()
 	local owned = State.data and State.data.vehicles.owned or {}
 	for id in owned do
 		if TradeEngine.tradeable(defs[id]) then
-			C.button(
-				(if mine[id] then "✓ " else "") .. (names[id] or id),
-				function()
-					local list = {}
-					for other in mine do
-						if other ~= id then
-							table.insert(list, other)
-						end
+			C.button((if mine[id] then "✓ " else "") .. (names[id] or id), function()
+				local list = {}
+				for other in mine do
+					if other ~= id then
+						table.insert(list, other)
 					end
-					if not mine[id] then
-						table.insert(list, id)
-					end
-					Net.request("TradeOffer", table.concat(list, ","))
-				end,
-				{
-					Parent = grid,
-					TextSize = 13,
-					ZIndex = 31,
-					Color = if mine[id] then Theme.Colors.Gold else Theme.Colors.PanelSoft,
-					TextColor3 = if mine[id] then Theme.Colors.Ink else Theme.Colors.Text,
-				}
-			)
+				end
+				if not mine[id] then
+					table.insert(list, id)
+				end
+				Net.request("TradeOffer", table.concat(list, ","))
+			end, {
+				Parent = grid,
+				TextSize = 13,
+				ZIndex = 31,
+				Color = if mine[id] then Theme.Colors.Gold else Theme.Colors.PanelSoft,
+				TextColor3 = if mine[id] then Theme.Colors.Ink else Theme.Colors.Text,
+			})
 		end
 	end
 	countdown = C.label(
@@ -152,16 +138,13 @@ local function request(r)
 	})
 	C.padding(14).Parent = p
 	C.list(Enum.FillDirection.Vertical, 8).Parent = p
-	C.label(
-		r.from .. " wants to trade vehicles.",
-		{
-			Parent = p,
-			Font = Theme.Fonts.Heading,
-			TextSize = 16,
-			AutomaticSize = Enum.AutomaticSize.Y,
-			ZIndex = 31,
-		}
-	)
+	C.label(r.from .. " wants to trade vehicles.", {
+		Parent = p,
+		Font = Theme.Fonts.Heading,
+		TextSize = 16,
+		AutomaticSize = Enum.AutomaticSize.Y,
+		ZIndex = 31,
+	})
 	C.button("Accept", function()
 		p:Destroy()
 		Net.request("TradeRespond", true)

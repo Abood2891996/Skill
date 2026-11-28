@@ -191,22 +191,16 @@ local function finishTask(player: Player)
 				md.stats.mentorAssists += 1
 				S.Economy.addRep(mentor, 5)
 				S.Economy.addXp(newcomer, math.floor(xp * 0.25))
-				S.State.notify(
-					mentor,
-					{
-						kind = "social",
-						title = "Mentor bonus",
-						text = "You showed " .. newcomer.DisplayName .. " the ropes. +5 reputation",
-					}
-				)
-				S.State.notify(
-					newcomer,
-					{
-						kind = "social",
-						title = "Learning fast",
-						text = mentor.DisplayName .. " is mentoring you. +25% XP",
-					}
-				)
+				S.State.notify(mentor, {
+					kind = "social",
+					title = "Mentor bonus",
+					text = "You showed " .. newcomer.DisplayName .. " the ropes. +5 reputation",
+				})
+				S.State.notify(newcomer, {
+					kind = "social",
+					title = "Learning fast",
+					text = mentor.DisplayName .. " is mentoring you. +25% XP",
+				})
 				if md.stats.mentorAssists == MENTOR_TITLE_AT then
 					S.Economy.applyReward(mentor, { title = "title_mentor" }, "quest")
 				end

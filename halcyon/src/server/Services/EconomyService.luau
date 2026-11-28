@@ -117,10 +117,30 @@ function EconomyService.spendCash(
 	return true
 end
 
+-- Temporary XP boosts from shop/café counters (in memory only).
+local boosts: { [Player]: { xp: number, untilT: number, name: string } } = {}
+
+function EconomyService.setBoost(player: Player, name: string, xp: number, seconds: number)
+	boosts[player] = { xp = xp, untilT = os.clock() + seconds, name = name }
+end
+
+function EconomyService.boost(player: Player)
+	local b = boosts[player]
+	if b and b.untilT > os.clock() then
+		return { name = b.name, xp = b.xp, secondsLeft = b.untilT - os.clock() }
+	end
+	boosts[player] = nil
+	return nil
+end
+
 function EconomyService.addXp(player: Player, amount: number)
 	local d = data(player)
 	if not d or amount <= 0 then
 		return
+	end
+	local b = EconomyService.boost(player)
+	if b then
+		amount *= 1 + b.xp
 	end
 	local before = Progression.fromTotalXp(d.xp)
 	d.xp += math.floor(amount)

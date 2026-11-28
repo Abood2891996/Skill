@@ -7,6 +7,7 @@ local Characters = {
 		name = "The Archivist",
 		role = "Keeper of the Deep Archive",
 		location = "deep_archive",
+		spot = { -8, 2 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 225, 200, 180 }, shirt = { 70, 80, 95 }, pants = { 40, 45, 55 } },
 		bio = "Nobody remembers the Archivist arriving. The Archivist remembers everybody.",
 		lines = {
@@ -30,6 +31,7 @@ local Characters = {
 		name = "Marlo Reyes",
 		role = "Dock Master, Port Lumen",
 		location = "dock_office",
+		spot = { -9, 4 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 120, 85, 60 }, shirt = { 40, 70, 110 }, pants = { 50, 50, 60 } },
 		bio = "Iris Vale's foreman for twenty years. Has been waiting a decade for someone to arrive with that postcard.",
 		lines = {
@@ -62,6 +64,7 @@ local Characters = {
 		name = "Juno Park",
 		role = "Investigative Reporter, Halcyon Wire",
 		location = "wire_newsroom",
+		spot = { 0, 14 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 230, 190, 160 }, shirt = { 200, 60, 80 }, pants = { 30, 30, 40 } },
 		bio = "Lost her job at a big paper chasing the Iris Vale story. Kept chasing anyway.",
 		lines = {
@@ -92,6 +95,7 @@ local Characters = {
 		name = "Dex Okafor",
 		role = "Owner, Pixel Palace Arcade",
 		location = "arcade",
+		spot = { 0, 16.5, 2 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 110, 75, 55 }, shirt = { 60, 220, 255 }, pants = { 40, 30, 70 } },
 		bio = "Former Vale Foundry engineer who designed the Vale Aurora. Now repairs arcade cabinets and refuses to talk about the past.",
 		lines = {
@@ -111,6 +115,7 @@ local Characters = {
 		name = "Victor Ashgrove",
 		role = "Chairman, Ashgrove Holdings",
 		location = "ashgrove_gate",
+		spot = { 0, -20 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 240, 210, 190 }, shirt = { 20, 20, 25 }, pants = { 20, 20, 25 } },
 		bio = "Owns half the Grid. Wants to own the other half - and the power grid beneath it.",
 		lines = {
@@ -130,6 +135,7 @@ local Characters = {
 		name = "Rosa Lindqvist",
 		role = "Owner, The Porchlight Café",
 		location = "maple_cafe",
+		spot = { 4, 12.5 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 250, 220, 200 }, shirt = { 240, 180, 80 }, pants = { 90, 60, 40 } },
 		bio = "Knows everyone in Maple Row and everything they ordered since 2014.",
 		lines = {
@@ -143,6 +149,7 @@ local Characters = {
 		name = "Chief Ama Boateng",
 		role = "Fire Chief, Station 9",
 		location = "fire_hq",
+		spot = { -10, 8 }, -- where they stand, relative to the location (inside the building)
 		outfit = { body = { 100, 70, 50 }, shirt = { 180, 30, 30 }, pants = { 30, 30, 35 } },
 		bio = "Ran into the Foundry the night of the Blackout. Still wonders why every alarm in the city stayed silent.",
 		lines = {

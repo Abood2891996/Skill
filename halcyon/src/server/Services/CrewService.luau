@@ -94,15 +94,12 @@ function CrewService.view(player: Player)
 	end
 	local members = {}
 	for id, m in crew.members do
-		table.insert(
-			members,
-			{
-				userId = tonumber(id),
-				name = m.name,
-				role = m.role,
-				online = Players:GetPlayerByUserId(tonumber(id) :: number) ~= nil,
-			}
-		)
+		table.insert(members, {
+			userId = tonumber(id),
+			name = m.name,
+			role = m.role,
+			online = Players:GetPlayerByUserId(tonumber(id) :: number) ~= nil,
+		})
 	end
 	table.sort(members, function(a, b)
 		local rank = { owner = 3, officer = 2, member = 1 }
@@ -288,19 +285,16 @@ function CrewService:Start()
 			return false, target.DisplayName .. " is already in a crew."
 		end
 		invites[target] = { crewId = crew.id, from = player, expires = os.clock() + 120 }
-		S.State.notify(
-			target,
-			{
-				kind = "social",
-				title = "Crew invite",
-				text = player.DisplayName
-					.. " invited you to ["
-					.. crew.tag
-					.. "] "
-					.. crew.name
-					.. ". Open Phone > Me to accept.",
-			}
-		)
+		S.State.notify(target, {
+			kind = "social",
+			title = "Crew invite",
+			text = player.DisplayName
+				.. " invited you to ["
+				.. crew.tag
+				.. "] "
+				.. crew.name
+				.. ". Open Phone > Me to accept.",
+		})
 		S.State.dirty(target)
 		return true
 	end)

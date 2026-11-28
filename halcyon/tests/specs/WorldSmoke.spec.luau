@@ -138,6 +138,129 @@ describe("CityBuilder (mock engine)", function()
 	end)
 end)
 
+describe("Playability (mock engine)", function()
+	local CS = M.services.CollectionService
+	local Characters = use("src/shared/Config/Story/Characters")
+	local MapIcons = use("src/shared/Config/MapIcons")
+
+	it("every landmark building is enterable: a doorway, a floor and furniture", function()
+		local checked = 0
+		for _, name in
+			{
+				"FerryTerminal",
+				"DockOffice",
+				"HalcyonWire",
+				"CityHall",
+				"SwiftBoxHub",
+				"PorchlightCafe",
+				"BaysideHospital",
+				"Station9",
+				"RustbeltGarage",
+				"PixelPalace",
+				"BaylineMotors",
+			}
+		do
+			local model = world.folder:FindFirstChild(name, true)
+			if not model then
+				error("missing landmark " .. name)
+			end
+			expect(model:FindFirstChild("Lintel") ~= nil).toBeTruthy()
+			expect(model:FindFirstChild("Floor") ~= nil).toBeTruthy()
+			expect(model:FindFirstChild("Furniture") ~= nil).toBeTruthy()
+			-- the doorway is a real gap: two front pieces with space between them
+			local fronts = {}
+			for _, c in model:GetChildren() do
+				if c.Name == "Front" then
+					table.insert(fronts, c)
+				end
+			end
+			expect(#fronts).toBe(2)
+			local gap = math.abs(fronts[1].Position.X - fronts[2].Position.X)
+				- (fronts[1].Size.X + fronts[2].Size.X) / 2
+			expect(gap >= 9.9).toBeTruthy()
+			checked += 1
+		end
+		expect(checked).toBe(11)
+	end)
+
+	it("most city shops and tower lobbies are enterable too", function()
+		local shells = 0
+		for _, d in world.folder:GetDescendants() do
+			if d.Name == "Lintel" then
+				shells += 1
+			end
+		end
+		expect(shells).toBeGreaterThan(150)
+		expect(#CS:GetTagged("BoostCounter")).toBeGreaterThan(50)
+	end)
+
+	it("story characters stand inside their buildings, not in the street", function()
+		for id, npc in Characters.NPCs do
+			local at = world.locations[npc.location]
+			local spot = npc.spot or { 0, -26 }
+			local stand = at + Vector3.new(spot[1], 0, spot[2])
+			local bounds
+			for _, d in world.folder:GetDescendants() do
+				if
+					d.Name == "Bounds"
+					and math.abs(d.Position.X - at.X) < 1
+					and math.abs(d.Position.Z - at.Z) < 1
+				then
+					bounds = d
+				end
+			end
+			if bounds then
+				local inside = math.abs(stand.X - bounds.Position.X) < bounds.Size.X / 2 - 1
+					and math.abs(stand.Z - bounds.Position.Z) < bounds.Size.Z / 2 - 1
+				if not inside then
+					error(id .. " stands outside their building")
+				end
+			end
+		end
+	end)
+
+	it("has 8 free car stands, each with a prompt and a show car", function()
+		local stands = CS:GetTagged("RentalStand")
+		expect(#stands).toBe(#MapIcons.FreeCars)
+		for _, s in stands do
+			expect(s:FindFirstChildOfClass("ProximityPrompt") ~= nil).toBeTruthy()
+			expect(s.Parent:FindFirstChild("ShowCar") ~= nil).toBeTruthy()
+			expect(s:GetAttribute("SpawnX") ~= nil).toBeTruthy()
+		end
+	end)
+
+	it("every home entrance has a real building behind it", function()
+		for _, door in CS:GetTagged("PropertyDoor") do
+			local model = door.Parent
+			if model.Name:find("Entrance_") then
+				expect(model:FindFirstChild("Body") ~= nil).toBeTruthy()
+			end
+		end
+	end)
+
+	it("labels every landmark and every map icon points at a real place", function()
+		expect(#CS:GetTagged("Landmark")).toBeGreaterThan(30)
+		for _, e in MapIcons.Icons do
+			if not world.locations[e.location] then
+				error("map icon for unknown location " .. e.location)
+			end
+			expect(MapIcons.Categories[e.category] ~= nil).toBeTruthy()
+		end
+	end)
+
+	it("leaves no accidental empty fields: most mainland blocks have buildings", function()
+		local parks, blocks = 0, 0
+		for _, d in world.folder:GetDescendants() do
+			if d.Name == "Sidewalk" then
+				blocks += 1
+			elseif d.Name == "Park" then
+				parks += 1
+			end
+		end
+		expect(parks / blocks < 0.2).toBeTruthy()
+	end)
+end)
+
 describe("VehicleFactory (mock engine)", function()
 	it("builds every vehicle with a driver seat and the right drivetrain", function()
 		for _, def in Vehicles.List do

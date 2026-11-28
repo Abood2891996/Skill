@@ -191,14 +191,11 @@ function RaceService:Start()
 			if other ~= player and not racing[other] then
 				local otherPos = S.Zone.rootPosition(other)
 				if otherPos and (otherPos - pos).Magnitude < 300 then
-					S.State.notify(
-						other,
-						{
-							kind = "event",
-							title = def.name .. " lobby",
-							text = player.DisplayName .. " is racing - join at the start line!",
-						}
-					)
+					S.State.notify(other, {
+						kind = "event",
+						title = def.name .. " lobby",
+						text = player.DisplayName .. " is racing - join at the start line!",
+					})
 				end
 			end
 		end
@@ -230,14 +227,11 @@ function RaceService:Start()
 								-- leaving your vehicle disqualifies you
 								if not S.Vehicles.isDriving(player, session.def.kind == "boat") then
 									session:leave(player)
-									S.State.notify(
-										player,
-										{
-											kind = "warn",
-											title = "Disqualified",
-											text = "You left your vehicle.",
-										}
-									)
+									S.State.notify(player, {
+										kind = "warn",
+										title = "Disqualified",
+										text = "You left your vehicle.",
+									})
 									racing[player] = nil
 									S.Net.push(player, "RaceState", nil)
 								else

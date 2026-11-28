@@ -209,10 +209,19 @@ function SocialService:Start()
 			return true
 		end
 	)
+	S.Net.handle("GuideSeen", {}, 0.2, 1, function(player)
+		local profile = S.Data.get(player)
+		if profile then
+			profile.data.tutorial.guideSeen = true
+			S.State.dirty(player)
+		end
+		return true
+	end)
 	S.Net.handle("IntroSeen", {}, 0.2, 1, function(player)
 		local profile = S.Data.get(player)
 		if profile then
 			profile.data.tutorial.introSeen = true
+			S.State.dirty(player)
 		end
 		require(script.Parent.Telemetry).onboarding(player, "intro_finished")
 		return true

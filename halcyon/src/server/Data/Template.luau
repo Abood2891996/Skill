@@ -54,5 +54,5 @@ return {
 	crew = { id = "" },
 	stamps = { count = 0, lastDay = -1 },
 	settings = { music = 0.6, sfx = 0.8, cameraShake = true, lowGraphics = false },
-	tutorial = { introSeen = false },
+	tutorial = { introSeen = false, guideSeen = false },
 }

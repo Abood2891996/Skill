@@ -137,53 +137,46 @@ local function rider(r)
 	C.new("UISizeConstraint", { Parent = p, MaxSize = Vector2.new(640, 1000) })
 	C.padding(16).Parent = p
 	C.list(Enum.FillDirection.Vertical, 8).Parent = p
-	C.label(
-		"Rider: " .. r.name,
-		{
-			Parent = p,
-			Font = Theme.Fonts.Display,
-			TextSize = 18,
-			TextColor3 = Theme.Colors.Gold,
-			LayoutOrder = 1,
-			ZIndex = 21,
-		}
-	)
+	C.label("Rider: " .. r.name, {
+		Parent = p,
+		Font = Theme.Fonts.Display,
+		TextSize = 18,
+		TextColor3 = Theme.Colors.Gold,
+		LayoutOrder = 1,
+		ZIndex = 21,
+	})
 	C.label(
 		'"' .. r.line .. '"',
 		{ Parent = p, TextSize = 17, LayoutOrder = 2, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
 	)
 	panel = p
 	for i, text in r.options do
-		C.button(
-			text,
-			function()
-				local ok, result = Net.request("RiderAnswer", i)
-				C.clear(p)
-				C.list(Enum.FillDirection.Vertical, 8).Parent = p
-				if ok and result then
-					C.label(
-						result.name .. ': "' .. result.reply .. '"',
-						{ Parent = p, TextSize = 17, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
-					)
-					C.label(
-						string.format("Tip multiplier x%.2f", result.tip),
-						{ Parent = p, TextSize = 14, TextColor3 = Theme.Colors.Good, ZIndex = 21 }
-					)
+		C.button(text, function()
+			local ok, result = Net.request("RiderAnswer", i)
+			C.clear(p)
+			C.list(Enum.FillDirection.Vertical, 8).Parent = p
+			if ok and result then
+				C.label(
+					result.name .. ': "' .. result.reply .. '"',
+					{ Parent = p, TextSize = 17, AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 21 }
+				)
+				C.label(
+					string.format("Tip multiplier x%.2f", result.tip),
+					{ Parent = p, TextSize = 14, TextColor3 = Theme.Colors.Good, ZIndex = 21 }
+				)
+			end
+			task.delay(3, function()
+				if panel == p then
+					close()
 				end
-				task.delay(3, function()
-					if panel == p then
-						close()
-					end
-				end)
-			end,
-			{
-				Parent = p,
-				LayoutOrder = 2 + i,
-				ZIndex = 21,
-				Color = if i == 1 then Theme.Colors.Lumen else Theme.Colors.PanelSoft,
-				TextColor3 = if i == 1 then Theme.Colors.Ink else Theme.Colors.Text,
-			}
-		)
+			end)
+		end, {
+			Parent = p,
+			LayoutOrder = 2 + i,
+			ZIndex = 21,
+			Color = if i == 1 then Theme.Colors.Lumen else Theme.Colors.PanelSoft,
+			TextColor3 = if i == 1 then Theme.Colors.Ink else Theme.Colors.Text,
+		})
 	end
 	-- If ignored, it closes on its own; the base fare still applies.
 	task.delay(15, function()

@@ -1,4 +1,15 @@
-# FEATURES — v0.2 "Second Ledger"
+# FEATURES — v0.3 "Open Doors"
+
+## New in v0.3 (from the owner's first play test)
+| Feedback | What changed |
+|---|---|
+| "You can't go into the buildings" | Every landmark (terminal, offices, newsroom, City Hall, café, hospital, fire station, garage, arcade, dealership, courier hub...) plus **150+ city shops and tower lobbies** have real doorways, lit interiors and furniture. Story characters stand **inside** their buildings. Shops and the café sell XP treats |
+| "Nothing is clear / no clear landmarks" | Floating **icon + name labels** over 40+ places (visible from far away), gold-lit doorways, real buildings behind every home door, and the whole mainland built up (the old version left most blocks as empty grass) |
+| "No simple free cars" | **8 FREE CAR stands** (one right at the ferry where you spawn) with a parked show car, plus a **🚗 CAR button** (C key) that brings your car anywhere |
+| "No guide for what to do" | **NEXT banner** (always your next step + distance), a **3D gold arrow**, a **welcome screen** with controls for your device, **! and ? markers** over people, and a **Guide tab** with "What should I do now?" based on your progress |
+| "Map too simple" | A new **full-screen map** (M): real roads, coastline, beaches, districts, 40+ icons in 6 categories with a legend and filters, zoom and pan, your direction arrow, a route line to the target, live events, free cars and Cup standings. Plus a minimap with roads, icons and an edge arrow |
+
+
 
 **Built** = code exists, passes lint and compile, and is exercised by the automated
 simulation (`tests/specs/Integration.spec` + `Features.spec`). Nothing here has been run

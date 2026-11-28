@@ -29,6 +29,19 @@ for _, p in PropertiesConfig.List do
 	propertyGarage[p.id] = p.garage
 end
 
+local DRIVABLE = {
+	Road = true,
+	Sidewalk = true,
+	HillRoad = true,
+	Lawn = true,
+	Deck = true,
+	Boardwalk = true,
+	Runway = true,
+	Walkway = true,
+	Plinth = true,
+	RentalPad = true,
+	Line = true,
+}
 local active: { [Player]: Model } = {}
 local jobVehicles: { [Player]: Model } = {}
 local lastSpawn: { [Player]: number } = {}
@@ -112,7 +125,8 @@ local function groundSpawn(player: Player, def): (CFrame?, string?)
 	if not hit then
 		return nil, "No room to park here."
 	end
-	if hit.Instance.Name == "Body" or hit.Normal.Y < 0.7 then
+	-- Only outdoor driving surfaces (never rooftops or building interiors).
+	if not (hit.Instance:IsA("Terrain") or DRIVABLE[hit.Instance.Name]) or hit.Normal.Y < 0.7 then
 		return nil, "Find an open road to summon your vehicle."
 	end
 	local pos = hit.Position + Vector3.new(0, def.size[2] * 0.6 + 2, 0)
@@ -129,12 +143,15 @@ local function setOwnership(model: Model, player: Player?)
 	end
 end
 
-local function spawnModel(player: Player, def, isJob: boolean): (Model?, string?)
+local function spawnModel(player: Player, def, isJob: boolean, at: CFrame?): (Model?, string?)
 	local d = data(player)
 	if not d then
 		return nil, "not loaded"
 	end
-	local cf, err = groundSpawn(player, def)
+	local cf, err = at, nil
+	if not cf then
+		cf, err = groundSpawn(player, def)
+	end
 	if not cf then
 		return nil, err
 	end
@@ -203,6 +220,24 @@ function VehicleService.spawnJobVehicle(player: Player, vehicleId: string)
 	if model then
 		jobVehicles[player] = model
 	end
+end
+
+-- FREE CAR stands: a free City Rental parked next to the stand.
+function VehicleService.spawnRental(player: Player, at: CFrame): (boolean, string?)
+	local now = os.clock()
+	if lastSpawn[player] and now - lastSpawn[player] < VehiclesConfig.SpawnCooldown then
+		return false, "Your last car is still on its way."
+	end
+	VehicleService.despawn(player)
+	local model, err = spawnModel(player, byId.rental_hatch, false, at)
+	if not model then
+		return false, err
+	end
+	lastSpawn[player] = now
+	active[player] = model
+	S.Quests.event(player, { type = "vehicle_spawned" })
+	Telemetry.onboarding(player, "first_vehicle")
+	return true
 end
 
 function VehicleService.despawnJobVehicle(player: Player)
@@ -285,7 +320,7 @@ function VehicleService:Start()
 
 	S.Net.handle("SpawnVehicle", { Schema.id() }, 0.5, 2, function(player, vehicleId)
 		local def = byId[vehicleId]
-		if not def or def.jobOnly or not VehicleService.canUse(player, def) then
+		if not def or def.jobOnly or def.rental or not VehicleService.canUse(player, def) then
 			return false, "You don't own that vehicle."
 		end
 		local now = os.clock()
@@ -299,6 +334,10 @@ function VehicleService:Start()
 		end
 		lastSpawn[player] = now
 		active[player] = model
+		local d = data(player)
+		if d then
+			d.vehicles.favourite = vehicleId -- the 🚗 CAR button brings this one
+		end
 		S.Quests.event(player, { type = "vehicle_spawned" })
 		Telemetry.onboarding(player, "first_vehicle")
 		return true

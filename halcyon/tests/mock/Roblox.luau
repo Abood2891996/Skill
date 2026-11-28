@@ -409,6 +409,9 @@ local EVENTS = {
 	UserSubscriptionStatusChanged = true,
 	PlayerMembershipChanged = true,
 	ChildAdded = true,
+	InputBegan = true,
+	InputEnded = true,
+	InputChanged = true,
 	ChildRemoved = true,
 	Died = true,
 	AncestryChanged = true,
@@ -754,6 +757,9 @@ Inst.__index = function(self, k)
 	end
 	if k == "AssemblyLinearVelocity" or k == "MoveDirection" or k == "Velocity" then
 		return M.v3()
+	end
+	if k == "AbsoluteSize" or k == "AbsolutePosition" then
+		return Vector2.new(0, 0)
 	end
 	return nil
 end

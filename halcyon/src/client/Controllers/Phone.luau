@@ -38,6 +38,7 @@ local setGps: (Vector3?) -> () = function(_pos) end
 local openHouseCache: { t: number, list: { any } }? = nil
 
 local TABS = {
+	{ id = "guide", label = "Guide" },
 	{ id = "missions", label = "Missions" },
 	{ id = "map", label = "Map" },
 	{ id = "jobs", label = "Jobs" },
@@ -181,20 +182,107 @@ render.missions = function(view)
 	)
 end
 
+-- What should I do now? Suggestions from the player's real progress.
+local function suggestions(view): { string }
+	local out = {}
+	local jobsDone = view.jobsDone or 0
+	local ownedCars = 0
+	for id in view.vehicles.owned do
+		if id ~= "scoot" then
+			ownedCars += 1
+		end
+	end
+	local bestHome = 1
+	for id in view.properties.owned do
+		for _, p in Properties.List do
+			if p.id == id then
+				bestHome = math.max(bestHome, p.tier)
+			end
+		end
+	end
+	local q = view.quests.active[1]
+	if q then
+		table.insert(out, "⭐  Story: " .. q.text .. " (follow the gold arrow)")
+	end
+	if jobsDone == 0 then
+		table.insert(out, "💼  Earn your first money: Phone > Jobs > SwiftBox Courier > Start shift.")
+	end
+	if ownedCars == 0 then
+		table.insert(
+			out,
+			if view.cash >= 3500
+				then "🚗  You can afford your first car! Phone > Garage > Pebble Hatch ($3,500)."
+				else "🚗  Press 🚗 CAR for your free scooter, or take a FREE CAR at a green stand."
+		)
+	end
+	if bestHome <= 1 then
+		table.insert(
+			out,
+			if view.cash >= 15000
+				then "🏠  Buy a real home: Phone > Homes > Maple Row Cottage ($15,000)."
+				else "🏠  Save $15,000 for a Maple Row Cottage. Your free Ferry Loft is on the map."
+		)
+	end
+	if view.shardCount == 0 then
+		table.insert(out, "💎  Look for glowing cyan Lumen Shards hidden around the city ($750 each).")
+	end
+	if not view.races or next(view.races) == nil then
+		table.insert(out, "🏁  Try a race: Phone > Jobs > Races (drive your own car to the start).")
+	end
+	table.insert(out, "🗺  Open the map (M) to see every place - tap one to set your GPS.")
+	return out
+end
+
+render.guide = function(view)
+	header("Guide", "Everything you need to know. Reopen this any time.")
+	itemCard("What should I do now?", table.concat(suggestions(view), "\n\n"), Theme.Colors.Gold)
+	itemCard(
+		"Getting around",
+		"• Follow the GOLD ARROW and the NEXT banner - they always point at your next goal.\n• 🚗 CAR (or C) brings your car anywhere on a road. Green FREE CAR stands give anyone a car.\n• Boats launch at Lumen Marina and the Coral Boardwalk.\n• Buildings with a glowing gold doorway can be entered.",
+		Theme.Colors.Lumen
+	)
+	itemCard(
+		"Making money",
+		"• Jobs (Phone > Jobs): courier, taxi, firefighter, paramedic, mechanic, barista. Faster and cleaner work pays more; co-op jobs pay a crew bonus.\n• Missions, races, events and Lumen Shards all pay too.\n• Shops and the café sell treats that boost XP for 10 minutes.",
+		Theme.Colors.Good
+	)
+	itemCard(
+		"Status",
+		"• Class (Newcomer → Legend) comes from your net worth: cash + the cars and homes you own.\n• Reputation only comes from playing: jobs, events, helping others, Open House likes.\n• Both show on your nameplate.",
+		Theme.Colors.Coral
+	)
+	itemCard(
+		"People",
+		"• Yellow ! over someone = they're part of your mission. Blue ? = they have a side mission.\n• Press E (or tap) to talk.\n• Phone > Me: crews, trading and visiting homes.",
+		Theme.Colors.Text
+	)
+	C.button(
+		"Show the welcome screen again",
+		function()
+			Phone.close()
+			local guide = require(script.Parent.Guide)
+			guide.showWelcome()
+		end,
+		{
+			Parent = content,
+			Size = UDim2.new(1, -8, 0, 44),
+			Color = Theme.Colors.PanelSoft,
+			TextColor3 = Theme.Colors.Text,
+		}
+	)
+end
+
 render.map = function(_view)
 	header(
 		"Halcyon Bay",
 		"Tap a white dot to set GPS. Gold outlines = booming districts. Coral diamond = live event."
 	)
-	local holder = C.new(
-		"Frame",
-		{
-			Parent = content,
-			BackgroundTransparency = 1,
-			Size = UDim2.new(1, -8, 0, 0),
-			AutomaticSize = Enum.AutomaticSize.Y,
-		}
-	)
+	local holder = C.new("Frame", {
+		Parent = content,
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, -8, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+	})
 	MapView.render(holder, 560, function(id)
 		local p = State.locations[id]
 		if p then
@@ -280,20 +368,16 @@ render.jobs = function(view)
 			Theme.Colors.Coral
 		)
 		local r = row(card)
-		C.button(
-			"GPS to start",
-			function()
-				local c = race.checkpoints[1]
-				setGps(Vector3.new(c[1], c[2], c[3]))
-				Phone.close()
-			end,
-			{
-				Parent = r,
-				Size = UDim2.fromOffset(140, 44),
-				Color = Theme.Colors.PanelSoft,
-				TextColor3 = Theme.Colors.Text,
-			}
-		)
+		C.button("GPS to start", function()
+			local c = race.checkpoints[1]
+			setGps(Vector3.new(c[1], c[2], c[3]))
+			Phone.close()
+		end, {
+			Parent = r,
+			Size = UDim2.fromOffset(140, 44),
+			Color = Theme.Colors.PanelSoft,
+			TextColor3 = Theme.Colors.Text,
+		})
 		C.button("Join race", function()
 			if request("JoinRace", race.id) then
 				Phone.close()
@@ -704,19 +788,15 @@ local function crewCard(view)
 				{ Parent = r, Size = UDim2.fromOffset(220, 40), TextSize = 14 }
 			)
 			if crew.myRole == "owner" and m.role == "member" then
-				C.button(
-					"Promote",
-					function()
-						request("CrewPromote", m.userId)
-					end,
-					{
-						Parent = r,
-						Size = UDim2.fromOffset(100, 36),
-						TextSize = 13,
-						Color = Theme.Colors.PanelSoft,
-						TextColor3 = Theme.Colors.Text,
-					}
-				)
+				C.button("Promote", function()
+					request("CrewPromote", m.userId)
+				end, {
+					Parent = r,
+					Size = UDim2.fromOffset(100, 36),
+					TextSize = 13,
+					Color = Theme.Colors.PanelSoft,
+					TextColor3 = Theme.Colors.Text,
+				})
 			end
 			if
 				(crew.myRole == "owner" and m.role ~= "owner")
@@ -736,7 +816,12 @@ local function crewCard(view)
 			function()
 				request("CrewLeave")
 			end,
-			{ Parent = card, LayoutOrder = 30, Color = Theme.Colors.PanelSoft, TextColor3 = Theme.Colors.Text }
+			{
+				Parent = card,
+				LayoutOrder = 30,
+				Color = Theme.Colors.PanelSoft,
+				TextColor3 = Theme.Colors.Text,
+			}
 		)
 		return
 	end
@@ -750,18 +835,14 @@ local function crewCard(view)
 		C.button("Join", function()
 			request("CrewRespond", true)
 		end, { Parent = r, Size = UDim2.fromOffset(120, 44), Color = Theme.Colors.Good })
-		C.button(
-			"No thanks",
-			function()
-				request("CrewRespond", false)
-			end,
-			{
-				Parent = r,
-				Size = UDim2.fromOffset(120, 44),
-				Color = Theme.Colors.PanelSoft,
-				TextColor3 = Theme.Colors.Text,
-			}
-		)
+		C.button("No thanks", function()
+			request("CrewRespond", false)
+		end, {
+			Parent = r,
+			Size = UDim2.fromOffset(120, 44),
+			Color = Theme.Colors.PanelSoft,
+			TextColor3 = Theme.Colors.Text,
+		})
 		return
 	end
 	local card = itemCard(
@@ -769,38 +850,30 @@ local function crewCard(view)
 		"A crew is your club: a [TAG] on your name, shared reputation, and +5% job pay when crewmates work near you. Costs $25,000 · level 10+.",
 		Theme.Colors.Coral
 	)
-	local nameBox = C.new(
-		"TextBox",
-		{
-			Parent = card,
-			Size = UDim2.new(1, 0, 0, 40),
-			PlaceholderText = "Crew name (3-24)",
-			Text = "",
-			BackgroundColor3 = Theme.Colors.Ink,
-			TextColor3 = Theme.Colors.Text,
-			Font = Theme.Fonts.Body,
-			TextSize = 15,
-			LayoutOrder = 4,
-			ClearTextOnFocus = false,
-		},
-		{ C.corner(UDim.new(0, 8)) }
-	)
-	local tagBox = C.new(
-		"TextBox",
-		{
-			Parent = card,
-			Size = UDim2.new(1, 0, 0, 40),
-			PlaceholderText = "Tag (2-4 letters)",
-			Text = "",
-			BackgroundColor3 = Theme.Colors.Ink,
-			TextColor3 = Theme.Colors.Text,
-			Font = Theme.Fonts.Mono,
-			TextSize = 15,
-			LayoutOrder = 5,
-			ClearTextOnFocus = false,
-		},
-		{ C.corner(UDim.new(0, 8)) }
-	)
+	local nameBox = C.new("TextBox", {
+		Parent = card,
+		Size = UDim2.new(1, 0, 0, 40),
+		PlaceholderText = "Crew name (3-24)",
+		Text = "",
+		BackgroundColor3 = Theme.Colors.Ink,
+		TextColor3 = Theme.Colors.Text,
+		Font = Theme.Fonts.Body,
+		TextSize = 15,
+		LayoutOrder = 4,
+		ClearTextOnFocus = false,
+	}, { C.corner(UDim.new(0, 8)) })
+	local tagBox = C.new("TextBox", {
+		Parent = card,
+		Size = UDim2.new(1, 0, 0, 40),
+		PlaceholderText = "Tag (2-4 letters)",
+		Text = "",
+		BackgroundColor3 = Theme.Colors.Ink,
+		TextColor3 = Theme.Colors.Text,
+		Font = Theme.Fonts.Mono,
+		TextSize = 15,
+		LayoutOrder = 5,
+		ClearTextOnFocus = false,
+	}, { C.corner(UDim.new(0, 8)) })
 	C.button("Found crew ($25,000)", function()
 		request("CreateCrew", nameBox.Text:sub(1, 24), tagBox.Text:sub(1, 4))
 	end, { Parent = card, LayoutOrder = 6, Color = Theme.Colors.Coral })
@@ -843,21 +916,17 @@ local function peopleCard(view)
 				request("GalaInvite", p.UserId)
 			end, { Parent = r, Size = UDim2.fromOffset(130, 36), TextSize = 13, Color = Theme.Colors.Gold })
 		end
-		C.button(
-			"Visit home",
-			function()
-				if request("VisitHome", p.UserId) then
-					Phone.close()
-				end
-			end,
-			{
-				Parent = r,
-				Size = UDim2.fromOffset(110, 36),
-				TextSize = 13,
-				Color = Theme.Colors.PanelSoft,
-				TextColor3 = Theme.Colors.Text,
-			}
-		)
+		C.button("Visit home", function()
+			if request("VisitHome", p.UserId) then
+				Phone.close()
+			end
+		end, {
+			Parent = r,
+			Size = UDim2.fromOffset(110, 36),
+			TextSize = 13,
+			Color = Theme.Colors.PanelSoft,
+			TextColor3 = Theme.Colors.Text,
+		})
 	end
 end
 

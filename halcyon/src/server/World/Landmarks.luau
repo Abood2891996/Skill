@@ -10,10 +10,81 @@
 --   "VipDoor"     -> MonetizationService checks the VIP pass
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Kit = require(script.Parent.Kit)
+local Shell = require(script.Parent.Shell)
+local VehicleFactory = require(script.Parent.VehicleFactory)
+local VehiclesConfig = require(ReplicatedStorage.Shared.Config.Vehicles)
 local DistrictsConfig = require(ReplicatedStorage.Shared.Config.Districts)
 
 local Landmarks = {}
 
+-- Floating name + icon above a landmark, readable from far away (client hides it up close).
+local function landmarkLabel(anchor: BasePart, icon: string, text: string, color: Color3, height: number)
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "LandmarkLabel"
+	gui.Size = UDim2.fromOffset(220, 64)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
+	gui.MaxDistance = 900
+	gui.AlwaysOnTop = true
+	gui.LightInfluence = 0
+	local frame = Instance.new("Frame")
+	frame.Size = UDim2.fromScale(1, 1)
+	frame.BackgroundTransparency = 1
+	frame.Parent = gui
+	local iconLabel = Instance.new("TextLabel")
+	iconLabel.Name = "Icon"
+	iconLabel.Size = UDim2.fromOffset(40, 40)
+	iconLabel.Position = UDim2.new(0.5, -20, 0, 0)
+	iconLabel.BackgroundColor3 = color
+	iconLabel.Text = icon
+	iconLabel.TextScaled = true
+	iconLabel.Font = Enum.Font.GothamBold
+	iconLabel.TextColor3 = Color3.new(1, 1, 1)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(1, 0)
+	corner.Parent = iconLabel
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.new(1, 1, 1)
+	stroke.Thickness = 2
+	stroke.Parent = iconLabel
+	iconLabel.Parent = frame
+	local name = Instance.new("TextLabel")
+	name.Name = "Title"
+	name.Size = UDim2.new(1, 0, 0, 22)
+	name.Position = UDim2.fromOffset(0, 42)
+	name.BackgroundTransparency = 1
+	name.Text = text
+	name.TextScaled = true
+	name.Font = Enum.Font.GothamBlack
+	name.TextColor3 = Color3.new(1, 1, 1)
+	name.TextStrokeTransparency = 0.25
+	name.Parent = frame
+	gui.Parent = anchor
+	anchor:AddTag("Landmark")
+	anchor:SetAttribute("Icon", icon)
+	anchor:SetAttribute("Title", text)
+	return gui
+end
+
+-- What each landmark building is inside, plus its map/label icon and colour.
+local KINDS = {
+	FerryTerminal = { "terminal", "⛴", { 60, 140, 200 } },
+	DockOffice = { "office", "⚓", { 60, 90, 120 } },
+	MarinaClub = { "club", "⛵", { 60, 160, 200 } },
+	HalcyonWire = { "newsroom", "📰", { 200, 60, 80 } },
+	CityHall = { "hall", "🏛", { 180, 160, 110 } },
+	SwiftBoxHub = { "warehouse", "📦", { 255, 140, 30 } },
+	BaylineMotors = { "lobby", "🚗", { 90, 170, 255 } },
+	Threadline = { "shop", "👕", { 120, 170, 150 } },
+	PorchlightCafe = { "cafe", "☕", { 240, 180, 80 } },
+	BaysideHospital = { "hospital", "🏥", { 220, 60, 60 } },
+	Station9 = { "station", "🚒", { 200, 40, 40 } },
+	RustbeltGarage = { "garage", "🔧", { 110, 110, 120 } },
+	ValeFoundry = { "factory", "🏭", { 150, 90, 60 } },
+	AzureCrown = { "club", "🏖", { 60, 200, 210 } },
+	PixelPalace = { "arcade", "🕹", { 200, 60, 200 } },
+}
+
+-- Enterable landmark building. Returns model, bounds (invisible box), shell info.
 local function building(
 	parent: Instance,
 	name: string,
@@ -23,20 +94,30 @@ local function building(
 	material: Enum.Material?,
 	label: string?
 )
-	local m = Kit.model(name, parent, true)
-	local body = Kit.part({
-		Name = "Body",
-		Size = size,
-		CFrame = CFrame.new(pos + Vector3.new(0, size.Y / 2 + 0.8, 0)),
-		Color = color,
-		Material = material or Enum.Material.Concrete,
-		Parent = m,
-	})
+	local kind = KINDS[name]
+	local info = Shell.build(
+		parent,
+		name,
+		pos,
+		size,
+		color,
+		material,
+		{ glassFront = name == "BaylineMotors", light = true }
+	)
+	if kind then
+		Shell.furnish(info, kind[1])
+		if kind[1] == "cafe" then
+			Shell.counter(info, "coffee", "Buy a coffee ($40)")
+		elseif kind[1] == "shop" then
+			Shell.counter(info, "treat", "Buy a treat ($60)")
+		end
+	end
+	local m = info.model
 	if label then
 		local sign = Kit.part({
 			Name = "Sign",
 			Size = Vector3.new(math.min(size.X - 4, 40), 5, 0.6),
-			CFrame = CFrame.new(pos + Vector3.new(0, size.Y + 4, -size.Z / 2 - 0.4)),
+			CFrame = CFrame.new(pos + Vector3.new(0, math.min(size.Y, 16) + 4, -size.Z / 2 - 0.4)),
 			Color = Color3.fromRGB(16, 18, 26),
 			Parent = m,
 		})
@@ -45,13 +126,17 @@ local function building(
 			color = Color3.fromRGB(255, 240, 210),
 			background = Color3.fromRGB(16, 18, 26),
 		})
-		Kit.sign(sign, label, {
-			face = Enum.NormalId.Back,
-			color = Color3.fromRGB(255, 240, 210),
-			background = Color3.fromRGB(16, 18, 26),
-		})
+		if kind then
+			landmarkLabel(
+				info.bounds,
+				kind[2],
+				label,
+				Color3.fromRGB(kind[3][1], kind[3][2], kind[3][3]),
+				size.Y / 2 + 10
+			)
+		end
 	end
-	return m, body
+	return m, info.bounds, info
 end
 
 local function screen(parent: Instance, cf: CFrame, size: Vector3, tag: string): BasePart
@@ -99,8 +184,90 @@ local function storyProp(
 	return p
 end
 
+-- What the building around each home entrance looks like (size X wide, Y tall, Z deep).
+local HOME_STYLES = {
+	ferry_loft = { size = { 34, 22, 28 }, color = { 150, 80, 60 }, material = "Brick" },
+	maple_cottage = {
+		size = { 30, 14, 26 },
+		color = { 220, 200, 170 },
+		material = "WoodPlanks",
+		roof = { 120, 60, 50 },
+	},
+	bazaar_flat = { size = { 40, 34, 30 }, color = { 230, 190, 110 }, material = "Brick" },
+	coral_bungalow = {
+		size = { 30, 12, 24 },
+		color = { 245, 235, 215 },
+		material = "WoodPlanks",
+		roof = { 200, 170, 110 },
+	},
+	grid_condo = { size = { 44, 120, 40 }, color = { 60, 80, 110 }, material = "Glass" },
+	crest_villa = { size = { 56, 24, 40 }, color = { 240, 236, 225 }, material = "Marble", pool = true },
+	sea_villa = { size = { 50, 20, 40 }, color = { 250, 250, 245 }, material = "Marble", pool = true },
+}
+
 local function door(parent: Instance, propertyIds: { string }, pos: Vector3, label: string)
 	local m = Kit.model("Entrance_" .. label, parent, true)
+	-- The building behind the door, styled for the kind of home (doors used to stand alone).
+	local style = HOME_STYLES[propertyIds[1]]
+	if style then
+		local size = Vector3.new(style.size[1], style.size[2], style.size[3])
+		Kit.part({
+			Name = "Body",
+			Size = size,
+			CFrame = CFrame.new(pos + Vector3.new(0, 0.8 + size.Y / 2, size.Z / 2 + 1)),
+			Color = Color3.fromRGB(style.color[1], style.color[2], style.color[3]),
+			Material = (Enum.Material :: any)[style.material],
+			Parent = m,
+		})
+		-- windows on the front, a band per floor
+		local floors = math.max(1, math.floor(size.Y / 12))
+		for i = 1, floors do
+			Kit.part({
+				Name = "Windows",
+				Size = Vector3.new(size.X - 6, 3, 0.3),
+				CFrame = CFrame.new(pos + Vector3.new(0, 0.8 + i * (size.Y / (floors + 1)) + 4, 0.8)),
+				Color = Color3.fromRGB(150, 190, 220),
+				Material = Enum.Material.Glass,
+				Transparency = 0.15,
+				CanCollide = false,
+				Parent = m,
+				Tags = { "WindowBand" },
+			})
+		end
+		if style.roof then
+			Kit.part({
+				ClassName = "WedgePart",
+				Name = "RoofA",
+				Size = Vector3.new(size.X + 2, 8, size.Z / 2 + 1),
+				CFrame = CFrame.new(pos + Vector3.new(0, 0.8 + size.Y + 4, size.Z / 4 + 0.5))
+					* CFrame.Angles(0, math.pi, 0),
+				Color = Color3.fromRGB(style.roof[1], style.roof[2], style.roof[3]),
+				Material = Enum.Material.Slate,
+				Parent = m,
+			})
+			Kit.part({
+				ClassName = "WedgePart",
+				Name = "RoofB",
+				Size = Vector3.new(size.X + 2, 8, size.Z / 2 + 1),
+				CFrame = CFrame.new(pos + Vector3.new(0, 0.8 + size.Y + 4, size.Z * 0.75 + 1.5)),
+				Color = Color3.fromRGB(style.roof[1], style.roof[2], style.roof[3]),
+				Material = Enum.Material.Slate,
+				Parent = m,
+			})
+		end
+		if style.pool then
+			Kit.part({
+				Name = "Pool",
+				Size = Vector3.new(16, 0.6, 8),
+				CFrame = CFrame.new(pos + Vector3.new(size.X / 2 + 12, 1.1, size.Z / 2)),
+				Color = Color3.fromRGB(60, 190, 230),
+				Material = Enum.Material.Glass,
+				Transparency = 0.2,
+				CanCollide = false,
+				Parent = m,
+			})
+		end
+	end
 	Kit.part({
 		Name = "Frame",
 		Size = Vector3.new(10, 12, 2),
@@ -400,6 +567,9 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 			"CITY HALL"
 		)
 		for i = -3, 3 do
+			if i == 0 then
+				continue -- keep the doorway clear
+			end
 			Kit.part({
 				Name = "Column",
 				Shape = Enum.PartType.Cylinder,
@@ -522,7 +692,7 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 			local s = Kit.part({
 				Name = station,
 				Size = Vector3.new(4, 4, 3),
-				CFrame = CFrame.new(L.maple_cafe + Vector3.new(-12 + i * 4.5, 2.8, -20)),
+				CFrame = CFrame.new(L.maple_cafe + Vector3.new(-14 + i * 4.5, 3.3, 4)), -- inside, behind the tables
 				Color = Color3.fromRGB(80 + i * 25, 60, 50),
 				Material = Enum.Material.Metal,
 				Parent = m,
@@ -926,7 +1096,7 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 		storyProp(
 			m,
 			"arcade_cabinet",
-			p + Vector3.new(12, 6, -24),
+			p + Vector3.new(15, 6.8, 8), -- inside the arcade
 			Vector3.new(4, 7, 3),
 			Color3.fromRGB(60, 220, 255),
 			"Play Foundry Run",
@@ -1012,15 +1182,11 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 			Color = Color3.fromRGB(16, 18, 26),
 			Parent = m,
 		})
-		Kit.sign(
-			sign,
-			"VELVET LOUNGE",
-			{
-				face = Enum.NormalId.Front,
-				color = Color3.fromRGB(255, 200, 120),
-				background = Color3.fromRGB(16, 18, 26),
-			}
-		)
+		Kit.sign(sign, "VELVET LOUNGE", {
+			face = Enum.NormalId.Front,
+			color = Color3.fromRGB(255, 200, 120),
+			background = Color3.fromRGB(16, 18, 26),
+		})
 		local bar = Kit.part({
 			Name = "Bar",
 			Size = Vector3.new(20, 4, 3),
@@ -1126,6 +1292,157 @@ function Landmarks.build(locations: { [string]: Vector3 }, folders: { [string]: 
 	door(f("door_grid_condo"), { "grid_condo" }, L.door_grid_condo, "Glass Condos")
 	door(f("door_crest_villa"), { "crest_villa" }, L.door_crest_villa, "Crestview Villas")
 	door(f("door_sea_villa"), { "sea_villa" }, L.door_sea_villa, "Seaside Villa")
+
+	--------------------------------------------------------------- FREE CAR STANDS
+	-- A parked City Rental + sign + prompt. Anyone can take a free car here.
+	local rentalDef
+	for _, v in VehiclesConfig.List do
+		if v.id == "rental_hatch" then
+			rentalDef = v
+		end
+	end
+	for _, spot in
+		{
+			{ "ferry_dock", Vector3.new(26, 0, -40) },
+			{ "courier_hub", Vector3.new(24, 0, -38) },
+			{ "city_hall", Vector3.new(30, 0, -40) },
+			{ "maple_cafe", Vector3.new(22, 0, -38) },
+			{ "fire_hq", Vector3.new(26, 0, -38) },
+			{ "wire_newsroom", Vector3.new(26, 0, -38) },
+			{ "boardwalk", Vector3.new(40, 0, 20) },
+			{ "hospital", Vector3.new(30, 0, -40) },
+		}
+	do
+		local at = L[spot[1]]
+		if at then
+			local base = at + spot[2]
+			local stand = Kit.model("FreeCarStand", f(spot[1]), true)
+			Kit.part({
+				Name = "RentalPad",
+				Size = Vector3.new(16, 0.3, 22),
+				CFrame = CFrame.new(base + Vector3.new(0, 0.95, 0)),
+				Color = Color3.fromRGB(70, 200, 120),
+				Material = Enum.Material.SmoothPlastic,
+				Transparency = 0.2,
+				Parent = stand,
+			})
+			local post = Kit.part({
+				Name = "RentalSign",
+				Size = Vector3.new(10, 4, 0.6),
+				CFrame = CFrame.new(base + Vector3.new(-11, 6, 0)) * CFrame.Angles(0, math.rad(90), 0),
+				Color = Color3.fromRGB(20, 60, 40),
+				Parent = stand,
+				Tags = { "RentalStand" },
+			})
+			Kit.sign(
+				post,
+				"FREE CAR",
+				{
+					face = Enum.NormalId.Front,
+					color = Color3.fromRGB(255, 255, 255),
+					background = Color3.fromRGB(40, 170, 100),
+				}
+			)
+			Kit.sign(
+				post,
+				"FREE CAR",
+				{
+					face = Enum.NormalId.Back,
+					color = Color3.fromRGB(255, 255, 255),
+					background = Color3.fromRGB(40, 170, 100),
+				}
+			)
+			Kit.part({
+				Name = "Pole",
+				Size = Vector3.new(0.6, 4, 0.6),
+				CFrame = CFrame.new(base + Vector3.new(-11, 2, 0)),
+				Color = Color3.fromRGB(60, 60, 66),
+				Material = Enum.Material.Metal,
+				Parent = stand,
+			})
+			post:SetAttribute("SpawnX", base.X)
+			post:SetAttribute("SpawnY", base.Y + 4)
+			post:SetAttribute("SpawnZ", base.Z)
+			Kit.prompt(post, "Get a free car", "City Rental", 0, 16)
+			-- show-car so the stand reads as "cars here"
+			if rentalDef then
+				local car = VehicleFactory.build(
+					rentalDef,
+					{
+						cframe = CFrame.new(base + Vector3.new(4, 3.4, 0)),
+						ownerId = 0,
+						wheelDirection = 1,
+						plate = "RENT ME",
+					}
+				)
+				for _, part in car:GetDescendants() do
+					if part:IsA("BasePart") then
+						part.Anchored = true
+					elseif part:IsA("Seat") or part:IsA("VehicleSeat") or part:IsA("Constraint") then
+						part:Destroy()
+					end
+				end
+				car:RemoveTag("PlayerVehicle")
+				car.Name = "ShowCar"
+				car.Parent = stand
+			end
+			local anchor = Kit.part({
+				Name = "LabelAnchor",
+				Size = Vector3.one,
+				CFrame = CFrame.new(base + Vector3.new(0, 2, 0)),
+				Transparency = 1,
+				CanCollide = false,
+				CanQuery = false,
+				CanTouch = false,
+				Parent = stand,
+			})
+			landmarkLabel(anchor, "🚗", "FREE CAR", Color3.fromRGB(40, 170, 100), 12)
+		end
+	end
+
+	--------------------------------------------------------------- OUTDOOR LANDMARK LABELS
+	-- Buildings label themselves; these are the open-air landmarks and the home entrances.
+	local outdoor = {
+		{ "spire_lobby", "🗼", "Skyline Spire", { 90, 230, 255 }, 440 },
+		{ "ashgrove_gate", "🏰", "Ashgrove Estate", { 200, 170, 90 }, 50 },
+		{ "crest_lookout", "🔭", "Crest Lookout", { 120, 160, 120 }, 18 },
+		{ "airstrip", "✈", "Old Airstrip", { 120, 130, 140 }, 40 },
+		{ "boardwalk", "🍦", "Coral Boardwalk", { 255, 160, 120 }, 22 },
+		{ "ferris", "🎡", "Halo Wheel", { 255, 60, 160 }, 140 },
+		{ "vip_lounge", "🍸", "Velvet Lounge", { 160, 40, 90 }, 30 },
+		{ "stage", "🎤", "Tideline Stage", { 150, 80, 255 }, 30 },
+		{ "maple_park", "🌳", "Maple Commons", { 90, 160, 80 }, 24 },
+		{ "door_ferry_loft", "🏠", "Ferry Loft (your first home)", { 110, 225, 150 }, 20 },
+		{ "door_maple_cottage", "🏠", "Homes: Maple Cottages", { 110, 225, 150 }, 20 },
+		{ "door_bazaar_flat", "🏠", "Homes: Skylight Flats", { 110, 225, 150 }, 20 },
+		{ "door_coral_bungalow", "🏠", "Homes: Beach Bungalows", { 110, 225, 150 }, 20 },
+		{ "door_grid_condo", "🏠", "Homes: Glass Condos", { 110, 225, 150 }, 20 },
+		{ "door_crest_villa", "🏠", "Homes: Crestview Villas", { 110, 225, 150 }, 20 },
+		{ "door_sea_villa", "🏠", "Seaside Villa", { 110, 225, 150 }, 20 },
+	}
+	for _, entry in outdoor do
+		local at = L[entry[1]]
+		if at then
+			local anchor = Kit.part({
+				Name = "LabelAnchor",
+				Size = Vector3.one,
+				CFrame = CFrame.new(at + Vector3.new(0, 2, 0)),
+				Transparency = 1,
+				CanCollide = false,
+				CanQuery = false,
+				CanTouch = false,
+				Parent = f(entry[1]),
+			})
+			landmarkLabel(
+				anchor,
+				entry[2],
+				entry[3],
+				Color3.fromRGB(entry[4][1], entry[4][2], entry[4][3]),
+				entry[5]
+			)
+			anchor:SetAttribute("LocationId", entry[1])
+		end
+	end
 
 	--------------------------------------------------------------- SPONSOR SLOTS
 	-- Empty frames for official Roblox ad units, if the owner enables them (docs/MONETIZATION.md).

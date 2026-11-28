@@ -226,6 +226,26 @@ local function fill(text: string, player: Player): string
 	return (text:gsub("{name}", player.DisplayName))
 end
 
+-- NPC ids that have a side mission ready for this player (shown as a blue "?").
+function QuestService.offerNpcs(player: Player): { string }
+	local q = state(player)
+	local out = {}
+	if not q then
+		return out
+	end
+	for _, def in Quests.Story do
+		if
+			def.kind == "side"
+			and def.giver
+			and engine:canStart(q, def.id, ctx(player))
+			and not table.find(out, def.giver)
+		then
+			table.insert(out, def.giver)
+		end
+	end
+	return out
+end
+
 -- Called by NPCService when a player talks to an NPC. Returns dialogue for the client.
 function QuestService.talk(player: Player, npcId: string)
 	local npc = Characters.NPCs[npcId]

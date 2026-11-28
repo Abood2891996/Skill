@@ -37,76 +37,60 @@ function Race.start(gui: ScreenGui)
 		Name = "Race",
 		Parent = gui,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 80),
+		Position = UDim2.new(0.5, 0, 0, 150),
 		Size = UDim2.fromOffset(320, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Visible = false,
 	})
 	C.padding(12).Parent = panel
 	C.list(Enum.FillDirection.Vertical, 4, Enum.HorizontalAlignment.Center).Parent = panel
-	title = C.label(
-		"",
-		{
-			Parent = panel,
-			Font = Theme.Fonts.Heading,
-			TextSize = 16,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.Coral,
-			LayoutOrder = 1,
-		}
-	)
-	big = C.label(
-		"",
-		{
-			Parent = panel,
-			Font = Theme.Fonts.Display,
-			TextSize = 40,
-			Size = UDim2.new(1, 0, 0, 46),
-			TextXAlignment = Enum.TextXAlignment.Center,
-			LayoutOrder = 2,
-		}
-	)
-	info = C.label(
-		"",
-		{
-			Parent = panel,
-			TextSize = 14,
-			TextXAlignment = Enum.TextXAlignment.Center,
-			TextColor3 = Theme.Colors.TextDim,
-			LayoutOrder = 3,
-		}
-	)
-	C.button(
-		"Leave race",
-		function()
-			Net.request("LeaveRace")
-		end,
-		{
-			Parent = panel,
-			Size = UDim2.fromOffset(140, 36),
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-			LayoutOrder = 4,
-		}
-	)
+	title = C.label("", {
+		Parent = panel,
+		Font = Theme.Fonts.Heading,
+		TextSize = 16,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.Coral,
+		LayoutOrder = 1,
+	})
+	big = C.label("", {
+		Parent = panel,
+		Font = Theme.Fonts.Display,
+		TextSize = 40,
+		Size = UDim2.new(1, 0, 0, 46),
+		TextXAlignment = Enum.TextXAlignment.Center,
+		LayoutOrder = 2,
+	})
+	info = C.label("", {
+		Parent = panel,
+		TextSize = 14,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextColor3 = Theme.Colors.TextDim,
+		LayoutOrder = 3,
+	})
+	C.button("Leave race", function()
+		Net.request("LeaveRace")
+	end, {
+		Parent = panel,
+		Size = UDim2.fromOffset(140, 36),
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+		LayoutOrder = 4,
+	})
 
-	ring = C.new(
-		"Part",
-		{
-			Name = "RaceCheckpoint",
-			Shape = Enum.PartType.Cylinder,
-			Anchored = true,
-			CanCollide = false,
-			CanQuery = false,
-			CanTouch = false,
-			Material = Enum.Material.Neon,
-			Color = Theme.Colors.Coral,
-			Transparency = 1,
-			Size = Vector3.new(1, 60, 60),
-			CastShadow = false,
-			Parent = Workspace,
-		}
-	)
+	ring = C.new("Part", {
+		Name = "RaceCheckpoint",
+		Shape = Enum.PartType.Cylinder,
+		Anchored = true,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		Material = Enum.Material.Neon,
+		Color = Theme.Colors.Coral,
+		Transparency = 1,
+		Size = Vector3.new(1, 60, 60),
+		CastShadow = false,
+		Parent = Workspace,
+	})
 
 	Net.on("RaceState", function(s)
 		state = s

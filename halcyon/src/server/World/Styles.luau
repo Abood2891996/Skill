@@ -2,6 +2,7 @@
 -- District architecture. Each style turns one city block into buildings and returns the
 -- block's "addresses" (front doors on the sidewalk) used by jobs and pedestrians.
 local Kit = require(script.Parent.Kit)
+local Shell = require(script.Parent.Shell)
 
 local Styles = {}
 
@@ -33,6 +34,52 @@ function Styles.streetLight(pos: Vector3, parent: Instance)
 	})
 	local light = Kit.light(lamp, Color3.fromRGB(255, 205, 150), 22, 0, "PointLight")
 	light:AddTag("NightLightSource")
+end
+
+local CAR_COLORS = {
+	{ 200, 40, 50 },
+	{ 30, 60, 120 },
+	{ 230, 230, 235 },
+	{ 30, 30, 34 },
+	{ 90, 160, 110 },
+	{ 230, 180, 50 },
+	{ 120, 130, 140 },
+}
+
+-- A simple parked car (anchored decoration, 6 parts). Long axis along Z.
+function Styles.parkedCar(pos: Vector3, rng, parent: Instance)
+	local m = Kit.model("ParkedCar", parent, true)
+	local color = Kit.rgb(pick(rng, CAR_COLORS))
+	Kit.part({
+		Name = "Body",
+		Size = Vector3.new(6, 2.2, 12),
+		CFrame = CFrame.new(pos + Vector3.new(0, 2.1, 0)),
+		Color = color,
+		Material = Enum.Material.SmoothPlastic,
+		Parent = m,
+	})
+	Kit.part({
+		Name = "Cabin",
+		Size = Vector3.new(5.2, 2, 6),
+		CFrame = CFrame.new(pos + Vector3.new(0, 4.2, 0.5)),
+		Color = Color3.fromRGB(30, 36, 48),
+		Material = Enum.Material.Glass,
+		Transparency = 0.2,
+		Parent = m,
+		CastShadow = false,
+	})
+	for _, w in { { -2.9, -4 }, { 2.9, -4 }, { -2.9, 4 }, { 2.9, 4 } } do
+		Kit.part({
+			Name = "Wheel",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(1, 2.4, 2.4),
+			CFrame = CFrame.new(pos + Vector3.new(w[1], 1.2, w[2])),
+			Color = Color3.fromRGB(20, 20, 22),
+			Material = Enum.Material.Rubber,
+			Parent = m,
+			CastShadow = false,
+		})
+	end
 end
 
 function Styles.tree(pos: Vector3, rng, parent: Instance, palm: boolean?)
@@ -132,17 +179,20 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 			local off = if count == 1
 				then Vector3.zero
 				else Vector3.new((i == 1 and -1 or 1) * 22, 0, rng:range(-10, 10))
-			local m = Kit.model("Tower", parent, true)
-			m.LevelOfDetail = Enum.ModelLevelOfDetail.StreamingMesh
-			local body = Kit.part({
-				Name = "Body",
-				Size = Vector3.new(w * (if count == 2 then 0.8 else 1), h, w),
-				CFrame = CFrame.new(base + off + Vector3.new(0, 0.8 + h / 2, 0)),
-				Color = Kit.rgb(pick(rng, palette)),
-				Material = Enum.Material.Glass,
-				Reflectance = 0.15,
-				Parent = m,
-			})
+			-- Tower with an enterable glass lobby on the ground floor.
+			local tw = w * (if count == 2 then 0.8 else 1)
+			local info = Shell.build(
+				parent,
+				"Tower",
+				base + off,
+				Vector3.new(tw, h, w),
+				Kit.rgb(pick(rng, palette)),
+				Enum.Material.Glass,
+				{ glassFront = true, lod = true }
+			)
+			Shell.furnish(info, "lobby")
+			local m = info.model
+			local body = info.bounds
 			windowBands(body, m, math.clamp(math.floor(h / 40), 2, 5))
 			Kit.part({
 				Name = "Crown",
@@ -171,16 +221,7 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 					background = Color3.fromRGB(10, 10, 14),
 				})
 			end
-			Kit.part({
-				Name = "Entrance",
-				Size = Vector3.new(10, 9, 1),
-				CFrame = CFrame.new(base + off + Vector3.new(0, 0.8 + 4.5, body.Size.Z / 2 + 0.6)),
-				Color = Color3.fromRGB(200, 220, 240),
-				Material = Enum.Material.Glass,
-				Transparency = 0.3,
-				Parent = m,
-			})
-			table.insert(fronts, base + off + Vector3.new(0, 1, body.Size.Z / 2 + 6))
+			table.insert(fronts, base + off + Vector3.new(0, 1, -body.Size.Z / 2 - 6))
 		end
 	elseif style == "shops" then
 		local n = rng:range(3, 4)
@@ -190,14 +231,19 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 			local h = rng:range(d.height[1], d.height[2])
 			local m = Kit.model("Shop", parent, true)
 			local color = Kit.rgb(pick(rng, palette))
-			Kit.part({
-				Name = "Body",
-				Size = Vector3.new(width - 2, h, 40),
-				CFrame = CFrame.new(base + Vector3.new(x, 0.8 + h / 2, 10)),
-				Color = color,
-				Material = Enum.Material.Brick,
-				Parent = m,
-			})
+			-- Enterable shop: hollow ground floor with counter, shelves and a service bell.
+			local info = Shell.build(
+				m,
+				"Shop",
+				base + Vector3.new(x, 0, 10),
+				Vector3.new(width - 2, h, 40),
+				color,
+				Enum.Material.Brick,
+				{ atomic = false }
+			)
+			info.model.Parent = m
+			Shell.furnish(info, "shop")
+			Shell.counter(info, "treat", "Buy a treat ($60)")
 			Kit.part({
 				Name = "Awning",
 				Size = Vector3.new(width - 2, 0.6, 7),
@@ -206,16 +252,6 @@ function Styles.block(d, base: Vector3, inner: number, rng, parent: Instance, na
 				Color = Kit.rgb(pick(rng, palette)),
 				Material = Enum.Material.Fabric,
 				Parent = m,
-			})
-			Kit.part({
-				Name = "Window",
-				Size = Vector3.new(width - 6, 8, 0.4),
-				CFrame = CFrame.new(base + Vector3.new(x, 0.8 + 5, 10 - 20.1)),
-				Color = Color3.fromRGB(180, 210, 230),
-				Material = Enum.Material.Glass,
-				Transparency = 0.35,
-				Parent = m,
-				Tags = { "WindowBand" },
 			})
 			local sign = Kit.part({
 				Name = "Sign",

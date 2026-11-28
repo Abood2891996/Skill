@@ -52,23 +52,19 @@ function Radio.station(): number
 end
 
 function Radio.start(gui: ScreenGui)
-	button = C.button(
-		"📻  Radio: Off",
-		function()
-			index = (index + 1) % (#Sounds.Radio + 1)
-			apply()
-		end,
-		{
-			Parent = gui,
-			AnchorPoint = Vector2.new(1, 1),
-			Position = UDim2.new(1, -24, 1, -112),
-			Size = UDim2.fromOffset(230, 40),
-			TextSize = 13,
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-			Visible = false,
-		}
-	)
+	button = C.button("📻  Radio: Off", function()
+		index = (index + 1) % (#Sounds.Radio + 1)
+		apply()
+	end, {
+		Parent = gui,
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.new(1, -24, 1, -112),
+		Size = UDim2.fromOffset(230, 40),
+		TextSize = 13,
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+		Visible = false,
+	})
 	local was = false
 	RunService.Heartbeat:Connect(function()
 		local now = inVehicle()

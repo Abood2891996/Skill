@@ -59,17 +59,14 @@ function PhotoMode.enter()
 		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
 	end)
 	savedFov = Workspace.CurrentCamera.FieldOfView
-	dof = C.new(
-		"DepthOfFieldEffect",
-		{
-			Name = "PhotoDOF",
-			FarIntensity = 0.35,
-			FocusDistance = 30,
-			InFocusRadius = 25,
-			NearIntensity = 0.2,
-			Parent = Lighting,
-		}
-	)
+	dof = C.new("DepthOfFieldEffect", {
+		Name = "PhotoDOF",
+		FarIntensity = 0.35,
+		FocusDistance = 30,
+		InFocusRadius = 25,
+		NearIntensity = 0.2,
+		Parent = Lighting,
+	})
 	filter = C.new("ColorCorrectionEffect", { Name = "PhotoFilter", Parent = Lighting })
 	local g = C.new(
 		"ScreenGui",
@@ -93,34 +90,26 @@ function PhotoMode.enter()
 			end
 		end, { Parent = panel, Size = UDim2.fromOffset(76, 44), TextSize = 13 })
 	end
-	C.button(
-		"Zoom +",
-		function()
-			local cam = Workspace.CurrentCamera
-			cam.FieldOfView = math.max(20, cam.FieldOfView - 10)
-		end,
-		{
-			Parent = panel,
-			Size = UDim2.fromOffset(64, 44),
-			TextSize = 13,
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
-	C.button(
-		"Zoom -",
-		function()
-			local cam = Workspace.CurrentCamera
-			cam.FieldOfView = math.min(100, cam.FieldOfView + 10)
-		end,
-		{
-			Parent = panel,
-			Size = UDim2.fromOffset(64, 44),
-			TextSize = 13,
-			Color = Theme.Colors.PanelSoft,
-			TextColor3 = Theme.Colors.Text,
-		}
-	)
+	C.button("Zoom +", function()
+		local cam = Workspace.CurrentCamera
+		cam.FieldOfView = math.max(20, cam.FieldOfView - 10)
+	end, {
+		Parent = panel,
+		Size = UDim2.fromOffset(64, 44),
+		TextSize = 13,
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
+	C.button("Zoom -", function()
+		local cam = Workspace.CurrentCamera
+		cam.FieldOfView = math.min(100, cam.FieldOfView + 10)
+	end, {
+		Parent = panel,
+		Size = UDim2.fromOffset(64, 44),
+		TextSize = 13,
+		Color = Theme.Colors.PanelSoft,
+		TextColor3 = Theme.Colors.Text,
+	})
 	C.button(
 		"Exit",
 		PhotoMode.exit,

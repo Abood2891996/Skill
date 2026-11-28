@@ -70,7 +70,7 @@ quest({
 	requires = { "ch1_first_shift" },
 	stages = {
 		{
-			text = "Summon a vehicle from your Phone > Garage.",
+			text = "Get a car: press 🚗 CAR (or C), or take a FREE CAR at a green stand.",
 			objectives = { { type = "vehicle_spawned", count = 1 } },
 		},
 		{

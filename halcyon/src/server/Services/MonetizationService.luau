@@ -95,14 +95,11 @@ local function applyPassContents(player: Player)
 		local paintId = "paint_insider_" .. month
 		if not d.cosmetics[paintId] then
 			d.cosmetics[paintId] = true
-			S.State.notify(
-				player,
-				{
-					kind = "purchase",
-					title = "Insider paint",
-					text = "This month's exclusive paint is in your garage.",
-				}
-			)
+			S.State.notify(player, {
+				kind = "purchase",
+				title = "Insider paint",
+				text = "This month's exclusive paint is in your garage.",
+			})
 		end
 	end
 	-- Gold nameplate is applied automatically the first time (players can change it later)

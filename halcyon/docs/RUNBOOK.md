@@ -66,7 +66,7 @@ Audio, check the license). Paste asset ids (`rbxassetid://123...`) into
 `src/shared/Config/Sounds.luau`. Empty slots stay silent; nothing breaks.
 
 ## G. Before every publish
-From `halcyon/`: `bash tests/check.sh` (lint, compile, 143 tests, Rojo build). It must end
+From `halcyon/`: `bash tests/check.sh` (lint, compile, 161 tests, Rojo build). It must end
 with `ALL CHECKS PASSED`.
 
 ## H. Recommended next tools (on your computer)

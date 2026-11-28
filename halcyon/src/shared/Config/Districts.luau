@@ -28,7 +28,7 @@ local Districts: { District } = {
 		style = "towers",
 		palette = { { 40, 48, 66 }, { 70, 84, 110 }, { 30, 34, 44 }, { 150, 160, 175 } },
 		height = { 80, 260 },
-		density = 0.9,
+		density = 0.96,
 	},
 	{
 		id = "bazaar",
@@ -41,7 +41,7 @@ local Districts: { District } = {
 		style = "shops",
 		palette = { { 214, 120, 80 }, { 230, 190, 110 }, { 120, 170, 150 }, { 240, 225, 200 } },
 		height = { 18, 46 },
-		density = 0.85,
+		density = 0.95,
 	},
 	{
 		id = "maple",
@@ -54,7 +54,7 @@ local Districts: { District } = {
 		style = "houses",
 		palette = { { 200, 170, 140 }, { 160, 190, 200 }, { 220, 220, 210 }, { 150, 110, 90 } },
 		height = { 14, 26 },
-		density = 0.6,
+		density = 0.9,
 	},
 	{
 		id = "crestview",
@@ -67,7 +67,7 @@ local Districts: { District } = {
 		style = "mansions",
 		palette = { { 235, 230, 220 }, { 200, 190, 170 }, { 90, 100, 90 }, { 250, 248, 240 } },
 		height = { 22, 40 },
-		density = 0.35,
+		density = 0.7,
 	},
 	{
 		id = "ironworks",
@@ -80,7 +80,7 @@ local Districts: { District } = {
 		style = "industrial",
 		palette = { { 110, 100, 90 }, { 140, 80, 60 }, { 80, 80, 85 }, { 170, 150, 110 } },
 		height = { 24, 60 },
-		density = 0.55,
+		density = 0.88,
 	},
 	{
 		id = "port",
@@ -93,7 +93,7 @@ local Districts: { District } = {
 		style = "docks",
 		palette = { { 60, 90, 120 }, { 180, 60, 50 }, { 220, 170, 60 }, { 120, 130, 140 } },
 		height = { 16, 34 },
-		density = 0.5,
+		density = 0.85,
 	},
 	{
 		id = "coral",

@@ -181,6 +181,7 @@ local SPECS = {
 	"Seasons.spec",
 	"CrewEngine.spec",
 	"TradeEngine.spec",
+	"CityLayout.spec",
 	"WorldSmoke.spec",
 	"Integration.spec",
 	"Features.spec",

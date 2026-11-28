@@ -22,6 +22,7 @@ local gui: ScreenGui
 local refs: { [string]: any } = {}
 local trackedTarget: Vector3? = nil
 local gpsOverride: Vector3? = nil -- set from the Phone ("GPS to start" etc.)
+local objectiveText: string? = nil -- what the "NEXT" banner says
 local districtName = {}
 for _, d in Districts.List do
 	districtName[d.id] = d
@@ -214,6 +215,13 @@ local function showNextToast()
 		toastBusy = false
 		showNextToast()
 	end)
+end
+
+function HUD.objective(): string?
+	if gpsOverride then
+		return "Follow the GPS marker"
+	end
+	return objectiveText
 end
 
 function HUD.target(): Vector3?
@@ -418,6 +426,7 @@ local function refreshTracker(view)
 			.. " · "
 			.. q.title
 		refs.trackerText.Text = q.text
+		objectiveText = q.text
 		local lines = {}
 		for _, o in q.objectives do
 			local done = o.progress >= o.target
@@ -445,10 +454,18 @@ local function refreshTracker(view)
 		refs.trackerObjectives.Text = table.concat(lines, "\n")
 	else
 		refs.tracker.Visible = false
+		objectiveText = "Open the Phone and pick a job, a race or a side mission"
 	end
 	local job = view.job
 	if job and job.step and job.step.pos and not job.waiting then
 		trackedTarget = vec(job.step.pos)
+		local labels = {
+			goto = "Drive to the job marker",
+			deliver = "Deliver to the marker (faster = bigger tip)",
+			hold = "Hold the prompt at the marker",
+			sequence = "Do the order at the stations",
+		}
+		objectiveText = (job.name or "Job") .. ": " .. (labels[job.step.kind] or "Follow the marker")
 	end
 end
 

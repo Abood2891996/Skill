@@ -1,12 +1,23 @@
-# TEST_RESULTS — Halcyon v0.2
+# TEST_RESULTS — Halcyon v0.3
+
+v0.3 adds 18 tests (161 total): enterable buildings (doorway gap, floor, furniture),
+characters inside, free car stands, home buildings, labels, no empty fields, the road
+network, and end-to-end tests of the welcome screen, NEXT banner, markers, CAR button,
+free rentals, treats and the full-screen map. City: 7,601 parts, 159 lights.
+
+A top-down render of the generated city (the dump comes from the simulation) is now
+used to check the layout visually. It is how the "mostly empty grass" problem was found and fixed.
+
+---
+
 
 Run with `bash tests/check.sh` on 2026-11-28 in a Linux cloud container.
 
 | Check | Tool | Result |
 |---|---|---|
 | Lint | Selene 0.31.0 (minimal Roblox std) | **0 errors, 0 warnings** |
-| Compile | Official Luau compiler (Luau 0.663) over all 85 source files | **85 compiled, 0 errors** |
-| Tests | 143 tests on the official Luau VM | **143 passed, 0 failed** |
+| Compile | Official Luau compiler (Luau 0.663) over all 90 source files | **90 compiled, 0 errors** |
+| Tests | 161 tests on the official Luau VM | **161 passed, 0 failed** |
 | Place build | Rojo 7.7.1 | **Built `build/Halcyon.rbxl`** |
 
 ## Layers

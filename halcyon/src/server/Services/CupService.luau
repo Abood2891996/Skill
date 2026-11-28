@@ -89,14 +89,11 @@ local function claimLastWeek(player: Player, profile)
 	if winner and DistrictCup.representing(d) == winner then
 		S.Economy.applyReward(player, DistrictCup.Reward, "event")
 		local name = S.World.world.districtById[winner].name
-		S.State.notify(
-			player,
-			{
-				kind = "event",
-				title = "District Cup champions!",
-				text = name .. " won last week's Cup. +$10,000 for every resident.",
-			}
-		)
+		S.State.notify(player, {
+			kind = "event",
+			title = "District Cup champions!",
+			text = name .. " won last week's Cup. +$10,000 for every resident.",
+		})
 	end
 end
 

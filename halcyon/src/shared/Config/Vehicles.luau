@@ -22,9 +22,27 @@ export type Vehicle = {
 	description: string,
 	unlockLevel: number?,
 	jobOnly: string?,
+	rental: boolean?,
 }
 
 local Vehicles: { Vehicle } = {
+	-- Free city rental: anyone can take one at a FREE CAR stand. Not ownable or tradeable.
+	{
+		id = "rental_hatch",
+		name = "City Rental",
+		class = "compact",
+		rental = true,
+		topSpeed = 58,
+		torque = 2600,
+		grip = 1.2,
+		steer = 32,
+		seats = 4,
+		size = { 6, 4.5, 11 },
+		color = { 70, 200, 120 },
+		horn = "beep_compact",
+		engine = "inline4_soft",
+		description = "Free to use around the city. Take one at any FREE CAR stand.",
+	},
 	{
 		id = "scoot",
 		name = "Bay Scoot",
@@ -348,17 +366,14 @@ for _, entry in
 		{ "paint_winter", "Glacier", { 210, 235, 255 } },
 	}
 do
-	table.insert(
-		Paints,
-		{
-			id = entry[1],
-			name = entry[2],
-			price = nil,
-			color = entry[3],
-			material = "Foil",
-			note = "Seasonal reward",
-		}
-	)
+	table.insert(Paints, {
+		id = entry[1],
+		name = entry[2],
+		price = nil,
+		color = entry[3],
+		material = "Foil",
+		note = "Seasonal reward",
+	})
 end
 
 for month, entry in INSIDER_COLORS do

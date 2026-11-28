@@ -566,3 +566,129 @@ describe("New client UI", function()
 		noErrors("race hud")
 	end)
 end)
+
+describe("v0.3 playability", function()
+	local cleo = M.localPlayer
+	local gui = cleo.PlayerGui.HalcyonUI
+	local CAS = M.services.ContextActionService
+	local function buttons(root, text)
+		local out = {}
+		for _, d in root:GetDescendants() do
+			if d.ClassName == "TextButton" and d.Text and tostring(d.Text):find(text, 1, true) then
+				table.insert(out, d)
+			end
+		end
+		return out
+	end
+	local function click(root, text)
+		local list = buttons(root, text)
+		assert(#list > 0, "no button " .. text)
+		list[1].Activated:Fire()
+		M.advance(0.4)
+	end
+
+	it("welcome screen with controls shows once and is remembered", function()
+		M.advance(1)
+		local welcome = gui:FindFirstChild("Welcome")
+		assert(welcome, "welcome screen not shown")
+		click(welcome, "Let's go!")
+		expect(gui:FindFirstChild("Welcome")).toBe(nil)
+		expect(data(cleo).tutorial.guideSeen).toBeTruthy()
+		noErrors("welcome")
+	end)
+
+	it("the NEXT banner always says what to do", function()
+		M.advance(0.5)
+		local banner = gui.NextBanner
+		expect(banner.Visible).toBeTruthy()
+		local text = ""
+		for _, d in banner:GetDescendants() do
+			if d.ClassName == "TextLabel" and #tostring(d.Text) > #text then
+				text = tostring(d.Text)
+			end
+		end
+		expect(#text).toBeGreaterThan(8)
+		expect(M.workspace:FindFirstChild("GuideArrow") ~= nil).toBeTruthy()
+	end)
+
+	it("people with a side mission get a blue ? marker", function()
+		local q = data(cleo).quests
+		q.active.ch1_arrival = nil
+		q.completed.ch1_arrival = true
+		Quests.refresh(cleo)
+		M.advance(2.5)
+		local rosa = npc("rosa")
+		local marker = rosa.Head:FindFirstChild("QuestMarker")
+		assert(marker, "no marker over Rosa")
+		expect(marker.Mark.Text).toBe("?")
+		noErrors("markers")
+	end)
+
+	it("🚗 CAR button brings your car", function()
+		invoke(cleo, "DespawnVehicle")
+		M.advance(9)
+		click(gui, "CAR")
+		M.advance(0.5)
+		expect(vehicleOf(cleo) ~= nil).toBeTruthy()
+		noErrors("car button")
+	end)
+
+	it("free car stands give anyone a City Rental (and it can't be summoned otherwise)", function()
+		local stand = tagged("RentalStand")
+		M.advance(9)
+		trigger(stand, dee)
+		local car = vehicleOf(dee)
+		assert(car, "no rental")
+		expect(car:GetAttribute("VehicleId")).toBe("rental_hatch")
+		expect((invoke(dee, "SpawnVehicle", "rental_hatch"))).toBeFalsy()
+		noErrors("rental")
+	end)
+
+	it("shop counters sell an XP treat (cash only)", function()
+		Economy.grantCash(dee, 1000, "admin")
+		local cash = data(dee).cash
+		trigger(tagged("BoostCounter"), dee)
+		expect(data(dee).cash).toBe(cash - 60)
+		local xp = data(dee).xp
+		Economy.addXp(dee, 100)
+		expect(data(dee).xp).toBe(xp + 110)
+		data(dee).cash = 10
+		local before = data(dee).cash
+		trigger(tagged("BoostCounter"), dee)
+		expect(data(dee).cash).toBe(before) -- can't afford: nothing charged
+		noErrors("boost")
+	end)
+
+	it("full-screen map: opens with M, tap a place to set GPS, legend filters", function()
+		local HUD = use("src/client/Controllers/HUD")
+		HUD.setGps(nil)
+		CAS.actions.HalcyonMap("HalcyonMap", Enum.UserInputState.Begin)
+		M.advance(0.6)
+		local map = gui:FindFirstChild("MapScreen")
+		assert(map, "map didn't open")
+		expect(#map:GetDescendants()).toBeGreaterThan(200) -- roads, land, icons
+		click(map, "Jobs") -- legend toggle re-renders
+		map = gui:FindFirstChild("MapScreen")
+		local spire = map:FindFirstChild("spire_lobby", true)
+		assert(spire, "no Spire icon")
+		spire.Activated:Fire()
+		M.advance(0.4)
+		expect(HUD.target() ~= nil).toBeTruthy()
+		expect(gui:FindFirstChild("MapScreen")).toBe(nil)
+		noErrors("map screen")
+	end)
+
+	it("Guide tab renders suggestions from real progress", function()
+		use("src/client/Controllers/Phone").open("guide")
+		M.advance(0.5)
+		local found = false
+		for _, d in gui:GetDescendants() do
+			if d.ClassName == "TextLabel" and tostring(d.Text):find("What should I do now", 1, true) then
+				found = true
+			end
+		end
+		expect(found).toBeTruthy()
+		use("src/client/Controllers/Phone").close()
+		noErrors("guide tab")
+	end)
+end)

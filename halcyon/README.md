@@ -16,7 +16,9 @@ world, and a class ladder you climb by playing.
 | [docs/FEATURES.md](docs/FEATURES.md) | Built vs placeholder vs not built |
 | [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) | What was tested, how, and what wasn't |
 
-Status: **v0.2 "Second Ledger"**. It builds, lints clean, and passes 143 automated tests,
+Status: **v0.3 "Open Doors"**. Shops, offices and landmarks can be entered, every place
+is labelled, there are free cars, a guide arrow and a NEXT banner, a full-screen map, and
+no empty fields. It builds, lints clean, and passes 161 automated tests,
 including an end-to-end simulation that boots every service and clicks through the real UI.
 It has **not yet been played inside Roblox Studio**. Do that first (RUNBOOK §D).
 

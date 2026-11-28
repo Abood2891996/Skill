@@ -191,23 +191,17 @@ function EventService:Start()
 		galaGuests[guest] = true
 		S.Economy.applyReward(guest, { rep = 10, title = "title_gala_guest" }, "event")
 		S.Economy.addRep(player, 5)
-		S.State.notify(
-			guest,
-			{
-				kind = "event",
-				title = "You're invited!",
-				text = player.DisplayName
-					.. " invited you to the Golden Hour Gala in Crestview Hills. +10 reputation",
-			}
-		)
-		S.State.notify(
-			player,
-			{
-				kind = "social",
-				title = "Invitation sent",
-				text = guest.DisplayName .. " is on your guest list.",
-			}
-		)
+		S.State.notify(guest, {
+			kind = "event",
+			title = "You're invited!",
+			text = player.DisplayName
+				.. " invited you to the Golden Hour Gala in Crestview Hills. +10 reputation",
+		})
+		S.State.notify(player, {
+			kind = "social",
+			title = "Invitation sent",
+			text = guest.DisplayName .. " is on your guest list.",
+		})
 		return true
 	end)
 
