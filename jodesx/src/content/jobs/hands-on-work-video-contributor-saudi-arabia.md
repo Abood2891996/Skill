@@ -9,7 +9,7 @@ cv: no
 motivation: no
 status: open
 posted: 2026-11-23
-summary: Get paid for the work you already do. Film your everyday hands-on work at any commercial workplace in Saudi Arabia and earn for every approved hour of video.
+summary: Earn USD 5 (about SAR 19) for every approved hour of video of your everyday hands-on work at any commercial workplace in Saudi Arabia.
 languages: Arabic (English not required)
 ---
 
@@ -21,25 +21,26 @@ No CV and no filming experience needed. We show you exactly how to record, and o
 
 ## Accepted trades
 
-Any real, skilled manual work at a **commercial or industrial workplace** in Saudi Arabia, for example:
+Any real, skilled manual work at a **commercial or industrial workplace** in Saudi Arabia. All of these are accepted:
 
-- **Automotive:** mechanical and electrical repair, tyres, bodywork and painting, car wash and detailing
-- **Technical maintenance:** air-conditioning and refrigeration, electrical, plumbing, appliance repair, phone and electronics repair
-- **Construction and finishing:** building, tiling, gypsum, painting and decoration, aluminium and glass, building maintenance
-- **Carpentry and metalwork:** carpentry and furniture, upholstery, welding and metal workshops
-- **Food:** restaurants and commercial kitchens, bakeries and sweets, cafés, butcher shops
-- **Retail:** stocking shelves, preparing orders, supermarket and shop work
-- **Warehouses and logistics:** receiving and sorting goods, picking and packing, loading
-- **Services:** tailoring, barbering and salons, laundry and ironing, commercial cleaning, landscaping
-- **Crafts and production:** printing and signage, handcrafts, small workshops, commercial farms
+- **Vehicles and equipment:** mechanical repair, auto electrical, tyres, bodywork and painting, washing and detailing, car glass and accessories, truck and heavy-equipment maintenance, motorcycle repair
+- **Technical maintenance:** air-conditioning and refrigeration, electrical, plumbing, appliance repair, phone, electronics and computer hardware repair, generator and pump maintenance, doors and locks
+- **Construction and finishing:** building and concrete, tiling, ceramics and marble, gypsum and ceilings, painting and decoration, insulation, aluminium and glass, electrical and plumbing installation, building maintenance
+- **Carpentry and metal:** carpentry, furniture making and installation, upholstery, welding, blacksmithing, machining and metal workshops, cladding and façades
+- **Food and hospitality:** restaurants and commercial kitchens, central kitchens, bakeries and sweets, cafés and coffee preparation, butcher shops, juice shops, meal and order preparation
+- **Shops and retail:** stocking shelves, preparing orders, supermarkets, florists and flower arranging, gift shops and wrapping
+- **Warehouses and logistics:** receiving and sorting goods, picking and packing, loading and unloading, stocktaking, forklift operation
+- **Services:** tailoring, barbering, beauty salons, laundry and ironing, commercial cleaning and sanitising, pest control, landscaping
+- **Crafts and production:** printing and signage, jewellery making, handcrafts, pottery, small workshops and factories, hand-made products
+- **Agriculture and livestock:** commercial farms, nurseries, greenhouses, livestock and poultry farms, date processing, commercial fishing
 
-Don't see your trade? Apply anyway and tell us what you do.
+Don't see your trade? Apply anyway and tell us what you do. The rule is real manual work at a commercial workplace.
 
-**Not accepted:** recordings inside homes, office or computer work, repetitive assembly-line tasks, and anything staged.
+**Not accepted:** recordings inside homes, office or computer work, repetitive assembly-line tasks, anything staged, and **recording while driving** (for safety).
 
 ## Why join
 
-- **Extra income from work you already do:** paid for every approved hour of video
+- **USD 5 (about SAR 19) for every approved hour of video**, from work you already do
 - **No change to your job:** same place, same hours, same tasks
 - **Simple to start:** we explain the app and the recording rules in one short call
 - **Clear feedback:** every rejected video comes with a reason
@@ -64,7 +65,7 @@ Don't see your trade? Apply anyway and tell us what you do.
 ## How it works
 
 1. **Apply** in two minutes on this page.
-2. **Quick call:** we check your type of work, your workplace permission and your phone, and explain the exact rate.
+2. **Quick call:** we check your type of work, your workplace permission and your phone, and explain how payment works.
 3. **Sign a simple agreement**, including your consent to recording and how the videos are used.
 4. **Start recording and earning.** Approved hours are paid after each payment cycle.
 
