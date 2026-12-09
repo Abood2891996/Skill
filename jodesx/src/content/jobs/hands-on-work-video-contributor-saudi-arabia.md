@@ -58,7 +58,7 @@ Don't see your trade? Apply anyway and tell us what you do. The rule is real man
 - Hands-on work you do regularly at a commercial site in Saudi Arabia
 - **You own the workplace, or you have the owner's written permission** to record there
 - A recent iPhone or Android phone from the eligible device list
-- **At least 10 hours of recording** to start
+- **Record at least 10 hours in total** (for example, one hour a day for 10 days)
 - Respect for privacy: anyone who appears must agree, and no screens, documents, vehicle plates or other personal information in your videos
 - Follow the safety rules of your work; recording must never put you at risk or disrupt the job
 
