@@ -46,7 +46,14 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/api/careers/apply": ["./src/content/jobs/**/*"] },
   async redirects() {
     // Short link used on printed/shared flyers for the Saudi video contributor role.
-    return [{ source: "/sa", destination: "/careers/hands-on-work-video-contributor-saudi-arabia-ar", permanent: false }];
+    // Arabic-language browsers get the Arabic page, everyone else the English one.
+    const ar = "/careers/hands-on-work-video-contributor-saudi-arabia-ar";
+    const en = "/careers/hands-on-work-video-contributor-saudi-arabia";
+    const arabic = [{ type: "header" as const, key: "accept-language", value: "[aA][rR].*" }];
+    return ["/ksa", "/sa"].flatMap((source) => [
+      { source, has: arabic, destination: ar, permanent: false },
+      { source, destination: en, permanent: false },
+    ]);
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

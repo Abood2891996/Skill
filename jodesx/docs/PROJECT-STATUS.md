@@ -70,7 +70,7 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 
 ## Saudi video role update (9 Dec 2026)
 
-Contributor rate set by the owner: **USD 5 (about SAR 19) per approved hour** (partner pays JoDesx USD 9). Job pages list every accepted trade category (driving excluded for safety), the first-person chest/neck/head mount, the 10-hour minimum and the site-owner permission (all required by the data-partner SOW). Short link `/sa` redirects to the Arabic job page (used on the flyer `docs/sales/flyers/jodesx-flyer-saudi-video.png`, which carries a QR code to https://www.jodesx.com/sa). The partner is not named anywhere public.
+Contributor rate set by the owner: **USD 5 (about SAR 19) per approved hour** (partner pays JoDesx USD 9). Job pages list every accepted trade category (driving excluded for safety), the first-person chest/neck/head mount, the 10-hour minimum and the site-owner permission (all required by the data-partner SOW). Short links `/ksa` (on the flyers and QR codes) and `/sa` send Arabic-language browsers to the Arabic job page and everyone else to the English one (`next.config.ts` redirects with an `accept-language` condition). Flyers in `docs/sales/flyers/` (Arabic and English; `feed` 1080×1350 for Facebook/Instagram, `story` 1080×1920 for WhatsApp/status). The partner is not named anywhere public.
 
 ## Livelier homepage (26 Nov 2026)
 
