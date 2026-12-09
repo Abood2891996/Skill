@@ -42,13 +42,14 @@ Don't see your trade? Apply anyway and tell us what you do. The rule is real man
 
 - **USD 5 (about SAR 19) for every approved hour of video**, from work you already do
 - **No change to your job:** same place, same hours, same tasks
+- **Head strap provided:** we give you the approved mount for recording
 - **Simple to start:** we explain the app and the recording rules in one short call
 - **Clear feedback:** every rejected video comes with a reason
 - **Arabic all the way:** you don't need English
 
 ## How you record
 
-- The phone is **mounted on your chest, neck or head** with an approved mount, filming from your own point of view (not handheld)
+- The phone is **mounted on your head with a head strap we provide**, filming from your own point of view (not handheld). Chest and neck mounts are not accepted
 - Your hands and the work area stay in view for most of the video, with a steady picture
 - One complete task from start to finish, at a natural pace, with sound on
 - Upload through the project app; each recording runs 1 to 60 minutes
