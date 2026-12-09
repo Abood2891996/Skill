@@ -9,49 +9,57 @@ cv: no
 motivation: no
 status: open
 posted: 2026-11-23
-summary: Get paid for the work you already do. Film your everyday hands-on work in Saudi Arabia with your phone and earn for every approved hour of video.
+summary: Get paid for the work you already do. Film your everyday hands-on work at any commercial workplace in Saudi Arabia and earn for every approved hour of video.
 languages: Arabic (English not required)
 ---
 
 **Your skills are already valuable. Now your everyday work can earn you more.**
 
-JoDesx is looking for skilled hands-on workers in Saudi Arabia to film their normal working day with a phone. The videos help train AI systems to understand how real work is done, by real people. You don't change your job, your hours or your routine. You just record it, and get paid for every hour of video that passes review.
+JoDesx is looking for skilled hands-on workers in Saudi Arabia to film their normal working day with a phone. The videos help train AI systems to understand how real work is done, by real people. You don't change your job, your hours or your routine. You mount your phone, record, and get paid for every hour of video that passes review.
 
-No CV, no interview marathon, no special experience in filming. We show you exactly how to record, and our team gives you feedback on every video.
+No CV and no filming experience needed. We show you exactly how to record, and our team gives you feedback on every video.
 
-## Any hands-on trade is welcome
+## Accepted trades
 
-If you work with your hands at a **commercial workplace** in Saudi Arabia, you're a fit. For example:
+Any real, skilled manual work at a **commercial or industrial workplace** in Saudi Arabia, for example:
 
-- Auto repair, tyres and car maintenance
-- Air-conditioning (HVAC), electrical and plumbing work
-- Construction, carpentry, welding, painting and building maintenance
-- Restaurants, bakeries and commercial kitchens
-- Warehouses, stock handling and packing
-- Commercial cleaning, tailoring, barbering, crafts and workshops of every kind
+- **Automotive:** mechanical and electrical repair, tyres, bodywork and painting, car wash and detailing
+- **Technical maintenance:** air-conditioning and refrigeration, electrical, plumbing, appliance repair, phone and electronics repair
+- **Construction and finishing:** building, tiling, gypsum, painting and decoration, aluminium and glass, building maintenance
+- **Carpentry and metalwork:** carpentry and furniture, upholstery, welding and metal workshops
+- **Food:** restaurants and commercial kitchens, bakeries and sweets, cafés, butcher shops
+- **Retail:** stocking shelves, preparing orders, supermarket and shop work
+- **Warehouses and logistics:** receiving and sorting goods, picking and packing, loading
+- **Services:** tailoring, barbering and salons, laundry and ironing, commercial cleaning, landscaping
+- **Crafts and production:** printing and signage, handcrafts, small workshops, commercial farms
 
-Any real, skilled manual work counts. The only things we can't use: recordings inside homes, office or computer work, and repetitive assembly-line tasks.
+Don't see your trade? Apply anyway and tell us what you do.
+
+**Not accepted:** recordings inside homes, office or computer work, repetitive assembly-line tasks, and anything staged.
 
 ## Why join
 
 - **Extra income from work you already do:** paid for every approved hour of video
 - **No change to your job:** same place, same hours, same tasks
 - **Simple to start:** we explain the app and the recording rules in one short call
-- **Clear feedback:** every rejected video comes with a reason, so you improve quickly
+- **Clear feedback:** every rejected video comes with a reason
 - **Arabic all the way:** you don't need English
 
-## What you'll do
+## How you record
 
-- Record your real work with the rear main camera of an eligible phone, held in landscape
-- Keep your hands and the work area in view for most of the video (at least 70% of the time), with the phone steady
-- Record one complete task from start to finish, at a natural pace, with sound on
-- Upload through the project app, usually every 15 to 20 minutes; each recording runs 1 to 60 minutes
+- The phone is **mounted on your chest, neck or head** with an approved mount, filming from your own point of view (not handheld)
+- Your hands and the work area stay in view for most of the video, with a steady picture
+- One complete task from start to finish, at a natural pace, with sound on
+- Upload through the project app; each recording runs 1 to 60 minutes
 
 ## What you'll need
 
 - Hands-on work you do regularly at a commercial site in Saudi Arabia
-- A recent smartphone from the eligible device list (we send it to you)
-- Respect for other people's privacy: no customers, colleagues' faces, screens, documents, vehicle plates or other personal information in your videos
+- **You own the workplace, or you have the owner's written permission** to record there
+- A recent iPhone or Android phone from the eligible device list
+- **At least 10 hours of recording** to start
+- Respect for privacy: anyone who appears must agree, and no screens, documents, vehicle plates or other personal information in your videos
+- Follow the safety rules of your work; recording must never put you at risk or disrupt the job
 
 ## How it works
 

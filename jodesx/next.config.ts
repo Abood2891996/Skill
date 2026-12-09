@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // The applications API reads job files at runtime to confirm a role is open.
   outputFileTracingIncludes: { "/api/careers/apply": ["./src/content/jobs/**/*"] },
+  async redirects() {
+    // Short link used on printed/shared flyers for the Saudi video contributor role.
+    return [{ source: "/sa", destination: "/careers/hands-on-work-video-contributor-saudi-arabia-ar", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

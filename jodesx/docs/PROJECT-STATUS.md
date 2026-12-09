@@ -68,6 +68,10 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 - Lesson: when connecting a mail provider, choose manual setup and add only mail records (MX, SPF, DKIM, verification) — never `A`/`CNAME` website records.
 - Still to confirm: privacy@ and dmarc@ aliases exist in Zoho (privacy@ is published in the privacy policy; dmarc@ receives DMARC reports).
 
+## Saudi video role update (9 Dec 2026)
+
+Job pages list all accepted trade categories, the first-person chest/neck/head mount, the 10-hour minimum and the site-owner permission (all required by the data-partner SOW). Short link `/sa` redirects to the Arabic job page (used on the flyer `docs/sales/flyers/jodesx-flyer-saudi-video.png`, which carries a QR code to https://www.jodesx.com/sa). The partner is not named anywhere public.
+
 ## Livelier homepage (26 Nov 2026)
 
 Rotating last word in the hero headline (`KineticHeadline`), a scroll-linked "signal thread" in the left margin with a gate per section (`ScrollSignal`), and a "Build your team" tool (`TeamBuilder`) that sends its outline to the contact form (`service`, `team`, `lang`, `hours`, `where` URL values; only fixed labels are read). No prices or promises. axe: 0 violations; CLS 0; reduced motion respected.
