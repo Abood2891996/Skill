@@ -9,7 +9,7 @@ const contentModeration: Service = {
   meta: {
     title: "Content Moderation Services",
     description:
-      "Outsourced content moderation from JoDesx: live and community moderation, user-generated content review, policy enforcement support and structured escalation, run against your guidelines.",
+      "Outsourced content moderation from JoDesx: live and community moderation, content review, policy enforcement and escalation, run against your guidelines.",
   },
   hero: {
     title: "Moderation that follows your policy, one decision at a time.",
@@ -170,7 +170,7 @@ const customerSupport: Service = {
   meta: {
     title: "Outsourced Customer Support",
     description:
-      "Outsourced customer support from JoDesx: email, live chat and ticket management delivered inside your help desk, with documented response standards and quality review.",
+      "Outsourced customer support from JoDesx: email, live chat and tickets handled inside your help desk, with documented standards and quality review.",
   },
   hero: {
     title: "Customer support that answers in your voice.",
@@ -329,7 +329,7 @@ const callCenter: Service = {
   meta: {
     title: "Call Center Outsourcing in Jordan",
     description:
-      "Outsourced call center services from JoDesx in Jordan: inbound customer care, technical support, outbound follow-ups and telesales in Arabic and English, run to your scripts and quality standards.",
+      "Outsourced call center services from Jordan: inbound care, technical support, outbound follow-ups and telesales in Arabic and English, to your standards.",
   },
   hero: {
     title: "Call center teams that sound like part of your company.",
@@ -492,7 +492,7 @@ const backOffice: Service = {
   meta: {
     title: "Back-Office Outsourcing",
     description:
-      "Back-office outsourcing from JoDesx: administrative support, data entry and processing, documentation workflows, records organization and order processing — run to documented procedures.",
+      "Back-office outsourcing from JoDesx: administrative support, data entry and processing, documentation and order processing, run to written procedures.",
   },
   hero: {
     title: "Back-office work, done accurately and on schedule.",
@@ -613,7 +613,7 @@ const aiDataOperations: Service = {
   meta: {
     title: "AI Data Annotation and Labeling Services",
     description:
-      "Human-in-the-loop AI data operations from JoDesx: data annotation, labeling, text evaluation, data quality review and training data preparation, with validation in every batch.",
+      "Human-in-the-loop AI data operations from JoDesx: annotation, labeling, text evaluation, data quality review and training data preparation, batch by batch.",
   },
   hero: {
     title: "Careful human work behind better training data.",

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { CommandMenu } from "@/components/ux/CommandMenu";
+import { Spotlight } from "@/components/ux/Spotlight";
 import { site } from "@/content/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structured-data";
 import "@/styles/globals.css";
@@ -43,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <CommandMenu />
+        <Spotlight />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </body>
     </html>

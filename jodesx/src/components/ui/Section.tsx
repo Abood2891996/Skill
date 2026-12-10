@@ -40,7 +40,7 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ id, kicker, title, lead, className, size = "lg", as: Tag = "h2" }: SectionHeaderProps) {
   return (
-    <header className={cn("max-w-3xl", className)}>
+    <header className={cn("reveal max-w-3xl", className)}>
       {kicker ? <p className="kicker mb-5">{kicker}</p> : null}
       <Tag id={id} className={size === "lg" ? "type-display-lg" : "type-display-md"}>
         {title}

@@ -21,9 +21,9 @@ export const whyHero = {
 export const coreReasons: Reason[] = [
   {
     id: "operation",
-    title: "A running operation from the first week",
+    title: "A running operation, not just people",
     body: "We deliver a working workflow — procedures written, supervision in place, quality checked and results reported. Your team reviews outcomes while we handle the day-to-day.",
-    outcome: "Less management load from the first week.",
+    outcome: "Less management load for your team.",
   },
   {
     id: "written",

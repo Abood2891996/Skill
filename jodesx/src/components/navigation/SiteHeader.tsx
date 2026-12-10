@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CommandMenuButton } from "@/components/ux/CommandMenu";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -170,6 +171,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <CommandMenuButton />
           <Link href="/contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
             Start an inquiry
           </Link>

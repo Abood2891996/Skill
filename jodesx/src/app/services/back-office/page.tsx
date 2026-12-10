@@ -7,6 +7,7 @@ const service = getService("back-office");
 export const metadata = createMetadata({
   title: service.meta.title,
   description: service.meta.description,
+  ownImage: true,
   path: service.href,
 });
 

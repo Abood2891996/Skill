@@ -13,7 +13,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Outsourced Operations Services",
   description:
-    "Compare JoDesx services — call center, customer support, content moderation, back-office and AI data operations — and find where a structured operations team fits your business.",
+    "Five outsourced operations services from Jordan: call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
   path: "/services",
 });
 

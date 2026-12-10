@@ -7,6 +7,7 @@ const service = getService("call-center");
 export const metadata = createMetadata({
   title: service.meta.title,
   description: service.meta.description,
+  ownImage: true,
   path: service.href,
 });
 

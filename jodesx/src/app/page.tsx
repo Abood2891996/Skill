@@ -22,7 +22,7 @@ import { faqJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "JoDesx — Call center and outsourced operations teams in Jordan",
   description:
-    "JoDesx is a Jordan-based business process outsourcing company. We build and run call center, customer support, content moderation, back-office and AI data teams in Arabic and English, remote or on-site in Jordan.",
+    "Jordan-based outsourcing company running call center, customer support, content moderation, back-office and AI data teams in Arabic and English.",
   path: "/",
   absoluteTitle: true,
 });
@@ -116,7 +116,7 @@ export default function HomePage() {
           </div>
           <ul className="grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line">
             {coreReasons.map((r) => (
-              <li key={r.id} className="bg-surface-raised p-7 sm:p-8">
+              <li key={r.id} className="spotlight reveal bg-surface-raised p-7 sm:p-8">
                 <h3 className="type-title">{r.title}</h3>
                 <p className="mt-3 text-fg-muted">{r.body}</p>
                 <p className="mt-5 flex items-center gap-2.5 text-sm font-semibold text-accent-text">
@@ -159,7 +159,7 @@ export default function HomePage() {
         />
         <ul className="mt-12 border-t border-line">
           {environments.map((env) => (
-            <li key={env.title} className="grid gap-3 border-b border-line py-6 md:grid-cols-[1.1fr_1.2fr_1.4fr] md:items-center md:gap-8">
+            <li key={env.title} className="reveal grid gap-3 border-b border-line py-6 md:grid-cols-[1.1fr_1.2fr_1.4fr] md:items-center md:gap-8">
               <h3 className="type-title">{env.title}</h3>
               <p className="text-fg-muted">{env.body}</p>
               <ul className="flex flex-wrap gap-2 md:justify-end" aria-label="Relevant services">
@@ -188,7 +188,7 @@ export default function HomePage() {
         />
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {engagementModels.map((m) => (
-            <li key={m.title} className="panel flex flex-col border-t-2 border-t-navy-900 p-7">
+            <li key={m.title} className="panel spotlight reveal flex flex-col border-t-2 border-t-navy-900 p-7">
               <h3 className="type-title">{m.title}</h3>
               <p className="mt-3 text-fg-muted">{m.body}</p>
               <p className="mt-auto pt-6 text-sm font-medium text-accent-text">{m.fit}</p>
@@ -198,7 +198,7 @@ export default function HomePage() {
       </Section>
 
       {/* ---------- FAQ ---------- */}
-      <Section surface="paper" labelledBy="faq-title">
+      <Section surface="paper" id="faq" labelledBy="faq-title">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeader id="faq-title" title="Questions worth asking before you outsource." size="md" />
           <FaqList faqs={generalFaqs} />

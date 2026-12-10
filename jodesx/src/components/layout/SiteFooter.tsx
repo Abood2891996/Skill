@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { footerNav } from "@/content/navigation";
 import { site } from "@/content/site";
+import { AmmanTime } from "@/components/ux/AmmanTime";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -32,6 +33,9 @@ export function SiteFooter() {
               <span aria-hidden="true" className="size-1.5 bg-cyan-400" />
               Based in {site.country}. Working with businesses internationally.
             </p>
+            <div className="mt-2">
+              <AmmanTime />
+            </div>
             {site.contactEmail && (
               <a href={`mailto:${site.contactEmail}`} className="link-signal mt-6 text-sm">
                 {site.contactEmail}

@@ -15,7 +15,7 @@ import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Careers — Jobs at JoDesx",
   description:
-    "Join JoDesx in Jordan: call center, customer support, content moderation, back-office and AI data roles with international companies, structured training and clear procedures.",
+    "Careers at JoDesx: supervised, well-documented operations work for international businesses, in Arabic and English, remotely or at our offices in Jordan.",
   path: "/careers",
 });
 

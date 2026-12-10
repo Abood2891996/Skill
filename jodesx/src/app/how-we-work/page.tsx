@@ -11,7 +11,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "How We Work",
   description:
-    "How JoDesx sets up and runs an outsourced operation: understand, define, build, integrate, operate and improve — with written scope, documented procedures and regular reporting.",
+    "How JoDesx runs an outsourced operation: scope agreed in writing, documented procedures, a supervised team, quality review and regular reporting.",
   path: "/how-we-work",
 });
 

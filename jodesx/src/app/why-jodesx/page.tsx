@@ -12,7 +12,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Why JoDesx",
   description:
-    "Why businesses choose JoDesx for outsourced operations: a running workflow from the first week, written scope, a contained start, inspectable quality, your data in your systems, and remote or on-site teams in Jordan.",
+    "Why businesses choose JoDesx: written scope, a contained start, inspectable quality, your data kept in your systems, and remote or on-site teams in Jordan.",
   path: "/why-jodesx",
 });
 
