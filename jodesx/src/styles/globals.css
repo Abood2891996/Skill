@@ -833,6 +833,10 @@
   color: var(--fg-subtle);
   white-space: nowrap;
 }
+.command-menu__trigger .command-menu__kbd {
+  min-width: 3.4rem;
+  text-align: center;
+}
 .command-menu__trigger {
   align-items: center;
   gap: 0.5rem;

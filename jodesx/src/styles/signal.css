@@ -456,3 +456,19 @@
   .team-unit { animation: none; }
   .scroll-signal__fill, .scroll-signal__gate { transition: none; }
 }
+
+/* ---------- Hero signal flow (canvas) ---------- */
+.signal-flow-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15 / 1;
+}
+.signal-flow-canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  display: none; /* shown once sized, so it never counts as a layout shift */
+}
+@media (max-width: 1023px) {
+  .signal-flow-box { aspect-ratio: 1.05 / 1; }
+}

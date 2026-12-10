@@ -70,7 +70,7 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 
 ## Site audit and modern touches (10 Dec 2026)
 
-Audit of all 17 pages (desktop + mobile): axe 0, no mobile overflow, no console errors. Fixed: share image missing on 12 pages (site-wide card via `createMetadata`, `ownImage` for service pages with their own), 10 meta descriptions over 160 characters, and the unverified "running operation from the first week" claim. Added: ⌘K / Ctrl+K command menu (`components/ux/CommandMenu.tsx`), pointer spotlight on cards (`.spotlight`), CSS scroll-driven reveals (`.reveal`, only where supported and never with reduced motion), live Amman time in the footer, and a web app manifest.
+Audit of all 17 pages (desktop + mobile): axe 0, no mobile overflow, no console errors. Fixed: share image missing on 12 pages (site-wide card via `createMetadata`, `ownImage` for service pages with their own), 10 meta descriptions over 160 characters, and the unverified "running operation from the first week" claim. Hero visual is now `SignalFlow` (canvas: scattered particles pass the Review and Quality gates and leave as five lanes converging on "Reported"; pointer pushes particles; 60 fps, paused off-screen; reduced motion falls back to the static `SignalField`; canvas hidden until sized so CLS stays 0). Added: ⌘K / Ctrl+K command menu (`components/ux/CommandMenu.tsx`), pointer spotlight on cards (`.spotlight`), CSS scroll-driven reveals (`.reveal`, only where supported and never with reduced motion), live Amman time in the footer, and a web app manifest.
 
 ## Saudi video role update (9 Dec 2026)
 

@@ -1,5 +1,5 @@
 import { KineticHeadline } from "@/components/hero/KineticHeadline";
-import { SignalField } from "@/components/hero/SignalField";
+import { SignalFlow } from "@/components/hero/SignalFlow";
 import { TeamBuilder } from "@/components/interactive/TeamBuilder";
 import { SignalThread } from "@/components/motion/ScrollSignal";
 import { ChallengeSelector } from "@/components/interactive/ChallengeSelector";
@@ -34,7 +34,7 @@ export default function HomePage() {
       <section aria-labelledby="hero-title" className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)] pb-16 sm:pb-20 lg:pt-[calc(var(--header-h)+4rem)]">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-8">
-          <div className="hero-copy">
+          <div className="hero-copy relative z-10">
             <KineticHeadline id="hero-title" lead={home.hero.titleLead} />
             <p className="type-lead mt-7 max-w-xl">{home.hero.lead}</p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -45,7 +45,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[38rem] lg:mr-[-2rem] lg:max-w-none">
-            <SignalField />
+            <SignalFlow />
           </div>
         </div>
       </section>
