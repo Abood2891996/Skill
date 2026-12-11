@@ -1,0 +1,7 @@
+
+# Local, per-machine settings
+.claude/settings.local.json
+.impeccable/config.local.json
+jodesx/.impeccable/config.local.json
+.impeccable/cache/
+jodesx/.impeccable/cache/

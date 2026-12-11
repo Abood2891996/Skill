@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "src/styles/globals.css"
+        ],
+        "createdAt": "2026-12-11T07:03:42.050Z",
+        "reason": "Signal brand grid (BRAND-GUIDELINES.md)"
+      }
+    ]
+  }
+}
