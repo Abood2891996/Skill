@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest } from "next/server";
+import { clientKey, json, sameOrigin } from "@/lib/http/request";
 import { getJob } from "@/lib/careers/jobs";
 import { createReference, deliverMessage } from "@/lib/contact/delivery";
 import { createRateLimiter } from "@/lib/contact/rate-limit";
@@ -21,24 +22,6 @@ export const dynamic = "force-dynamic";
 
 const MAX_REQUEST_BYTES = MAX_CV_BYTES + 64 * 1024;
 const limiter = createRateLimiter({ limit: 5, windowMs: 30 * 60 * 1000 });
-
-function json(status: number, body: Record<string, unknown>) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-function clientKey(req: NextRequest): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
-}
-
-function sameOrigin(req: NextRequest): boolean {
-  const origin = req.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === req.headers.get("host");
-  } catch {
-    return false;
-  }
-}
 
 function formatText(app: Application, role: string, reference: string, cvName: string | null): string {
   const availability = availabilityOptions.find((o) => o.value === app.availability)?.label ?? app.availability;

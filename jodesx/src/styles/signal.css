@@ -345,10 +345,7 @@
 .kinetic-word__item {
   grid-area: 1 / 1;
   white-space: nowrap;
-  background: linear-gradient(90deg, var(--cyan-300, #7fe6f1), var(--violet-400, #a29bff));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--cyan-300, #7fe6f1);
   transform: translateY(105%);
   opacity: 0;
   transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;

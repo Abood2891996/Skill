@@ -119,3 +119,21 @@ test("numbered lists become ordered list blocks", () => {
   const { blocks } = parseDocument("---\na: b\n---\n1. One\n2. **Two**\n\n- Bullet");
   assert.deepEqual(blocks.map((b) => (b.type === "list" ? `list:${b.ordered ? "ol" : "ul"}:${b.items.length}` : b.type)), ["list:ol:2", "list:ul:1"]);
 });
+
+test("short links /ksa and /sa: header conditions are valid regexes and pick the right page", async () => {
+  const { default: config } = await import("../next.config.ts");
+  const rules = await config.redirects!();
+  for (const source of ["/ksa", "/sa"]) {
+    const forSource = rules.filter((r) => r.source === source);
+    const arabic = forSource.find((r) => r.has?.length);
+    const fallback = forSource.find((r) => !r.has?.length);
+    assert.ok(arabic && fallback, `${source}: needs an Arabic rule and a fallback`);
+    const cond = arabic.has![0] as { value: string };
+    const re = new RegExp(`^${cond.value}$`); // throws if the pattern is invalid (e.g. "(?i)")
+    assert.ok(re.test("ar-SA,ar;q=0.9"));
+    assert.ok(re.test("AR"));
+    assert.ok(!re.test("en-US,en;q=0.9,ar;q=0.8"));
+    assert.ok(arabic.destination.endsWith("-ar"));
+    assert.ok(!fallback.destination.endsWith("-ar"));
+  }
+});

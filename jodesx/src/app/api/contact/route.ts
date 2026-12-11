@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest } from "next/server";
+import { clientKey, json, sameOrigin } from "@/lib/http/request";
 import { createReference, deliverInquiry } from "@/lib/contact/delivery";
 import { createRateLimiter } from "@/lib/contact/rate-limit";
 import { contactSchema, fieldErrors, MIN_FILL_TIME_MS } from "@/lib/validation/contact";
@@ -8,26 +9,6 @@ export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 16_000;
 const limiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
-
-function json(status: number, body: Record<string, unknown>) {
-  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
-}
-
-function clientKey(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || req.headers.get("x-real-ip") || "unknown";
-}
-
-/** Rejects cross-site posts: the Origin (when sent) must match this host. */
-function sameOrigin(req: NextRequest): boolean {
-  const origin = req.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === req.headers.get("host");
-  } catch {
-    return false;
-  }
-}
 
 /** Reads the body as text, aborting once it exceeds `limit` bytes (returns null). */
 async function readCapped(req: NextRequest, limit: number): Promise<string | null> {
