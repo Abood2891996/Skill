@@ -69,10 +69,11 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 - Still to confirm: privacy@ and dmarc@ aliases exist in Zoho (privacy@ is published in the privacy policy; dmarc@ receives DMARC reports).
 
 ## Hero refresh (11 Dec 2026)
-- Hero lead shortened to: "Arabic and English teams that run your operations, from Jordan."
-- Rotating word changes every 1.7 s (was 2.6 s).
-- Flow graphic redesigned: five service lanes pass a Review gate and a Quality gate, then merge into one "Reported" node. Calm, constant speed; no particles behind the text. Reduced motion shows a still version.
-- Checked: `npm run check` passes, layout shift 0, about 60 fps.
+- Hero lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper."
+- Rotating word changes every 1.7 s.
+- Flow graphic tells one story: work arrives uneven (scattered, tilted, some flagged), passes Review and Verify inside the JoDesx station, and leaves aligned and checked. A ruler underneath reads As received / Handled by JoDesx / As delivered. Reduced motion shows a still version.
+- Why JoDesx rewritten: practitioner-led teams, a rising standard, native Arabic with professional English, evidence you can check; eight supporting reasons. Homepage list is now an editorial numbered list.
+- Owner to confirm: the claim that team leads have hands-on experience in all five areas.
 
 ## Skills installed and run (11 Dec 2026)
 

@@ -8,7 +8,7 @@ export const home = {
     title: "Operations, structured around your business.",
     /** The hero headline before its rotating last word. */
     titleLead: "Operations, structured around your",
-    lead: "Arabic and English teams that run your operations, from Jordan.",
+    lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper.",
     primaryCta: "Start an inquiry",
     secondaryCta: "See how we work",
   },

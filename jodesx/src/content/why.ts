@@ -13,74 +13,86 @@ export interface Reason {
 }
 
 export const whyHero = {
-  title: "An operations partner that takes ownership of the work.",
-  lead: "JoDesx designs, staffs and runs each operation with you — from a written scope to quality review and reporting. Here is what that means for your business.",
+  title: "We take the work as it is and make it run better.",
+  lead: "Experienced specialists design, staff and run each operation with you, and show you the evidence at every step.",
 };
 
 /** The four reasons that lead on the homepage. */
 export const coreReasons: Reason[] = [
   {
-    id: "operation",
-    title: "A running operation, not just people",
-    body: "We deliver a working workflow — procedures written, supervision in place, quality checked and results reported. Your team reviews outcomes while we handle the day-to-day.",
-    outcome: "Less management load for your team.",
+    id: "practitioners",
+    title: "Run by people who have done the work",
+    body: "Every team is led by practitioners who have worked call floors, support queues, moderation policy, back-office processing and data projects themselves. They spot problems early because they have solved them before.",
+    outcome: "Sound judgment from the first day.",
   },
   {
-    id: "written",
-    title: "Nothing starts until it's written down",
-    body: "Scope, responsibilities, decision rights, escalation paths and quality measures are agreed in writing before the first task. Everyone knows what is expected and who decides what.",
-    outcome: "No ambiguity, no scope drift, no surprises.",
+    id: "standard",
+    title: "A standard that rises over time",
+    body: "We write down what good looks like, measure the team against it every week and tighten it as we learn your business. When an error appears, we fix its cause in the process so it does not come back.",
+    outcome: "Quality that keeps improving, by design.",
   },
   {
-    id: "pilot",
-    title: "Prove it small, then scale",
-    body: "Start with one queue, one process or one pilot batch. You see real output and real quality data before committing to more — and you expand only when the results justify it.",
-    outcome: "A low-risk start with evidence before commitment.",
+    id: "language",
+    title: "Native Arabic. Professional English.",
+    body: "Our people speak Arabic natively, understand the region's dialects and culture, and work in professional English. Your customers are answered by people who understand what they mean, as well as what they say.",
+    outcome: "Every customer served in their own language.",
   },
   {
-    id: "quality",
-    title: "Quality you can inspect, not just trust",
-    body: "Sampled reviews, calibration sessions, error tracking and regular reports are built into every engagement. You see the same numbers we see.",
-    outcome: "Decisions based on evidence, not reassurance.",
+    id: "evidence",
+    title: "You see what we see",
+    body: "Sampled reviews, error logs and the reports we agree on arrive on schedule. Any part of the work can be opened and checked by your team at any time.",
+    outcome: "Confidence you can verify yourself.",
   },
 ];
 
 /** Further reasons, shown on the Why JoDesx page. */
 export const moreReasons: Reason[] = [
   {
-    id: "control",
-    title: "Your tools, your data, your control",
-    body: "Our teams work inside your systems with access you grant and can revoke at any time. Your data, conversation history and records stay where they belong — with you.",
-    outcome: "Nothing locked inside a vendor's platform.",
+    id: "written",
+    title: "Agreed in writing before day one",
+    body: "Scope, responsibilities, decision rights, escalation paths and quality measures are written and signed off before the first task. Everyone knows what is expected and who decides.",
+    outcome: "Clear expectations from the start.",
   },
   {
-    id: "timezone",
-    title: "A time zone that works in your favor",
-    body: "From Jordan (UTC+3), our working day overlaps fully with Europe and the Gulf. For North American teams, work moves forward while you sleep and is ready when your day begins.",
-    outcome: "Faster turnaround and longer daily coverage.",
+    id: "pilot",
+    title: "Start small, see the results, then grow",
+    body: "Begin with one queue, one process or one pilot batch. You review real output and real quality data before committing to more.",
+    outcome: "A safe start backed by evidence.",
   },
   {
     id: "trained",
-    title: "Trained on your work before touching it",
-    body: "Every team member learns your product, policies and tools through structured onboarding, then works under supervision before taking on full volume.",
-    outcome: "Fewer early mistakes, a faster path to full quality.",
+    title: "Trained on your rules before your customers",
+    body: "Each person learns your product, policies and tools through structured onboarding, then works under supervision before taking full volume.",
+    outcome: "A faster path to full quality.",
+  },
+  {
+    id: "control",
+    title: "Your systems, your data",
+    body: "Our teams work inside your tools with access you grant and can revoke at any time. Records and history stay with you.",
+    outcome: "Full control stays on your side.",
+  },
+  {
+    id: "timezone",
+    title: "Work moves while you sleep",
+    body: "From Jordan (UTC+3), our day overlaps fully with Europe and the Gulf. For North American teams, work progresses overnight and is ready when your day begins.",
+    outcome: "Longer coverage and faster turnaround.",
   },
   {
     id: "access",
-    title: "Direct access to the people running your work",
-    body: "You get a named contact who knows your operation in detail and can answer quickly, with the full context of your work.",
-    outcome: "Issues raised early and resolved quickly.",
+    title: "A direct line to the person in charge",
+    body: "You get a named lead who knows your operation in detail and answers with full context.",
+    outcome: "Issues raised early and closed quickly.",
   },
   {
     id: "honest",
-    title: "Straight answers about fit",
-    body: "If a process isn't ready to hand over, or a language is one we can't staff well, we tell you before you sign — not after. We only commit to what we can deliver.",
+    title: "A straight answer on fit",
+    body: "If a process is not ready to hand over, or a language is one we cannot staff well, we tell you before you sign. We commit only to what we can deliver.",
     outcome: "Expectations that match reality.",
   },
   {
     id: "flexible",
-    title: "Capacity that moves with your business",
-    body: "Scale the team up for a launch, a backlog or a seasonal peak, and back down when volume settles — within the flexibility agreed in your engagement.",
+    title: "Scale up for the peak, down after it",
+    body: "Grow the team for a launch, a backlog or a seasonal rush, and scale back when volume settles, within the flexibility agreed in your engagement.",
     outcome: "The capacity you need, when you need it.",
   },
 ];

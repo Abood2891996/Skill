@@ -107,25 +107,30 @@ export default function HomePage() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeader
               id="why-title"
-              title="Operations designed, staffed and run with you."
-              lead="We design how the work runs, build the team around it and stay accountable for quality and reporting."
+              title="Experience you can see in the work."
+              lead="Our leads have run this work before. They set the standard, hold the team to it and show you the proof."
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/why-jodesx">All the reasons to choose JoDesx</ButtonLink>
             </div>
           </div>
-          <ul className="grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line">
-            {coreReasons.map((r) => (
-              <li key={r.id} className="spotlight reveal bg-surface-raised p-7 sm:p-8">
-                <h3 className="type-title">{r.title}</h3>
-                <p className="mt-3 text-fg-muted">{r.body}</p>
-                <p className="mt-5 flex items-center gap-2.5 text-sm font-semibold text-accent-text">
-                  <span aria-hidden="true" className="size-2 flex-none bg-violet-600" />
-                  {r.outcome}
-                </p>
+          <ol className="border-t border-fg/15">
+            {coreReasons.map((r, i) => (
+              <li key={r.id} className="reveal grid gap-x-8 gap-y-3 border-b border-fg/15 py-9 sm:grid-cols-[4.5rem_1fr]">
+                <span aria-hidden="true" className="type-display-md text-5xl leading-none text-accent-text tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="type-display-md text-[1.6rem] sm:text-[1.9rem]">{r.title}</h3>
+                  <p className="mt-3 max-w-xl text-fg-muted">{r.body}</p>
+                  <p className="mt-5 text-sm font-semibold uppercase tracking-[0.08em] text-fg">
+                    <span className="sr-only">What this means for you: </span>
+                    {r.outcome}
+                  </p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </Section>
 

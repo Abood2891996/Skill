@@ -12,7 +12,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Why JoDesx",
   description:
-    "Why businesses choose JoDesx: written scope, a contained start, inspectable quality, your data kept in your systems, and remote or on-site teams in Jordan.",
+    "Why businesses choose JoDesx: experienced specialists, a rising quality standard, native Arabic and professional English, and evidence you can check.",
   path: "/why-jodesx",
 });
 
@@ -35,8 +35,8 @@ export default function WhyPage() {
       <Section surface="light" labelledBy="core-title">
         <SectionHeader
           id="core-title"
-          title="Four reasons to hand your operations to JoDesx"
-          lead="These are the differences you feel in the first month — in your inbox, in your calendar and in your results."
+          title="Four reasons teams hand their operations to JoDesx"
+          lead="The difference shows in your results, your inbox and the time you get back."
           size="md"
         />
         <ol className="mt-12 grid gap-5 md:grid-cols-2">
@@ -59,7 +59,7 @@ export default function WhyPage() {
 
       {/* More reasons */}
       <Section surface="paper" labelledBy="more-title">
-        <SectionHeader id="more-title" title="And six more that matter every day" size="md" />
+        <SectionHeader id="more-title" title="And more that matter every day" size="md" />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {moreReasons.map((r) => (
             <li key={r.id} className="flex flex-col bg-surface-raised p-7">

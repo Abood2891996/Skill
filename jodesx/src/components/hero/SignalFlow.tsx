@@ -5,32 +5,30 @@ import { SignalField } from "@/components/hero/SignalField";
 
 const LANES = ["Content", "Inquiries", "Calls", "Tasks", "Data"];
 const CYAN = "53, 214, 232";
-const VIOLET = "162, 155, 255";
-const GREY = "180, 191, 208";
-const ORIGINS = 10; // incoming streams, two per lane
-const PER_PATH = 3; // packets travelling on each path
-const SPEED = 1.35; // px per frame at 60 fps
-const TRAIL = 56; // px
+const GREY = "150, 163, 184";
+const AMBER = "245, 177, 76";
+const SPEED = 0.9; // px per frame at 60 fps
+const GAP = 56; // px between finished items on a lane
 
-type Pt = { x: number; y: number };
-interface Path {
-  pts: Pt[];
-  len: number[]; // cumulative length at each point
-  total: number;
+type Item = {
   lane: number;
-  gate1: number; // distance where the Review gate is crossed
-  gate2: number;
-}
-interface Packet {
-  path: number;
-  d: number; // distance travelled
-}
+  x: number;
+  // the "as received" disorder, fades to zero at the station entrance
+  dy: number;
+  rot: number;
+  size: number;
+  phase: number;
+  flawed: boolean;
+};
+
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const ease = (t: number) => t * t * (3 - 2 * t);
 
 /**
- * Hero visual: streams of work enter from the left, pass the Review and
- * Quality gates, take on a lane's colour and converge on "Reported".
- * Precomputed paths, constant-speed packets with soft trails; paused
- * off-screen and in hidden tabs; reduced motion gets the static diagram.
+ * Hero visual: work arrives uneven (scattered, tilted, some flagged),
+ * passes through the JoDesx station (review, then verify) and leaves as
+ * aligned, evenly spaced, checked items. Paused off-screen and in hidden
+ * tabs; reduced motion gets the static diagram.
  */
 export function SignalFlow() {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -51,188 +49,226 @@ export function SignalFlow() {
     if (!box || !canvas || !ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let w = 0, h = 0;
-    let paths: Path[] = [];
-    let packets: Packet[] = [];
-    let font = "500 12px system-ui, sans-serif";
-    const gateEnergy = [0, 0];
-    const ripples: number[] = [];
+    let w = 0, h = 0, small = false;
+    let fontFamily = "system-ui, sans-serif";
+    let items: Item[] = [];
+    const arrivals = LANES.map(() => 0); // pulse on each lane's delivery mark
+    const flashes: { x: number; y: number; t: number }[] = [];
+    let scan = 0;
     let running = true, visible = true, frame = 0;
 
-    const g1 = () => w * 0.34;
-    const g2 = () => w * 0.56;
-    const laneY = (i: number) => h * (0.16 + (0.68 * i) / (LANES.length - 1));
-    const node = () => ({ x: w * 0.9, y: h * 0.5 });
+    // geometry
+    const top = () => h * 0.13;
+    const bottom = () => h * 0.8;
+    const laneY = (i: number) => top() + ((bottom() - top()) * (i + 0.5)) / LANES.length;
+    const sIn = () => w * 0.35; // station entrance
+    const sOut = () => w * 0.62; // station exit
+    const review = () => sIn() + (sOut() - sIn()) * 0.33;
+    const verify = () => sIn() + (sOut() - sIn()) * 0.7;
+    const end = () => w - 14;
 
-    const cubic = (a: Pt, b: Pt, c: Pt, d: Pt, n: number): Pt[] =>
-      Array.from({ length: n + 1 }, (_, k) => {
-        const t = k / n, u = 1 - t;
-        return {
-          x: u * u * u * a.x + 3 * u * u * t * b.x + 3 * u * t * t * c.x + t * t * t * d.x,
-          y: u * u * u * a.y + 3 * u * u * t * b.y + 3 * u * t * t * c.y + t * t * t * d.y,
-        };
-      });
+    const spawn = (lane: number, x: number): Item => ({
+      lane,
+      x,
+      dy: rand(-1, 1) * (bottom() - top()) * 0.22,
+      rot: rand(-0.7, 0.7),
+      size: rand(5, 12),
+      phase: rand(0, Math.PI * 2),
+      flawed: Math.random() < 0.3,
+    });
 
     const build = () => {
-      const n = node();
-      paths = Array.from({ length: ORIGINS }, (_, k) => {
-        const lane = Math.min(LANES.length - 1, Math.floor(k / 2));
-        const ly = laneY(lane);
-        const oy = h * (0.04 + (0.92 * k) / (ORIGINS - 1));
-        const inStart = { x: 0, y: oy }, inEnd = { x: g1() - 18, y: ly };
-        const incoming = cubic(inStart, { x: w * 0.16, y: oy }, { x: w * 0.2, y: ly }, inEnd, 40);
-        const straight: Pt[] = [{ x: w * 0.72, y: ly }];
-        const merge = cubic({ x: w * 0.72, y: ly }, { x: w * 0.82, y: ly }, { x: w * 0.8, y: n.y }, n, 30);
-        const pts = [...incoming, ...straight, ...merge.slice(1)];
-        const len = [0];
-        for (let i = 1; i < pts.length; i++) {
-          const p = pts[i]!, q = pts[i - 1]!;
-          len.push(len[i - 1]! + Math.hypot(p.x - q.x, p.y - q.y));
-        }
-        // The straight run starts where the incoming curve ends (x = g1 - 18), so a gate's distance is linear from there.
-        const runStart = len[incoming.length - 1]!;
-        const at = (x: number) => runStart + (x - inEnd.x);
-        return { pts, len, total: len[len.length - 1]!, lane, gate1: at(g1()), gate2: at(g2()) };
+      items = [];
+      LANES.forEach((_, lane) => {
+        const offset = (lane * GAP) / LANES.length + rand(0, 10);
+        for (let x = end() - offset; x > -GAP; x -= GAP) items.push(spawn(lane, x));
       });
-      packets = paths.flatMap((p, i) =>
-        Array.from({ length: PER_PATH }, (_, j) => ({ path: i, d: ((j + (i % 2) * 0.5) / PER_PATH) * p.total })),
-      );
     };
 
     const layout = () => {
       const r = box.getBoundingClientRect();
       w = r.width;
       h = r.height;
+      small = w < 440;
       canvas.style.display = "block";
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      font = `500 ${w < 420 ? 11 : 12}px ${getComputedStyle(document.body).fontFamily}`;
+      fontFamily = getComputedStyle(document.body).fontFamily;
       build();
     };
 
-    const pointAt = (p: Path, d: number): Pt => {
-      let lo = 0, hi = p.len.length - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if ((p.len[mid] ?? 0) < d) lo = mid + 1;
-        else hi = mid;
-      }
-      const i = Math.max(1, lo);
-      const a = p.pts[i - 1]!, b = p.pts[i]!;
-      const la = p.len[i - 1]!, lb = p.len[i]!;
-      const t = lb > la ? (d - la) / (lb - la) : 0;
-      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+    const label = (text: string, x: number, y: number, align: CanvasTextAlign, alpha = 0.62, size = small ? 10 : 11) => {
+      ctx.font = `600 ${size}px ${fontFamily}`;
+      ctx.textAlign = align;
+      ctx.fillStyle = `rgba(${GREY},${alpha})`;
+      ctx.fillText(text, x, y);
     };
 
-    const drawScene = () => {
+    const drawFrame = () => {
       ctx.clearRect(0, 0, w, h);
-      // paths
+      const t0 = top() - 18, b0 = bottom() + 18;
+
+      // finished lanes (hairlines from the station to the delivery mark)
       ctx.lineWidth = 1;
-      for (const p of paths) {
+      LANES.forEach((name, i) => {
+        const y = Math.round(laneY(i)) + 0.5;
+        ctx.strokeStyle = "rgba(244,247,251,0.08)";
         ctx.beginPath();
-        p.pts.forEach((pt, i) => {
-          if (i) ctx.lineTo(pt.x, pt.y);
-          else ctx.moveTo(pt.x, pt.y);
-        });
-        ctx.strokeStyle = "rgba(244,247,251,0.07)";
+        ctx.moveTo(sIn(), y);
+        ctx.lineTo(end(), y);
+        ctx.stroke();
+        // delivery mark
+        const a = arrivals[i] ?? 0;
+        ctx.strokeStyle = `rgba(${CYAN},${0.35 + a * 0.65})`;
+        ctx.beginPath();
+        ctx.moveTo(end(), y - 7);
+        ctx.lineTo(end(), y + 7);
+        ctx.stroke();
+        if (!small || i % 2 === 0) label(name, sOut() + 10, y - 9, "left", 0.55);
+      });
+
+      // station body
+      ctx.fillStyle = "rgba(20,31,49,0.72)";
+      ctx.strokeStyle = "rgba(244,247,251,0.14)";
+      ctx.beginPath();
+      ctx.roundRect(sIn(), t0, sOut() - sIn(), b0 - t0, 10);
+      ctx.fill();
+      ctx.stroke();
+      // scan line sweeping the station
+      const sy = t0 + ((b0 - t0) * (0.5 + 0.5 * Math.sin(scan)));
+      const g = ctx.createLinearGradient(0, sy - 18, 0, sy + 18);
+      g.addColorStop(0, `rgba(${CYAN},0)`);
+      g.addColorStop(0.5, `rgba(${CYAN},0.10)`);
+      g.addColorStop(1, `rgba(${CYAN},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(sIn() + 1, Math.max(t0, sy - 18), sOut() - sIn() - 2, 36);
+      // checkpoints
+      [review(), verify()].forEach((x, i) => {
+        ctx.setLineDash([2, 4]);
+        ctx.strokeStyle = `rgba(${CYAN},0.32)`;
+        ctx.beginPath();
+        ctx.moveTo(Math.round(x) + 0.5, t0 + 8);
+        ctx.lineTo(Math.round(x) + 0.5, b0 - 8);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        if (!small) label(i ? "Verify" : "Review", x, t0 - 8, "center", 0.75);
+      });
+      if (small) label("Review · Verify", (sIn() + sOut()) / 2, t0 - 8, "center", 0.75);
+      // station name
+      ctx.font = `700 ${small ? 10 : 11}px ${fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = `rgba(${CYAN},0.9)`;
+      ctx.fillText("JoDesx", (sIn() + sOut()) / 2, b0 + 16);
+
+      // ruler: as received | handled | as delivered
+      const ry = h - (small ? 22 : 26);
+      ctx.strokeStyle = "rgba(244,247,251,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(0, ry + 0.5);
+      ctx.lineTo(w, ry + 0.5);
+      ctx.stroke();
+      for (const x of [0.5, sIn(), sOut(), w - 0.5]) {
+        ctx.beginPath();
+        ctx.moveTo(Math.round(x) + 0.5, ry - 5);
+        ctx.lineTo(Math.round(x) + 0.5, ry + 5);
         ctx.stroke();
       }
-      // gates
-      const top = laneY(0) - 24, gh = laneY(LANES.length - 1) - laneY(0) + 48;
-      [g1(), g2()].forEach((x, i) => {
-        const e = gateEnergy[i] ?? 0;
-        ctx.fillStyle = `rgba(23,36,56,${0.55 + e * 0.2})`;
-        ctx.strokeStyle = `rgba(${CYAN},${0.16 + e * 0.5})`;
+      for (let x = 0; x < w; x += 16) {
         ctx.beginPath();
-        ctx.roundRect(x - 9, top, 18, gh, 9);
-        ctx.fill();
+        ctx.moveTo(x + 0.5, ry);
+        ctx.lineTo(x + 0.5, ry + 2.5);
         ctx.stroke();
-        ctx.fillStyle = "rgba(180,191,208,0.8)";
-        ctx.font = font;
-        ctx.textAlign = "center";
-        ctx.fillText(i ? "Quality" : "Review", x, top - 10);
-      });
-      // lane labels
-      ctx.textAlign = "left";
-      ctx.fillStyle = "rgba(180,191,208,0.7)";
-      LANES.forEach((l, i) => ctx.fillText(l, g1() + 16, laneY(i) - 8));
+      }
+      const ly = ry + (small ? 16 : 18);
+      label("As received", sIn() / 2, ly, "center", 0.6);
+      label(small ? "Handled" : "Handled by JoDesx", (sIn() + sOut()) / 2, ly, "center", 0.85);
+      label("As delivered", (sOut() + w) / 2, ly, "center", 0.6);
     };
 
-    const drawNode = () => {
-      const n = node();
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = (ripples[i] ?? 0) + 0.9;
-        ripples[i] = r;
-        if (r > 44) ripples.splice(i, 1);
-        else {
-          ctx.strokeStyle = `rgba(${CYAN},${(1 - r / 44) * 0.45})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(n.x - r / 2, n.y - r / 2, r, r, 4);
-          ctx.stroke();
+    const drawItem = (it: Item) => {
+      const baseY = laneY(it.lane);
+      if (it.x < sIn()) {
+        // as received: disorder fades out as the item reaches the station
+        const k = 1 - ease(Math.min(1, Math.max(0, it.x / sIn())));
+        const wobble = Math.sin(it.phase + it.x * 0.03) * 6 * k;
+        const y = baseY + it.dy * k + wobble;
+        const s = 8 + (it.size - 8) * k;
+        ctx.save();
+        ctx.translate(it.x, y);
+        ctx.rotate(it.rot * k);
+        ctx.strokeStyle = `rgba(${GREY},${0.35 + 0.3 * (1 - k)})`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-s / 2, -s / 2, s, s);
+        if (it.flawed) {
+          ctx.fillStyle = `rgba(${AMBER},0.85)`;
+          ctx.fillRect(s / 2 - 3, -s / 2 - 1, 4, 4);
         }
+        ctx.restore();
+        return;
       }
-      const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 52);
-      glow.addColorStop(0, `rgba(${CYAN},0.28)`);
-      glow.addColorStop(1, `rgba(${CYAN},0)`);
-      ctx.fillStyle = glow;
-      ctx.fillRect(n.x - 56, n.y - 56, 112, 112);
-      ctx.fillStyle = "#7FE6F1";
+      const y = baseY;
+      if (it.x < review()) {
+        ctx.strokeStyle = `rgba(${GREY},0.7)`;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(it.x - 4, y - 4, 8, 8);
+        if (it.flawed) {
+          ctx.fillStyle = `rgba(${AMBER},0.9)`;
+          ctx.fillRect(it.x + 1, y - 5, 4, 4);
+        }
+        return;
+      }
+      // reviewed: filled; verified: filled with a check
+      const verified = it.x >= verify();
+      ctx.fillStyle = verified ? `rgba(${CYAN},1)` : `rgba(${CYAN},0.55)`;
       ctx.beginPath();
-      ctx.roundRect(n.x - 9, n.y - 9, 18, 18, 4);
+      ctx.roundRect(it.x - 4.5, y - 4.5, 9, 9, 2);
       ctx.fill();
-      ctx.font = font;
-      ctx.textAlign = "center";
-      const ly = n.y + 34, lw = ctx.measureText("Reported").width + 14;
-      ctx.fillStyle = "rgba(11,18,32,0.9)";
-      ctx.beginPath();
-      ctx.roundRect(n.x - lw / 2, ly - 14, lw, 20, 6);
-      ctx.fill();
-      ctx.fillStyle = "rgba(162,155,255,0.95)";
-      ctx.fillText("Reported", n.x, ly);
+      if (verified) {
+        ctx.strokeStyle = "rgba(8,14,26,0.95)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(it.x - 2.2, y + 0.2);
+        ctx.lineTo(it.x - 0.5, y + 1.9);
+        ctx.lineTo(it.x + 2.4, y - 1.8);
+        ctx.stroke();
+      }
     };
 
     const step = (dt: number) => {
-      gateEnergy[0] = (gateEnergy[0] ?? 0) * 0.92;
-      gateEnergy[1] = (gateEnergy[1] ?? 0) * 0.92;
-      drawScene();
-      ctx.lineCap = "round";
-      for (const k of packets) {
-        const p = paths[k.path]!;
-        const before = k.d;
-        k.d += SPEED * dt;
-        if (before < p.gate1 && k.d >= p.gate1) gateEnergy[0] = Math.min(1, (gateEnergy[0] ?? 0) + 0.25);
-        if (before < p.gate2 && k.d >= p.gate2) gateEnergy[1] = Math.min(1, (gateEnergy[1] ?? 0) + 0.25);
-        if (k.d >= p.total) {
-          k.d -= p.total;
-          if (ripples.length < 4) ripples.push(18);
+      scan += 0.012 * dt;
+      for (let i = 0; i < arrivals.length; i++) arrivals[i] = (arrivals[i] ?? 0) * 0.93;
+      drawFrame();
+      for (const it of items) {
+        const before = it.x;
+        it.x += SPEED * dt;
+        if (it.flawed && before < review() && it.x >= review()) {
+          flashes.push({ x: it.x, y: laneY(it.lane), t: 1 });
+          it.flawed = false;
         }
-        const structured = k.d > p.gate1;
-        const col = structured ? (p.lane % 2 ? VIOLET : CYAN) : GREY;
-        const head = pointAt(p, k.d);
-        const tail = pointAt(p, Math.max(0, k.d - TRAIL));
-        const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        grad.addColorStop(0, `rgba(${col},0)`);
-        grad.addColorStop(1, `rgba(${col},${structured ? 0.9 : 0.45})`);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = structured ? 2 : 1.5;
-        ctx.beginPath();
-        const steps = 6;
-        for (let s = 0; s <= steps; s++) {
-          const pt = pointAt(p, Math.max(0, k.d - TRAIL + (TRAIL * s) / steps));
-          if (s) ctx.lineTo(pt.x, pt.y);
-          else ctx.moveTo(pt.x, pt.y);
+        if (it.x >= end()) {
+          arrivals[it.lane] = 1;
+          Object.assign(it, spawn(it.lane, it.x - Math.ceil((end() + GAP) / GAP) * GAP));
         }
-        ctx.stroke();
-        ctx.fillStyle = `rgba(${col},${structured ? 1 : 0.6})`;
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, structured ? 2.4 : 1.8, 0, Math.PI * 2);
-        ctx.fill();
+        drawItem(it);
       }
-      drawNode();
+      // a flagged item is corrected at Review: brief amber ring
+      for (let i = flashes.length - 1; i >= 0; i--) {
+        const f = flashes[i]!;
+        f.t -= 0.035 * dt;
+        if (f.t <= 0) {
+          flashes.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(${AMBER},${f.t * 0.8})`;
+        ctx.lineWidth = 1;
+        const r = 7 + (1 - f.t) * 9;
+        ctx.beginPath();
+        ctx.roundRect(f.x - r, f.y - r, r * 2, r * 2, 3);
+        ctx.stroke();
+      }
     };
 
     let last = performance.now();
