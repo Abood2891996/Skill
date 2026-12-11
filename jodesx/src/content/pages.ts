@@ -8,7 +8,7 @@ export const home = {
     title: "Operations, structured around your business.",
     /** The hero headline before its rotating last word. */
     titleLead: "Operations, structured around your",
-    lead: "JoDesx builds and runs operational teams for call center, customer support, content moderation, back-office and AI data operations — in Arabic and English, remote or on-site at our offices in Jordan.",
+    lead: "Arabic and English teams that run your operations, from Jordan.",
     primaryCta: "Start an inquiry",
     secondaryCta: "See how we work",
   },

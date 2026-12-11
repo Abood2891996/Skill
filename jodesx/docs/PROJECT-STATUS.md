@@ -68,6 +68,12 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 - Lesson: when connecting a mail provider, choose manual setup and add only mail records (MX, SPF, DKIM, verification) — never `A`/`CNAME` website records.
 - Still to confirm: privacy@ and dmarc@ aliases exist in Zoho (privacy@ is published in the privacy policy; dmarc@ receives DMARC reports).
 
+## Hero refresh (11 Dec 2026)
+- Hero lead shortened to: "Arabic and English teams that run your operations, from Jordan."
+- Rotating word changes every 1.7 s (was 2.6 s).
+- Flow graphic redesigned: five service lanes pass a Review gate and a Quality gate, then merge into one "Reported" node. Calm, constant speed; no particles behind the text. Reduced motion shows a still version.
+- Checked: `npm run check` passes, layout shift 0, about 60 fps.
+
 ## Skills installed and run (11 Dec 2026)
 
 Installed in `.claude/skills/` (MIT, reviewed before install): Hallmark, Impeccable (telemetry turned off), Ponytail (6 skills), Matt Pocock's skills (30; his `code-review` skipped to avoid clashing with the built-in one). Everything Claude Code was **not** installed (1,089 skills, ~1,400 scripts and auto-run hooks: too large to review). Results: Hallmark sloplint clean on key pages; Impeccable flagged gradient text (fixed: solid cyan) and the grid background (kept: brand); Ponytail removed an unused font package and added a test for the `/ksa` redirect rules; Matt Pocock's architecture pass merged duplicated request guards into `src/lib/http/request.ts`; security audit (repo `security-audit` skill, guidance mode): 0 npm vulnerabilities, headers intact, no secrets, upload limits hold, no confirmed findings.

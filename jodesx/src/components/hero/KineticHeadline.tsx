@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 /** The words that rotate after "Operations, structured around your". The first is the static, server-rendered one. */
 const WORDS = ["business.", "support.", "calls.", "data.", "back office.", "moderation."] as const;
-const INTERVAL_MS = 2600;
+const INTERVAL_MS = 1700;
 
 /**
  * Hero headline whose last word cycles through the areas JoDesx runs.
@@ -22,7 +22,7 @@ export function KineticHeadline({ id, lead }: { id: string; lead: string }) {
       timer = window.setInterval(() => setIndex((i) => (i + 1) % WORDS.length), INTERVAL_MS);
     };
     const onVisibility = () => (document.hidden ? window.clearInterval(timer) : start());
-    const delay = window.setTimeout(start, 1200);
+    const delay = window.setTimeout(start, 900);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
       window.clearTimeout(delay);
