@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 16 November 2026.
+Last updated: 15 December 2026.
 
 ## Phases
 
