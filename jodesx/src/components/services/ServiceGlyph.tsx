@@ -58,6 +58,16 @@ const GLYPHS: Record<ServiceSlug, ReactNode> = {
       <rect className="glyph-unit" x="38" y="21" width="6" height="6" fill={unit} />
     </>
   ),
+  // Many leads enter a funnel; one qualified line leaves it as a closed deal.
+  sales: (
+    <>
+      <path d="M4 9H15M4 19H15M4 29H15M4 39H15" stroke={lane} strokeWidth="1.5" />
+      <path d="M15.75 5.75L32.25 19.25V28.75L15.75 42.25Z" stroke={accent} strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M32 24H44" stroke={accent} strokeWidth="1.5" />
+      <rect x="21" y="21" width="5" height="6" fill={lane} opacity="0.5" />
+      <rect className="glyph-unit" x="38" y="21" width="6" height="6" fill={unit} />
+    </>
+  ),
   // Stacked records pass a verification column.
   "back-office": (
     <>

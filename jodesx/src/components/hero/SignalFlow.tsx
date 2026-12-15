@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SignalField } from "@/components/hero/SignalField";
 
-const LANES = ["Content", "Inquiries", "Calls", "Tasks", "Data"];
+const LANES = ["Leads", "Content", "Inquiries", "Calls", "Tasks", "Data"];
 const CYAN = "53, 214, 232";
 const GREY = "150, 163, 184";
 const AMBER = "245, 177, 76";

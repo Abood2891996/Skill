@@ -114,16 +114,16 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
                   onClick={() => selectService(s.slug)}
                   onKeyDown={(e) => onTabKey(e, i)}
                   className={cn(
-                    "group relative flex flex-1 snap-start items-center gap-3 whitespace-nowrap px-5 py-5 text-left transition-colors md:px-6",
+                    "group relative flex flex-1 snap-start items-center gap-2.5 whitespace-nowrap px-4 py-5 text-left transition-colors xl:px-5",
                     selected ? "text-fg" : "text-fg-subtle hover:text-fg-muted",
                   )}
                 >
-                  <ServiceGlyph slug={s.slug} size={28} className={cn("flex-none transition-opacity", selected ? "opacity-100" : "opacity-50")} />
-                  <span className="text-[0.95rem] font-semibold">{s.name}</span>
+                  <ServiceGlyph slug={s.slug} size={24} className={cn("flex-none transition-opacity", selected ? "opacity-100" : "opacity-50")} />
+                  <span className="text-[0.92rem] font-semibold">{s.name}</span>
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-5 bottom-0 h-0.5 origin-left bg-cyan-400 transition-transform duration-500 ease-signal md:inset-x-6",
+                      "absolute inset-x-4 bottom-0 h-0.5 origin-left bg-cyan-400 transition-transform duration-500 ease-signal xl:inset-x-5",
                       selected ? "scale-x-100" : "scale-x-0",
                     )}
                   />

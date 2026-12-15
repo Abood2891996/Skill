@@ -9,7 +9,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Contact — Start an Inquiry",
   description:
-    "Tell JoDesx about the operational work you want handled: call center, customer support, moderation, back-office or AI data. A person reads every inquiry.",
+    "Tell JoDesx about the work you want handled: sales, call center, support, moderation, back-office or AI data. A person reads every inquiry.",
   path: "/contact",
 });
 

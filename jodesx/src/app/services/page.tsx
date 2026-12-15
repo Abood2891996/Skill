@@ -13,7 +13,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "Outsourced Operations Services",
   description:
-    "Five outsourced operations services from Jordan: call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
+    "Six outsourced services from Jordan: sales, call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
   path: "/services",
 });
 
@@ -27,8 +27,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumbs={crumbs}
-        title="Five services. The same operating discipline."
-        lead="Each JoDesx service covers a different kind of operational work. All of them run on written scope, documented procedures, quality review and regular reporting."
+        title="Six services. The same operating discipline."
+        lead="Each JoDesx service covers a different kind of work. All of them run on written scope, documented procedures, quality review and regular reporting."
       />
 
       <Section surface="light" labelledBy="overview-title">
@@ -47,14 +47,14 @@ export default function ServicesPage() {
         />
 
         {/* Table for wider screens */}
-        <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-lg)] border border-line lg:block">
-          <table className="w-full border-collapse text-left">
+        <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-lg)] border border-line xl:block">
+          <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">Comparison of JoDesx services</caption>
             <thead>
               <tr className="bg-navy-900 text-soft-white">
-                <td className="w-[16%] p-5" />
+                <td className="w-[13%] p-5" />
                 {services.map((s) => (
-                  <th key={s.slug} scope="col" className="p-5 align-bottom">
+                  <th key={s.slug} scope="col" className="px-4 py-5 align-top">
                     <span className="surface-dark block bg-transparent">
                       <ServiceGlyph slug={s.slug} size={32} />
                     </span>
@@ -72,7 +72,7 @@ export default function ServicesPage() {
                     {row.label}
                   </th>
                   {services.map((s) => (
-                    <td key={s.slug} className="p-5 align-top text-fg-muted">
+                    <td key={s.slug} className="px-4 py-5 align-top text-[0.95rem] leading-relaxed text-fg-muted">
                       {row.values[s.slug]}
                     </td>
                   ))}
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         </div>
 
         {/* Stacked comparison for small screens */}
-        <div className="mt-10 grid gap-4 lg:hidden">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:hidden">
           {services.map((s) => (
             <article key={s.slug} className="panel p-6">
               <div className="flex items-center gap-3">

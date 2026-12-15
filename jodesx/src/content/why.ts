@@ -22,7 +22,7 @@ export const coreReasons: Reason[] = [
   {
     id: "practitioners",
     title: "Run by people who have done the work",
-    body: "Every team is led by practitioners who have worked call floors, support queues, moderation policy, back-office processing and data projects themselves. They spot problems early because they have solved them before.",
+    body: "Every team is led by practitioners who have worked sales floors, call centers, support queues, moderation policy, back-office processing and data projects themselves. They spot problems early because they have solved them before.",
     outcome: "Sound judgment from the first day.",
   },
   {

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 /** The words that rotate after "Operations, structured around your". The first is the static, server-rendered one. */
-const WORDS = ["business.", "support.", "calls.", "data.", "back office.", "moderation."] as const;
+const WORDS = ["business.", "sales.", "support.", "calls.", "data.", "back office.", "moderation."] as const;
 const INTERVAL_MS = 1700;
 
 /**
