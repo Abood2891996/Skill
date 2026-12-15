@@ -325,15 +325,15 @@ const callCenter: Service = {
   name: "Call Center",
   href: "/services/call-center",
   tagline: "Every call answered, every conversation handled with care.",
-  summary: "Inbound and outbound call teams in Arabic and English — customer care, technical support, follow-ups and sales.",
+  summary: "Inbound and outbound call teams in Arabic and English — customer care, technical support, telesales, lead qualification and appointment setting.",
   meta: {
     title: "Call Center Outsourcing in Jordan",
     description:
-      "Outsourced call center services from Jordan: inbound care, technical support, outbound follow-ups and telesales in Arabic and English, to your standards.",
+      "Outsourced call center and sales teams from Jordan: inbound care, technical support, telesales, lead qualification and appointment setting in Arabic and English.",
   },
   hero: {
     title: "Call center teams that sound like part of your company.",
-    lead: "JoDesx runs inbound and outbound call teams in Arabic and English — answering your customers, supporting your users and reaching out on your behalf, with scripts, quality reviews and reporting agreed with you.",
+    lead: "JoDesx runs inbound and outbound call teams in Arabic and English — answering your customers, supporting your users and selling on your behalf, with scripts, quality reviews and reporting agreed with you.",
   },
   problems: [
     "Calls go unanswered or wait too long in the queue.",
@@ -356,8 +356,8 @@ const callCenter: Service = {
       body: "Follow-ups, appointment confirmations, satisfaction surveys and retention calls, made on schedule and logged in your systems.",
     },
     {
-      title: "Outbound sales and lead generation",
-      body: "Telesales and lead qualification to your scripts and targets, respecting calling hours, consent and do-not-call requirements.",
+      title: "Sales, lead qualification and appointment setting",
+      body: "Outbound campaigns and telesales to your scripts and targets, every lead screened against your criteria, and qualified meetings booked into your sales calendar. Calling hours, consent and do-not-call rules are agreed for each target country.",
     },
     {
       title: "Overflow and after-hours coverage",
@@ -370,7 +370,7 @@ const callCenter: Service = {
   ],
   channels: {
     title: "Call types",
-    items: ["Inbound support lines", "Technical support", "Outbound follow-ups", "Surveys", "Telesales", "Callbacks and voicemail"],
+    items: ["Inbound support lines", "Technical support", "Outbound follow-ups", "Telesales", "Lead qualification", "Appointment setting", "Surveys", "Callbacks and voicemail"],
   },
   workflowIntro: "Every call follows a defined path — from the moment it rings to the note that closes it.",
   workflow: [

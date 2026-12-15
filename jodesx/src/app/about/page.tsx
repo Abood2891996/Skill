@@ -98,9 +98,9 @@ export default function AboutPage() {
 function TimeZoneBand() {
   // Hours expressed in Jordan local time (UTC+3), standard working day 09:00–18:00.
   const rows = [
-    { label: "Jordan (UTC+3)", from: 9, to: 18, tone: "bg-cyan-400" },
+    { label: "Jordan, Saudi Arabia, Kuwait and Qatar (UTC+3)", from: 9, to: 18, tone: "bg-cyan-400" },
     { label: "Central Europe (UTC+1)", from: 11, to: 20, tone: "bg-mist-300" },
-    { label: "Gulf (UTC+4)", from: 8, to: 17, tone: "bg-mist-300" },
+    { label: "UAE (UTC+4)", from: 8, to: 17, tone: "bg-mist-300" },
     { label: "US Eastern (UTC−5)", from: 17, to: 26, tone: "bg-mist-300" },
   ];
   const start = 6;

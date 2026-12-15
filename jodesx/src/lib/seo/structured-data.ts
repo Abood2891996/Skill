@@ -14,7 +14,18 @@ export function organizationJsonLd(): JsonLd {
     description: site.description,
     address: { "@type": "PostalAddress", addressCountry: "JO" },
     sameAs: Object.values(site.social),
-    ...(site.contactEmail ? { email: site.contactEmail } : {}),
+    ...(site.contactEmail
+      ? {
+          email: site.contactEmail,
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            email: site.contactEmail,
+            url: absoluteUrl("/contact"),
+            availableLanguage: ["English", "Arabic"],
+          },
+        }
+      : {}),
   };
 }
 

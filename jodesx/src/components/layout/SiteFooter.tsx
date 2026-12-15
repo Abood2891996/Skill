@@ -15,7 +15,7 @@ export function SiteFooter() {
               <Logo height={28} decorative />
             </Link>
             <p className="mt-6 text-fg-muted">
-              Call center, customer support, content moderation, back-office and AI data teams — Arabic and English, remote or on-site in Jordan.
+              Call center and sales, customer support, content moderation, back-office and AI data teams — Arabic and English, remote or on-site in Jordan.
             </p>
             <a
               href={site.social.linkedin}
@@ -62,7 +62,16 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} JoDesx. All rights reserved.</p>
+          <div className="grid gap-1">
+            <p>© {year} JoDesx. All rights reserved.</p>
+            <p className="max-w-2xl">
+              JoDesx is a trading name of{" "}
+              <bdi lang="ar" dir="rtl">
+                {site.legal.name}
+              </bdi>
+              , {site.legal.form}.
+            </p>
+          </div>
           <p>{site.positioning}</p>
         </div>
       </div>

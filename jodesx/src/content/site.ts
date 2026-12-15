@@ -9,8 +9,8 @@ export const site = {
   name: "JoDesx",
   url: rawUrl.replace(/\/+$/, ""),
   locale: "en",
-  /** Public business email. Empty string hides it everywhere. */
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "",
+  /** Public business email (info@jodesx.com, confirmed by the owner 15 Dec 2026). Can be overridden with NEXT_PUBLIC_CONTACT_EMAIL. */
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "info@jodesx.com",
   country: "Jordan",
   /** Registered legal entity that operates JoDesx (as provided by the owner, 17 Nov 2026). */
   legal: {

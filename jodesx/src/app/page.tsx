@@ -22,7 +22,7 @@ import { faqJsonLd } from "@/lib/seo/structured-data";
 export const metadata = createMetadata({
   title: "JoDesx — Call center and outsourced operations teams in Jordan",
   description:
-    "Jordan-based outsourcing company running call center, customer support, content moderation, back-office and AI data teams in Arabic and English.",
+    "Jordan-based outsourcing company running call center and sales, customer support, content moderation, back-office and AI data teams in Arabic and English.",
   path: "/",
   absoluteTitle: true,
 });
