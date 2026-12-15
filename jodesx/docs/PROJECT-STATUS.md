@@ -74,6 +74,7 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 - Copy moved from five to six services across home, services, contact, careers, footer, metadata, FAQ, docs, guide and LinkedIn copy.
 - Comparison table now shows from 1280px; smaller screens get two-column cards.
 - No prices, results or clients claimed. Pricing FAQ says it is set per proposal.
+- Owner confirmed (15 Dec 2026): the team is ready to sell through WhatsApp Business and LinkedIn, and telesales stays on both the Call Center and Sales pages.
 
 ## Hero refresh (11 Dec 2026)
 - Hero lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper."
