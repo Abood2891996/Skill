@@ -16,6 +16,7 @@ Operational support, intelligently connected.
 JoDesx is a call center and business operations company based in Jordan. We build and run structured teams that take on operational work for international businesses — in Arabic and English, working remotely or on-site at our offices in Jordan — so your own team can focus on the work that moves the company forward.
 
 What we run
+• Sales — lead generation, outbound prospecting, inbound lead qualification, closing and account growth, for companies of any size and any product.
 • Call Center — inbound customer care, technical support, outbound follow-ups and telesales, run to your scripts.
 • Content Moderation — review queues, policy enforcement and escalation handling, applied consistently against your guidelines.
 • Customer Support — email, chat and ticket support inside your help desk, in your tone and within your policies.
@@ -42,7 +43,7 @@ Tell us about the operation you want to hand over: www.jodesx.com
 - Industry: Outsourcing and Offshoring Consulting (or Business Consulting and Services)
 - Company type: Privately Held
 - Headquarters: Jordan
-- Specialties: Call Center Outsourcing, Inbound Call Center, Outbound Call Center, Telesales, Technical Support, Arabic Customer Support, Content Moderation, Trust and Safety Operations, Customer Support Outsourcing, Live Chat Support, Email Support, Back-Office Outsourcing, Data Entry, Data Processing, AI Data Annotation, Data Labeling, Human-in-the-Loop, Business Process Outsourcing, Remote Operations Teams, Dedicated On-site Teams
+- Specialties: Sales Outsourcing, Lead Generation, Outbound Prospecting, Appointment Setting, Inside Sales, Call Center Outsourcing, Inbound Call Center, Outbound Call Center, Telesales, Technical Support, Arabic Customer Support, Content Moderation, Trust and Safety Operations, Customer Support Outsourcing, Live Chat Support, Email Support, Back-Office Outsourcing, Data Entry, Data Processing, AI Data Annotation, Data Labeling, Human-in-the-Loop, Business Process Outsourcing, Remote Operations Teams, Dedicated On-site Teams
 
 Logo and cover image: `public/brand/linkedin/` (regenerate with `node scripts/export-linkedin.cjs`).
 
@@ -56,6 +57,7 @@ We're pleased to introduce JoDesx — operations, structured around your busines
 JoDesx is a call center and business operations company based in Jordan. We build and manage dedicated teams that handle operational work for international businesses — in Arabic and English, remotely or on-site at our offices in Jordan.
 
 Our services
+▪ Sales — lead generation, prospecting, closing and account growth
 ▪ Call Center — inbound customer care, technical support, outbound calls and telesales
 ▪ Content Moderation — review and policy enforcement aligned with your guidelines
 ▪ Customer Support — email, chat and ticket support delivered in your tone and within your policies

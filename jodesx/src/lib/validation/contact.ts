@@ -13,6 +13,7 @@ export const serviceOptions = [
   { value: "content-moderation", label: "Content Moderation" },
   { value: "customer-support", label: "Customer Support" },
   { value: "call-center", label: "Call Center" },
+  { value: "sales", label: "Sales" },
   { value: "back-office", label: "Back-Office Operations" },
   { value: "ai-data-operations", label: "AI Data Operations" },
   { value: "not-sure", label: "Not sure yet — help me decide" },

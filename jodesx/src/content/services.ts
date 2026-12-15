@@ -724,7 +724,178 @@ const aiDataOperations: Service = {
   },
 };
 
-export const services: Service[] = [contentModeration, customerSupport, callCenter, backOffice, aiDataOperations];
+const sales: Service = {
+  slug: "sales",
+  name: "Sales",
+  href: "/services/sales",
+  tagline: "A sales team that sells your product like its own.",
+  summary: "Prospecting, qualification, closing and account growth in Arabic and English, for companies of any size and any product.",
+  meta: {
+    title: "Sales Outsourcing in Jordan",
+    description:
+      "Outsourced sales teams from JoDesx: lead generation, outbound prospecting, inbound qualification, closing and account growth, in Arabic and English.",
+  },
+  hero: {
+    title: "Sales teams that open doors and close deals for you.",
+    lead: "JoDesx builds and runs sales teams for companies of every size, selling every kind of product: software, services or physical goods, B2B or B2C. We learn your offer, work your market in Arabic and English, and log every lead, conversation and deal in your CRM.",
+  },
+  problems: [
+    "Leads arrive faster than anyone follows up, and the good ones go cold.",
+    "Founders and senior people are still doing most of the selling.",
+    "Your pipeline depends on one or two people.",
+    "You want to sell into Arabic-speaking markets without building a local team first.",
+  ],
+  capabilitiesTitle: "Sales services",
+  capabilities: [
+    {
+      title: "Lead research and list building",
+      body: "Your ideal customer turned into verified prospect lists: companies, decision makers and contact details, researched and kept clean in your CRM.",
+    },
+    {
+      title: "Outbound prospecting",
+      body: "Sales development reps who open conversations by phone, email and LinkedIn, follow up with discipline and book qualified meetings for your closers.",
+    },
+    {
+      title: "Inbound lead response",
+      body: "Every inbound lead answered quickly, qualified against your criteria and routed to the right next step, so interest does not cool while it waits.",
+    },
+    {
+      title: "Closing and inside sales",
+      body: "Full-cycle sellers who present your offer, handle objections and close, within the pricing, discount and approval rules you set.",
+    },
+    {
+      title: "Account growth and renewals",
+      body: "Renewals, upgrades, cross-sell and win-back campaigns for the customers you already have, run on a schedule and tracked to revenue.",
+    },
+    {
+      title: "Market entry in Arabic and English",
+      body: "Native Arabic and professional English sellers for companies opening the Gulf, the Levant or international English-speaking markets.",
+    },
+  ],
+  channels: {
+    title: "Sales channels",
+    items: ["Phone", "Email", "LinkedIn", "WhatsApp Business", "Video calls", "Live chat"],
+  },
+  workflowIntro: "Every lead follows the same path, so you can see exactly where deals are won, lost or waiting.",
+  workflow: [
+    {
+      id: "playbook",
+      label: "Playbook",
+      summary: "Customer, offer and pitch agreed.",
+      detail:
+        "Together we define the ideal customer, the value proposition, the qualification criteria and the objections the team will hear. The team learns your product and is checked on it before the first conversation.",
+      checkpoint: "Ideal customer and pitch signed off.",
+    },
+    {
+      id: "prospect",
+      label: "Prospecting",
+      summary: "Lists built, outreach running.",
+      detail:
+        "Prospect lists are researched and verified, then worked through agreed sequences across phone, email and LinkedIn. Inbound leads join the same pipeline as soon as they arrive.",
+      checkpoint: "Every touch logged in your CRM.",
+    },
+    {
+      id: "qualify",
+      label: "Qualification",
+      summary: "Need, fit and timing confirmed.",
+      detail:
+        "Each conversation is qualified against the criteria in the playbook. Leads that are not ready are scheduled for follow-up instead of being pushed or dropped.",
+      checkpoint: "Criteria applied to every lead.",
+      branch: {
+        label: "Handover to your closers",
+        detail:
+          "Where your team closes, qualified opportunities are handed over with call notes, the buyer's needs and the agreed next step, so the first meeting starts where the last conversation ended.",
+      },
+    },
+    {
+      id: "close",
+      label: "Close",
+      summary: "Proposals, objections, signatures.",
+      detail:
+        "Where closing is in scope, the team presents, negotiates and closes within your pricing and approval rules. Anything outside those rules comes back to you before it is offered.",
+      checkpoint: "Every deal inside agreed pricing rules.",
+    },
+    {
+      id: "review",
+      label: "Pipeline review",
+      summary: "Numbers, lessons, next moves.",
+      detail:
+        "You receive pipeline reporting on an agreed schedule: activity, conversion at each stage, deal value and the real reasons deals are lost. Scripts and targeting are refined from what the numbers show.",
+      checkpoint: "Pipeline reviewed with you.",
+    },
+  ],
+  qualityTitle: "How the pipeline stays honest",
+  quality: [
+    {
+      title: "Definitions agreed in writing",
+      body: "What counts as a lead, a qualified opportunity and a booked meeting is defined before outreach starts, so the numbers mean what they say.",
+    },
+    {
+      title: "Conversations are reviewed",
+      body: "A sample of calls and messages is reviewed for accuracy, tone and how well your offer is represented. Nothing is promised that you have not approved.",
+    },
+    {
+      title: "Your CRM, your pipeline",
+      body: "All activity lives in your CRM. Contacts, notes and deal history stay with you, whatever happens to the engagement.",
+    },
+    {
+      title: "Responsible outreach",
+      body: "Consent, calling hours, opt-outs and do-not-contact lists are respected for every market the team sells into.",
+    },
+  ],
+  useCases: [
+    { title: "Startups", body: "Moving sales off the founder's desk and building a repeatable pipeline." },
+    { title: "SaaS and software", body: "Outbound prospecting, demo booking, trials and renewals." },
+    { title: "B2B services", body: "Agencies, consultancies and service firms that need steady new conversations." },
+    { title: "Consumer brands and e-commerce", body: "Inbound lead conversion, call-backs and repeat-purchase campaigns." },
+    { title: "Companies entering the region", body: "Arabic-speaking sales for the Gulf and the Levant." },
+    { title: "Established companies", body: "Extra capacity for a new product, segment or territory." },
+  ],
+  engagement: [
+    { title: "Dedicated sales team", body: "Sellers and a team lead assigned to your product, working your pipeline every day." },
+    { title: "Lead generation program", body: "A defined campaign for one segment, measured on qualified meetings and pipeline created." },
+    { title: "Market entry team", body: "An Arabic and English team that opens a new market for you and grows with it." },
+  ],
+  note: "We sell for companies of every size and across industries. If a product needs a licence or regulated advice our team cannot provide, we tell you before you sign.",
+  faqs: [
+    {
+      question: "Do you only book meetings, or close deals too?",
+      answer:
+        "Both. Some clients want qualified meetings for their own closers; others hand us the full cycle from first contact to signature. The split is agreed in the playbook before work starts.",
+    },
+    {
+      question: "Can you sell our product, whatever it is?",
+      answer:
+        "We work with companies of every size, B2B and B2C, selling software, services and physical goods. Before the first conversation, the team learns your product properly and is checked on it. If something needs a licence or regulated advice we cannot provide, we say so before you sign.",
+    },
+    {
+      question: "Which markets and languages do you sell in?",
+      answer:
+        "Arabic and English. That covers the Gulf, the Levant and international English-speaking markets. From Jordan (UTC+3), the working day overlaps fully with the Gulf and Europe.",
+    },
+    {
+      question: "Whose CRM and tools does the team use?",
+      answer:
+        "Yours. The team works inside your CRM and sales tools, so every contact, note and deal stays in your systems. If you do not have a CRM yet, we can work in one you choose.",
+    },
+    {
+      question: "How is performance measured?",
+      answer:
+        "With the numbers agreed in the playbook: activity, qualified meetings, pipeline created, conversion by stage and closed revenue where closing is in scope. You see them on the schedule we agree.",
+    },
+    {
+      question: "How is a sales engagement priced?",
+      answer:
+        "Pricing depends on team size and scope and is set out in a written proposal. Any performance-linked element is discussed during scoping and written into that proposal.",
+    },
+  ],
+  cta: {
+    title: "Tell us what you sell.",
+    body: "Share your product, your target customers and where your pipeline stalls today. We'll propose how a sales team would run it.",
+  },
+};
+
+export const services: Service[] = [contentModeration, customerSupport, callCenter, sales, backOffice, aiDataOperations];
 
 export const serviceSlugs = services.map((s) => s.slug);
 

@@ -13,7 +13,7 @@ export const home = {
     secondaryCta: "See how we work",
   },
   intro: {
-    title: "Five areas of operational work. One way of running them.",
+    title: "Six areas of work. One way of running them.",
     body: "Each service is different in content and identical in discipline: scope agreed in writing, procedures documented, quality reviewed, results reported.",
   },
   closing: {
@@ -81,6 +81,22 @@ export const challenges: Challenge[] = [
     diagnosis:
       "Follow-ups, confirmations and sales calls slip when the same team also answers inbound demand. A dedicated outbound team with clear scripts keeps them moving.",
     firstStep: "Define the call lists, scripts and targets for one contained outbound campaign.",
+  },
+  {
+    id: "leads-cold",
+    label: "Leads go cold before anyone follows up",
+    service: "sales",
+    diagnosis:
+      "Interest fades within days. When leads wait in an inbox or a spreadsheet, the problem is usually ownership, not lead quality. A team whose only job is to respond and qualify changes that.",
+    firstStep: "Agree what a qualified lead is, then route every new lead to one owner with a response standard.",
+  },
+  {
+    id: "founder-selling",
+    label: "Our founders are still doing all the selling",
+    service: "sales",
+    diagnosis:
+      "Founder-led sales works until it caps growth. What the founder knows can be written into a playbook, and a team trained on it can carry the pipeline while the founder closes the biggest deals.",
+    firstStep: "Turn the founder's best conversations into a written pitch, objection list and qualification criteria.",
   },
   {
     id: "admin-load",
@@ -230,12 +246,12 @@ export const environments: { title: string; body: string; services: ServiceSlug[
   {
     title: "E-commerce and marketplaces",
     body: "Businesses with orders, listings and customers to look after.",
-    services: ["customer-support", "call-center", "back-office", "content-moderation"],
+    services: ["customer-support", "sales", "call-center", "back-office", "content-moderation"],
   },
   {
     title: "Software and SaaS companies",
     body: "Product teams that need support and operations to scale with users.",
-    services: ["customer-support", "call-center", "back-office"],
+    services: ["sales", "customer-support", "call-center", "back-office"],
   },
   {
     title: "AI and data teams",
@@ -245,7 +261,12 @@ export const environments: { title: string; body: string; services: ServiceSlug[
   {
     title: "Service and operations businesses",
     body: "Companies whose customers call — and whose growth is limited by administrative load.",
-    services: ["call-center", "back-office", "customer-support"],
+    services: ["call-center", "sales", "back-office", "customer-support"],
+  },
+  {
+    title: "Companies entering the region",
+    body: "International businesses opening the Gulf and the Levant, and needing Arabic from day one.",
+    services: ["sales", "customer-support", "call-center"],
   },
 ];
 
@@ -277,7 +298,7 @@ export const generalFaqs: Faq[] = [
   {
     question: "What exactly does JoDesx do?",
     answer:
-      "JoDesx organizes and runs operational teams — remote or on-site at our offices in Jordan — for five kinds of work: content moderation, customer support, call center, back-office operations and AI data operations, in Arabic and English. We define the workflow with you, staff it, review quality and report on results.",
+      "JoDesx organizes and runs operational teams — remote or on-site at our offices in Jordan — for six kinds of work: sales, call center, customer support, content moderation, back-office operations and AI data operations, in Arabic and English. We define the workflow with you, staff it, review quality and report on results.",
   },
   {
     question: "Is JoDesx a staffing or recruitment agency?",
@@ -358,6 +379,7 @@ export const comparisonRows: { label: string; values: Record<ServiceSlug, string
       "content-moderation": "Review queues, reports and your content policy",
       "customer-support": "Inbound conversations and your support policies",
       "call-center": "Inbound lines, outbound lists and your call scripts",
+      sales: "Your offer, target customers and sales targets",
       "back-office": "Recurring administrative and data tasks",
       "ai-data-operations": "Datasets, a labeling schema and guidelines",
     },
@@ -368,6 +390,7 @@ export const comparisonRows: { label: string; values: Record<ServiceSlug, string
       "content-moderation": "Consistent, logged decisions and escalations",
       "customer-support": "Resolved tickets and insight into recurring issues",
       "call-center": "Answered calls, completed outreach and call outcome reports",
+      sales: "Qualified meetings, a working pipeline and closed deals",
       "back-office": "Verified records, delivered on schedule",
       "ai-data-operations": "Validated, structured data with a quality summary",
     },
@@ -378,6 +401,7 @@ export const comparisonRows: { label: string; values: Record<ServiceSlug, string
       "content-moderation": "Policy, edge cases and appeals",
       "customer-support": "Refund limits, exceptions and technical faults",
       "call-center": "Script approval, offers, refunds and escalated complaints",
+      sales: "Pricing, discounts, contract terms and key accounts",
       "back-office": "Approvals and anything outside procedure",
       "ai-data-operations": "Guideline definitions and acceptance thresholds",
     },
@@ -388,6 +412,7 @@ export const comparisonRows: { label: string; values: Record<ServiceSlug, string
       "content-moderation": "Review a sample of decisions against your policy",
       "customer-support": "Classify recent tickets by type and complexity",
       "call-center": "Map call types, volumes and peak hours together",
+      sales: "Agree the ideal customer, the pitch and what counts as qualified",
       "back-office": "Document one recurring process together",
       "ai-data-operations": "Run a calibrated pilot batch",
     },

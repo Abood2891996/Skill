@@ -78,6 +78,7 @@ const T = {
       "AI Data Operations": "عمليات بيانات الذكاء الاصطناعي",
       "Customer Support": "دعم العملاء",
       "Call Center": "مركز الاتصال",
+      Sales: "المبيعات",
       "Content Moderation": "الإشراف على المحتوى",
       "Back-Office Operations": "العمليات الإدارية",
       "Operations & Quality": "العمليات والجودة",

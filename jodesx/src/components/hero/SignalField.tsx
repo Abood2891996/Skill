@@ -3,7 +3,7 @@ import { InViewPlayer } from "@/components/motion/InViewPlayer";
 /**
  * THE JODESX SIGNAL — hero composition.
  *
- * Five operational lanes enter from the left, pass two gates (Review, Quality)
+ * Six operational lanes enter from the left, pass two gates (Review, Quality)
  * and converge into one reported output. A pulse travels each lane in turn;
  * gate indicators light as the pulse passes them. Pure SVG + CSS animation,
  * paused when off-screen, static under prefers-reduced-motion.
@@ -21,14 +21,15 @@ const GATES = [
   { x: 316, label: "Quality" },
 ] as const;
 const LANES = [
-  { y: 104, label: "Content" },
-  { y: 200, label: "Inquiries" },
-  { y: 280, label: "Calls" },
-  { y: 360, label: "Tasks" },
-  { y: 456, label: "Data" },
+  { y: 88, label: "Leads" },
+  { y: 160, label: "Content" },
+  { y: 232, label: "Inquiries" },
+  { y: 328, label: "Calls" },
+  { y: 400, label: "Tasks" },
+  { y: 472, label: "Data" },
 ] as const;
 
-const CYCLE_S = 7; // one full rotation through all five lanes
+const CYCLE_S = 7; // one full rotation through all lanes
 const TRAVEL_SHARE = 0.5; // portion of the cycle a pulse spends travelling
 const DASH = 70; // pulse length in normalised path units (path length = 1000)
 
@@ -96,7 +97,7 @@ export function SignalField() {
             x={g.x - 14}
             y={LANES[0].y - 40}
             width="28"
-            height={LANES[4].y - LANES[0].y + 80}
+            height={LANES[5].y - LANES[0].y + 80}
             rx="8"
           />
         ))}

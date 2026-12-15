@@ -68,6 +68,13 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 - Lesson: when connecting a mail provider, choose manual setup and add only mail records (MX, SPF, DKIM, verification) — never `A`/`CNAME` website records.
 - Still to confirm: privacy@ and dmarc@ aliases exist in Zoho (privacy@ is published in the privacy policy; dmarc@ receives DMARC reports).
 
+## Sales added as a sixth service (15 Dec 2026)
+- New page `/services/sales`: lead research, outbound prospecting, inbound lead response, closing, account growth and market entry, in Arabic and English, for companies of any size and any product. Workflow (Playbook → Prospecting → Qualification → Close → Pipeline review), quality rules, use cases, engagement models and six FAQs. Share image generated automatically.
+- Added everywhere services appear: header menu, mobile menu, footer, search (Ctrl K), services grid, comparison table, Operations Blueprint tab, Build your team, challenge selector (two sales problems), business environments (new: companies entering the region), contact form option, job team "Sales" (Arabic: المبيعات), hero rotating word "sales." and a "Leads" lane in the hero graphic.
+- Copy moved from five to six services across home, services, contact, careers, footer, metadata, FAQ, docs, guide and LinkedIn copy.
+- Comparison table now shows from 1280px; smaller screens get two-column cards.
+- No prices, results or clients claimed. Pricing FAQ says it is set per proposal.
+
 ## Hero refresh (11 Dec 2026)
 - Hero lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper."
 - Rotating word changes every 1.7 s.

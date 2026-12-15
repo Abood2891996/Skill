@@ -144,7 +144,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           <h2 id="related-title" className="text-sm font-semibold text-fg-muted">
             Other JoDesx services
           </h2>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link href={r.href} className="group flex items-center gap-4 rounded-[var(--radius-md)] border border-line bg-surface-raised p-4 transition-colors hover:border-line-strong">
