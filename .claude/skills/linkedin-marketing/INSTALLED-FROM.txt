@@ -1,0 +1,1 @@
+Source: https://github.com/sergebulaev/linkedin-skills (MIT), commit 5fee38c, v1.1.32. Installed without assets, evals, tests, the Codex copy and the maintainer CLAUDE.md/AGENTS.md.
