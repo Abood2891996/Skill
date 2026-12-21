@@ -47,6 +47,7 @@ table.f td.l { width: 34%; background: #F4F7FB; }
 table.f .ar, table.f .ur { font-size: 8.8pt; line-height: 1.5; }
 .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 6mm; break-inside: avoid; }
 .sign div { border-top: 1.2px solid #0B1220; padding-top: 2mm; min-height: 24mm; font-size: 8.6pt; color: #4A5970; }
+.one { grid-template-columns: 1fr !important; }
 .legal { font-family: "Noto Naskh Arabic", serif; direction: rtl; font-weight: 600; }
 `;
 
