@@ -42,24 +42,24 @@ Don't see your trade? Apply anyway and tell us what you do. The rule is real man
 
 - **USD 5 (about SAR 19) for every approved hour of video**, from work you already do
 - **No change to your job:** same place, same hours, same tasks
-- **Head strap provided:** we give you the approved mount for recording
+- **Head strap covered:** buy any head-mounted phone holder and we refund it in full against the receipt
 - **Simple to start:** we explain the app and the recording rules in one short call
 - **Clear feedback:** every rejected video comes with a reason
 - **Arabic all the way:** you don't need English
 
 ## How you record
 
-- The phone is **mounted on your head with a head strap we provide**, filming from your own point of view (not handheld). Chest and neck mounts are not accepted
+- The phone is **mounted on your head with a head strap we pay for**, filming from your own point of view (not handheld). Chest and neck mounts are not accepted
 - Your hands and the work area stay in view for most of the video, with a steady picture
 - One complete task from start to finish, at a natural pace, with sound on
-- Upload through the project app; each recording runs 1 to 60 minutes
+- Upload through the project app; each recording runs 1 to 30 minutes
 
 ## What you'll need
 
 - Hands-on work you do regularly at a commercial site in Saudi Arabia
 - **You own the workplace, or you have the owner's written permission** to record there
 - A recent iPhone or Android phone from the eligible device list
-- **Record at least 10 hours in total** (for example, one hour a day for 10 days)
+- **Record at least 10 hours in total**, aiming for about 2 hours a day (10 hours a week). The head strap is refunded after your first 10 approved hours
 - Respect for privacy: anyone who appears must agree, and no screens, documents, vehicle plates or other personal information in your videos
 - Follow the safety rules of your work; recording must never put you at risk or disrupt the job
 

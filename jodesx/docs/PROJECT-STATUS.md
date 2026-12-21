@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 15 December 2026.
+Last updated: 21 December 2026.
 
 ## Phases
 
@@ -86,6 +86,10 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 ## Skills installed and run (11 Dec 2026)
 
 Installed in `.claude/skills/` (MIT, reviewed before install): Hallmark, Impeccable (telemetry turned off), Ponytail (6 skills), Matt Pocock's skills (30; his `code-review` skipped to avoid clashing with the built-in one). Everything Claude Code was **not** installed (1,089 skills, ~1,400 scripts and auto-run hooks: too large to review). Results: Hallmark sloplint clean on key pages; Impeccable flagged gradient text (fixed: solid cyan) and the grid background (kept: brand); Ponytail removed an unused font package and added a test for the `/ksa` redirect rules; Matt Pocock's architecture pass merged duplicated request guards into `src/lib/http/request.ts`; security audit (repo `security-audit` skill, guidance mode): 0 npm vulnerabilities, headers intact, no secrets, upload limits hold, no confirmed findings.
+
+## Saudi recorder onboarding kit (21 Dec 2026)
+
+Candidates speak Urdu, so the kit is Arabic/English with Urdu. `docs/contracts/recorders/`: Recorder Agreement (Arabic | English side by side, Annex A recording rules with Urdu, Annex B Urdu summary; **draft for lawyer review**, open points in [brackets]: payment method and timing, head-strap cap, notice period, governing law, and whether expat workers on Saudi residency may do this side work), Workplace Permission form (Arabic | English, Urdu note), and an Urdu WhatsApp rules card (PNG). Built with `node scripts/build-recorder-docs.cjs` (Google Fonts: Noto Naskh Arabic, Noto Nastaliq Urdu). Urdu WhatsApp messages: `docs/sales/SAUDI-RECORDERS-WHATSAPP-UR.md`. Interview screen-share page is a private claude.ai artifact (Urdu with Arabic subtitles, tap-to-answer screening questions). Job pages corrected: head strap bought by the recorder and refunded in full (partner reimburses JoDesx), clips 1–30 minutes, 10-hour minimum kept plus a 10-hours-a-week target. Flyers say the head strap is "on us", which still holds (it is refunded); no flyer change needed. Urdu is used only for recorder onboarding; JoDesx services stay Arabic and English.
 
 ## Site audit and modern touches (10 Dec 2026)
 
