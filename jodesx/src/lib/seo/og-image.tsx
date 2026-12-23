@@ -12,7 +12,7 @@ export async function renderOgImage({ title, eyebrow }: { title: string; eyebrow
     readFile(join(fontDir, "InstrumentSans-SemiBold.woff")),
     readFile(join(fontDir, "InstrumentSans-Regular.woff")),
   ]);
-  const { width, height, symbolTransform, wordTransform, wordPath } = HORIZONTAL_LOCKUP;
+  const { width, height, symbolTransform, wordTransform, wordPathLead, wordPathRest } = HORIZONTAL_LOCKUP;
   const logoH = 44;
 
   return new ImageResponse(
@@ -52,7 +52,8 @@ export async function renderOgImage({ title, eyebrow }: { title: string; eyebrow
             <path fill="#F4F7FB" d={SYMBOL_PATHS.d} />
             <rect fill="#786BFF" x={SYMBOL_PATHS.signal.x} y={SYMBOL_PATHS.signal.y} width={6} height={6} />
           </g>
-          <path fill="#F4F7FB" transform={wordTransform} d={wordPath} />
+          <path fill="#35D6E8" transform={wordTransform} d={wordPathLead} />
+          <path fill="#F4F7FB" transform={wordTransform} d={wordPathRest} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 760 }}>
           {eyebrow ? <div style={{ fontSize: 28, color: "#7FE6F1", marginBottom: 20 }}>{eyebrow}</div> : null}

@@ -2,10 +2,10 @@ import { HORIZONTAL_LOCKUP, SYMBOL_PATHS } from "./logo-geometry";
 
 type Tone = "dark" | "light";
 
-const TONES: Record<Tone, { j: string; d: string; signal: string; word: string }> = {
-  // "dark" = for use on dark backgrounds
-  dark: { j: "#35D6E8", d: "#F4F7FB", signal: "#786BFF", word: "#F4F7FB" },
-  light: { j: "#0E8FA0", d: "#0B1220", signal: "#5B4FE0", word: "#0B1220" },
+const TONES: Record<Tone, { j: string; d: string; signal: string; lead: string; word: string }> = {
+  // "dark" = for use on dark backgrounds. `lead` colours "Jo", echoing the symbol's J.
+  dark: { j: "#35D6E8", d: "#F4F7FB", signal: "#786BFF", lead: "#35D6E8", word: "#F4F7FB" },
+  light: { j: "#0E8FA0", d: "#0B1220", signal: "#5B4FE0", lead: "#0E8FA0", word: "#0B1220" },
 };
 
 interface LogoProps {
@@ -31,7 +31,7 @@ function SymbolShapes({ tone }: { tone: Tone }) {
 
 /** Horizontal lockup (symbol + outlined wordmark). */
 export function Logo({ tone = "dark", height = 28, className, decorative = false }: LogoProps) {
-  const { width, height: h, symbolTransform, wordTransform, wordPath } = HORIZONTAL_LOCKUP;
+  const { width, height: h, symbolTransform, wordTransform, wordPathLead, wordPathRest } = HORIZONTAL_LOCKUP;
   return (
     <svg
       viewBox={`0 0 ${width} ${h}`}
@@ -46,7 +46,10 @@ export function Logo({ tone = "dark", height = 28, className, decorative = false
       <g transform={symbolTransform}>
         <SymbolShapes tone={tone} />
       </g>
-      <path fill={TONES[tone].word} transform={wordTransform} d={wordPath} />
+      <g transform={wordTransform}>
+        <path fill={TONES[tone].lead} d={wordPathLead} />
+        <path fill={TONES[tone].word} d={wordPathRest} />
+      </g>
     </svg>
   );
 }

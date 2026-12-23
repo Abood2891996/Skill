@@ -45,10 +45,11 @@ const COLORS = {
 };
 
 const palettes = {
-  dark: { j: COLORS.cyan, d: COLORS.white, signal: COLORS.violet, word: COLORS.white },
-  light: { j: COLORS.cyanDeep, d: COLORS.navy, signal: COLORS.violetDeep, word: COLORS.navy },
-  monoWhite: { j: COLORS.white, d: COLORS.white, signal: COLORS.white, word: COLORS.white },
-  monoNavy: { j: COLORS.navy, d: COLORS.navy, signal: COLORS.navy, word: COLORS.navy },
+  // `lead` colours "Jo" in the wordmark: it repeats the symbol's J (and D for "Desx").
+  dark: { j: COLORS.cyan, d: COLORS.white, signal: COLORS.violet, lead: COLORS.cyan, word: COLORS.white },
+  light: { j: COLORS.cyanDeep, d: COLORS.navy, signal: COLORS.violetDeep, lead: COLORS.cyanDeep, word: COLORS.navy },
+  monoWhite: { j: COLORS.white, d: COLORS.white, signal: COLORS.white, lead: COLORS.white, word: COLORS.white },
+  monoNavy: { j: COLORS.navy, d: COLORS.navy, signal: COLORS.navy, lead: COLORS.navy, word: COLORS.navy },
 };
 
 /* ---------- Wordmark ---------------------------------------------------- */
@@ -71,7 +72,8 @@ function wordmark(text) {
   const full = font.getPath(text, 0, 0, FONT_SIZE);
   const bb = full.getBoundingBox();
   const capHeight = (font.tables.os2.sCapHeight / font.unitsPerEm) * FONT_SIZE;
-  return { d: parts.join(""), width: x - TRACKING, capHeight, bb };
+  // "Jo" (lead) and "Desx" (rest) are drawn separately so each can take its own colour.
+  return { d: parts.join(""), lead: parts.slice(0, 2).join(""), rest: parts.slice(2).join(""), width: x - TRACKING, capHeight, bb };
 }
 
 const WORD = wordmark("JoDesx");
@@ -89,6 +91,10 @@ const svg = (w, h, body, title) =>
 
 const round = (n) => Math.round(n * 100) / 100;
 
+/** The wordmark as two paths: "Jo" in the lead colour, "Desx" in the word colour. */
+const wordGroup = (pal, transform) =>
+  `<g transform="${transform}"><path fill="${pal.lead}" d="${WORD.lead}"/><path fill="${pal.word}" d="${WORD.rest}"/></g>`;
+
 /** Horizontal lockup: symbol height = 1.45 × cap height, gap = 0.5 symbol height. */
 function horizontal(pal) {
   const symH = WORD.capHeight * 1.45;
@@ -101,7 +107,7 @@ function horizontal(pal) {
   const w = symW + gap + WORD.width;
   const body =
     symbolGroup(pal, `translate(${round(-SYMBOL_BOUNDS.x * scale + pad)} ${round(-SYMBOL_BOUNDS.y * scale)}) scale(${round(scale * 1000) / 1000})`) +
-    `<path fill="${pal.word}" transform="translate(${round(symW + gap)} ${round(wordY)})" d="${WORD.d}"/>`;
+    wordGroup(pal, `translate(${round(symW + gap)} ${round(wordY)})`);
   return { markup: svg(w, h, body, "JoDesx"), w, h };
 }
 
@@ -115,7 +121,7 @@ function stacked(pal) {
   const h = symH + gap + WORD.capHeight;
   const body =
     symbolGroup(pal, `translate(${round((w - symW) / 2 - SYMBOL_BOUNDS.x * scale)} ${round(-SYMBOL_BOUNDS.y * scale)}) scale(${round(scale * 1000) / 1000})`) +
-    `<path fill="${pal.word}" transform="translate(${round((w - WORD.width) / 2)} ${round(h)})" d="${WORD.d}"/>`;
+    wordGroup(pal, `translate(${round((w - WORD.width) / 2)} ${round(h)})`);
   return svg(w, h, body, "JoDesx");
 }
 
@@ -171,6 +177,9 @@ export const HORIZONTAL_LOCKUP = {
   symbolTransform: "translate(${round(-SYMBOL_BOUNDS.x * (h.h / SYMBOL_BOUNDS.h))} ${round(-SYMBOL_BOUNDS.y * (h.h / SYMBOL_BOUNDS.h))}) scale(${round((h.h / SYMBOL_BOUNDS.h) * 1000) / 1000})",
   wordTransform: "translate(${round(SYMBOL_BOUNDS.w * (h.h / SYMBOL_BOUNDS.h) + h.h * 0.42)} ${round(h.h / 2 + WORD.capHeight / 2)})",
   wordPath: "${WORD.d}",
+  /** "Jo" and "Desx" separately, for the two-tone wordmark. */
+  wordPathLead: "${WORD.lead}",
+  wordPathRest: "${WORD.rest}",
 } as const;
 `;
 mkdirSync(out("src/components/brand"), { recursive: true });

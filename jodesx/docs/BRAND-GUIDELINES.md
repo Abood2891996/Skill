@@ -53,6 +53,8 @@ Stroke weight is constant (6 units) across J, D bars and bowl. All geometry live
 
 "JoDesx" set in **Instrument Sans SemiBold**, tracking −1.5%, converted to outlines. Capitalisation is always **JoDesx** — never JODESX, Jodesx or JoDesX.
 
+**Two-tone (from 23 Dec 2026):** "Jo" takes the J's colour (Signal Cyan on dark, Cyan 700 `#0E8FA0` on light) and "Desx" takes the D's colour (Soft White on dark, Midnight Navy on light), so the wordmark repeats the symbol's own split. Flat colours only, never a gradient. Mono versions stay one ink.
+
 ### Lockups
 
 | Lockup | Use | Proportions |
