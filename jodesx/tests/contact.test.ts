@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { contactSchema, fieldErrors, isPersonalEmail } from "../src/lib/validation/contact.ts";
 import { createRateLimiter } from "../src/lib/contact/rate-limit.ts";
-import { createReference, deliverInquiry, formatInquiryText, resolveChannel } from "../src/lib/contact/delivery.ts";
+import { cleanSubject, createReference, deliverInquiry, formatInquiryText, resolveChannel } from "../src/lib/contact/delivery.ts";
 
 const valid = {
   name: "Sara Haddad",
@@ -99,4 +99,9 @@ test("formatted text contains readable labels", () => {
   const text = formatInquiryText(inquiry, "JDX-TEST01");
   assert.match(text, /Service: Customer Support/);
   assert.match(text, /Estimated team size: Not specified/);
+});
+
+test("email subject cannot be split by line breaks in user text", () => {
+  assert.equal(cleanSubject("New inquiry: Acme\r\nBcc: x@evil.test"), "New inquiry: Acme Bcc: x@evil.test");
+  assert.equal(cleanSubject("a".repeat(300)).length, 200);
 });

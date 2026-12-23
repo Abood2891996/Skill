@@ -79,6 +79,12 @@ export interface OutgoingMessage {
   attachments?: Attachment[];
 }
 
+/** Collapses line breaks and other control characters so user text can't split an email subject. */
+export function cleanSubject(subject: string): string {
+  // eslint-disable-next-line no-control-regex
+  return subject.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, 200);
+}
+
 export async function deliverMessage(
   message: OutgoingMessage,
   env: Env = process.env,
@@ -116,7 +122,7 @@ export async function deliverMessage(
         from: env.CONTACT_FROM_EMAIL,
         to: [config.to],
         reply_to: message.replyTo,
-        subject: message.subject,
+        subject: cleanSubject(message.subject),
         text: message.text,
         ...(message.attachments?.length
           ? { attachments: message.attachments.map((a) => ({ filename: a.filename, content: a.base64 })) }

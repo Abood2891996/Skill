@@ -71,7 +71,7 @@ Run behind a reverse proxy (nginx, Caddy, a load balancer) that terminates TLS a
 
 ## 6. Rate limiting at scale
 
-The built-in limiter is in-memory, per process. On serverless or multi-instance hosting, each instance has its own window. For stronger protection add a shared store (e.g. Upstash Redis) in `src/lib/contact/rate-limit.ts` — the `RateLimiter` interface is the only contract — or a WAF rate rule on `POST /api/contact`. A CAPTCHA (e.g. Cloudflare Turnstile) can be added later if spam appears; it would require loosening the CSP for its origin.
+The built-in limiter is in-memory, per process. On serverless or multi-instance hosting, each instance has its own window. For stronger protection add a shared store (e.g. Upstash Redis) in `src/lib/contact/rate-limit.ts` — the `RateLimiter` interface is the only contract — or a WAF rate rule on `POST /api/contact`. **Recommended on Vercel (not yet set, 23 Dec 2026):** Project → Firewall → Add rule "Limit form submissions": If Request Path starts with `/api/` AND Method equals `POST` → Rate Limit, fixed window 60 s, 10 requests, key IP, then Deny. A CAPTCHA (e.g. Cloudflare Turnstile) can be added later if spam appears; it would require loosening the CSP for its origin.
 
 ## 7. Verifying a deployment
 

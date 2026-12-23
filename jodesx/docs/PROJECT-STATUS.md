@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 21 December 2026.
+Last updated: 23 December 2026.
 
 ## Phases
 
@@ -86,6 +86,12 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 ## Skills installed and run (11 Dec 2026)
 
 Installed in `.claude/skills/` (MIT, reviewed before install): Hallmark, Impeccable (telemetry turned off), Ponytail (6 skills), Matt Pocock's skills (30; his `code-review` skipped to avoid clashing with the built-in one). Everything Claude Code was **not** installed (1,089 skills, ~1,400 scripts and auto-run hooks: too large to review). Results: Hallmark sloplint clean on key pages; Impeccable flagged gradient text (fixed: solid cyan) and the grid background (kept: brand); Ponytail removed an unused font package and added a test for the `/ksa` redirect rules; Matt Pocock's architecture pass merged duplicated request guards into `src/lib/http/request.ts`; security audit (repo `security-audit` skill, guidance mode): 0 npm vulnerabilities, headers intact, no secrets, upload limits hold, no confirmed findings.
+
+## Security and quality audit (23 Dec 2026)
+
+Tested locally against a production build (no live form submissions, so no real emails were sent): cross-site posts (403), wrong content type (415), oversized and chunked bodies (413), invalid JSON (400), script and HTML in fields (422, nothing reflected), prototype-pollution keys (stripped), honeypot, rate limit (6th request 429), path traversal in the job slug (422), HTML renamed to .pdf (rejected by signature check), 6 MB upload (413), and requests for `.env`, `.git`, source files and config (all 404; no source maps shipped). `npm audit --omit=dev`: 0. Fixed: Next.js 16.4.6 → 16.5.3 and minor updates, two dev-tool advisories (cross-spawn, minimatch; dev only), email subjects now strip line breaks and control characters (`cleanSubject`, tested), `/.well-known/security.txt` added (rewrite to `public/security.txt`, expires end of 2027), call center meta description trimmed to 146 characters, breadcrumb links get a 28 px tap area. All 18 pages at 1440 and 390 px: axe 0 violations, no horizontal overflow, no console errors, no broken internal links. Open: Vercel Firewall rate-limit rule (the connector lacks permission; steps in DEPLOYMENT.md §6); DNS still has the old Neo MX records (priority 20) and the Neo SPF include next to Zoho; DMARC is `p=none` (monitor only).
+
+**Two-tone wordmark (on the branch, awaiting owner approval before `main`):** "Jo" in the J's colour (Signal Cyan on dark, `#0E8FA0` on light), "Desx" in the D's colour. `build-brand.mjs` now emits `wordPathLead` / `wordPathRest`; `Logo`, the OG image, brand SVG/PNG files and the PDFs were rebuilt. BRAND-GUIDELINES §2 updated.
 
 ## Saudi recorder onboarding kit (21 Dec 2026)
 

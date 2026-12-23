@@ -19,7 +19,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 </span>
               ) : (
                 <>
-                  <Link href={c.path} className="transition-colors hover:text-fg">
+                  <Link href={c.path} className="-my-1 inline-block py-1 transition-colors hover:text-fg">
                     {c.name}
                   </Link>
                   <span aria-hidden="true" className="h-px w-3 bg-line-strong" />

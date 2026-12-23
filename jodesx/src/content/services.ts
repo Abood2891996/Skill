@@ -329,7 +329,7 @@ const callCenter: Service = {
   meta: {
     title: "Call Center Outsourcing in Jordan",
     description:
-      "Outsourced call center and sales teams from Jordan: inbound care, technical support, telesales, lead qualification and appointment setting in Arabic and English.",
+      "Outsourced call center teams from Jordan: inbound care, technical support, telesales, lead qualification and appointment setting in Arabic and English.",
   },
   hero: {
     title: "Call center teams that sound like part of your company.",

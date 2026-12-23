@@ -55,6 +55,10 @@ const nextConfig: NextConfig = {
       { source, destination: en, permanent: false },
     ]);
   },
+  async rewrites() {
+    // RFC 9116 security contact. Next.js does not serve dot-folders from public/.
+    return [{ source: "/.well-known/security.txt", destination: "/security.txt" }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
