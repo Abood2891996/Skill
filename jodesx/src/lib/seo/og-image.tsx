@@ -12,7 +12,7 @@ export async function renderOgImage({ title, eyebrow }: { title: string; eyebrow
     readFile(join(fontDir, "InstrumentSans-SemiBold.woff")),
     readFile(join(fontDir, "InstrumentSans-Regular.woff")),
   ]);
-  const { width, height, symbolTransform, wordTransform, wordPathLead, wordPathRest } = HORIZONTAL_LOCKUP;
+  const { width, height, symbolTransform, wordTransform, wordPathLead, wordPathRest, leadWidth } = HORIZONTAL_LOCKUP;
   const logoH = 44;
 
   return new ImageResponse(
@@ -52,7 +52,15 @@ export async function renderOgImage({ title, eyebrow }: { title: string; eyebrow
             <path fill="#F4F7FB" d={SYMBOL_PATHS.d} />
             <rect fill="#786BFF" x={SYMBOL_PATHS.signal.x} y={SYMBOL_PATHS.signal.y} width={6} height={6} />
           </g>
-          <path fill="#35D6E8" transform={wordTransform} d={wordPathLead} />
+          <defs>
+            <linearGradient id="og-jo" gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={leadWidth} y2={0}>
+              <stop offset={0} stopColor="#35D6E8" />
+              <stop offset={1} stopColor="#786BFF" />
+            </linearGradient>
+          </defs>
+          <g transform={wordTransform}>
+            <path fill="url(#og-jo)" d={wordPathLead} />
+          </g>
           <path fill="#F4F7FB" transform={wordTransform} d={wordPathRest} />
         </svg>
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 760 }}>

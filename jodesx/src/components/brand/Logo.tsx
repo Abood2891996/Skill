@@ -1,11 +1,12 @@
+import { useId } from "react";
 import { HORIZONTAL_LOCKUP, SYMBOL_PATHS } from "./logo-geometry";
 
 type Tone = "dark" | "light";
 
-const TONES: Record<Tone, { j: string; d: string; signal: string; lead: string; word: string }> = {
-  // "dark" = for use on dark backgrounds. `lead` colours "Jo", echoing the symbol's J.
-  dark: { j: "#35D6E8", d: "#F4F7FB", signal: "#786BFF", lead: "#35D6E8", word: "#F4F7FB" },
-  light: { j: "#0E8FA0", d: "#0B1220", signal: "#5B4FE0", lead: "#0E8FA0", word: "#0B1220" },
+const TONES: Record<Tone, { j: string; d: string; signal: string; lead: [string, string]; word: string }> = {
+  // "dark" = for use on dark backgrounds. `lead` is the "Jo" gradient: the J's cyan to the unit's violet.
+  dark: { j: "#35D6E8", d: "#F4F7FB", signal: "#786BFF", lead: ["#35D6E8", "#786BFF"], word: "#F4F7FB" },
+  light: { j: "#0E8FA0", d: "#0B1220", signal: "#5B4FE0", lead: ["#0E8FA0", "#5B4FE0"], word: "#0B1220" },
 };
 
 interface LogoProps {
@@ -31,7 +32,10 @@ function SymbolShapes({ tone }: { tone: Tone }) {
 
 /** Horizontal lockup (symbol + outlined wordmark). */
 export function Logo({ tone = "dark", height = 28, className, decorative = false }: LogoProps) {
-  const { width, height: h, symbolTransform, wordTransform, wordPathLead, wordPathRest } = HORIZONTAL_LOCKUP;
+  const { width, height: h, symbolTransform, wordTransform, wordPathLead, wordPathRest, leadWidth } = HORIZONTAL_LOCKUP;
+  // Unique per instance: the header and footer both render a logo.
+  const gradientId = `jo-${useId().replace(/:/g, "")}`;
+  const [from, to] = TONES[tone].lead;
   return (
     <svg
       viewBox={`0 0 ${width} ${h}`}
@@ -46,8 +50,14 @@ export function Logo({ tone = "dark", height = 28, className, decorative = false
       <g transform={symbolTransform}>
         <SymbolShapes tone={tone} />
       </g>
+      <defs>
+        <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={leadWidth} y2={0}>
+          <stop offset={0} stopColor={from} />
+          <stop offset={1} stopColor={to} />
+        </linearGradient>
+      </defs>
       <g transform={wordTransform}>
-        <path fill={TONES[tone].lead} d={wordPathLead} />
+        <path fill={`url(#${gradientId})`} d={wordPathLead} />
         <path fill={TONES[tone].word} d={wordPathRest} />
       </g>
     </svg>

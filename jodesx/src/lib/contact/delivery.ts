@@ -81,7 +81,6 @@ export interface OutgoingMessage {
 
 /** Collapses line breaks and other control characters so user text can't split an email subject. */
 export function cleanSubject(subject: string): string {
-  // eslint-disable-next-line no-control-regex
   return subject.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, 200);
 }
 

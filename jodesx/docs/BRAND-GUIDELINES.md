@@ -53,7 +53,7 @@ Stroke weight is constant (6 units) across J, D bars and bowl. All geometry live
 
 "JoDesx" set in **Instrument Sans SemiBold**, tracking −1.5%, converted to outlines. Capitalisation is always **JoDesx** — never JODESX, Jodesx or JoDesX.
 
-**Two-tone (from 23 Dec 2026):** "Jo" takes the J's colour (Signal Cyan on dark, Cyan 700 `#0E8FA0` on light) and "Desx" takes the D's colour (Soft White on dark, Midnight Navy on light), so the wordmark repeats the symbol's own split. Flat colours only, never a gradient. Mono versions stay one ink.
+**Two-tone (owner decision, 23 Dec 2026):** "Jo" carries the signal gradient, from the J's colour to the unit's colour (Signal Cyan `#35D6E8` → Digital Violet `#786BFF` on dark; Cyan 700 `#0E8FA0` → Violet `#5B4FE0` on light), left to right across "Jo" only. "Desx" takes the D's flat colour (Soft White on dark, Midnight Navy on light). This is the only gradient in the logo; mono versions stay one ink.
 
 ### Lockups
 
@@ -81,7 +81,7 @@ Regenerate with `npm run brand:build` (SVG) and `node scripts/export-brand-png.c
 
 ### Misuse
 
-Do not: recolour the J and D the same cyan; close the channel between J and D; rotate, skew or outline the mark; add effects (glow, gradients, shadows); place the full-colour mark on mid-tone or busy backgrounds — use a mono version instead; retype the wordmark in another font.
+Do not: recolour the J and D the same cyan; close the channel between J and D; rotate, skew or outline the mark; add effects (glow, shadows, or any gradient other than the "Jo" gradient); place the full-colour mark on mid-tone or busy backgrounds — use a mono version instead; retype the wordmark in another font.
 
 ## 3. Colour
 

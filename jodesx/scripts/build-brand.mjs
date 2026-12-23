@@ -45,11 +45,12 @@ const COLORS = {
 };
 
 const palettes = {
-  // `lead` colours "Jo" in the wordmark: it repeats the symbol's J (and D for "Desx").
-  dark: { j: COLORS.cyan, d: COLORS.white, signal: COLORS.violet, lead: COLORS.cyan, word: COLORS.white },
-  light: { j: COLORS.cyanDeep, d: COLORS.navy, signal: COLORS.violetDeep, lead: COLORS.cyanDeep, word: COLORS.navy },
-  monoWhite: { j: COLORS.white, d: COLORS.white, signal: COLORS.white, lead: COLORS.white, word: COLORS.white },
-  monoNavy: { j: COLORS.navy, d: COLORS.navy, signal: COLORS.navy, lead: COLORS.navy, word: COLORS.navy },
+  // `lead` colours "Jo" in the wordmark as a gradient from the J's cyan to the unit's violet
+  // (owner decision 23 Dec 2026); "Desx" takes the D's colour.
+  dark: { j: COLORS.cyan, d: COLORS.white, signal: COLORS.violet, lead: [COLORS.cyan, COLORS.violet], word: COLORS.white },
+  light: { j: COLORS.cyanDeep, d: COLORS.navy, signal: COLORS.violetDeep, lead: [COLORS.cyanDeep, COLORS.violetDeep], word: COLORS.navy },
+  monoWhite: { j: COLORS.white, d: COLORS.white, signal: COLORS.white, lead: [COLORS.white, COLORS.white], word: COLORS.white },
+  monoNavy: { j: COLORS.navy, d: COLORS.navy, signal: COLORS.navy, lead: [COLORS.navy, COLORS.navy], word: COLORS.navy },
 };
 
 /* ---------- Wordmark ---------------------------------------------------- */
@@ -63,7 +64,9 @@ function wordmark(text) {
   let x = 0;
   const parts = [];
   const glyphs = font.stringToGlyphs(text);
+  let leadWidth = 0;
   glyphs.forEach((g, i) => {
+    if (i === 2) leadWidth = x - TRACKING;
     const p = g.getPath(x, 0, FONT_SIZE);
     parts.push(p.toPathData(2));
     const kern = i < glyphs.length - 1 ? font.getKerningValue(g, glyphs[i + 1]) : 0;
@@ -73,7 +76,7 @@ function wordmark(text) {
   const bb = full.getBoundingBox();
   const capHeight = (font.tables.os2.sCapHeight / font.unitsPerEm) * FONT_SIZE;
   // "Jo" (lead) and "Desx" (rest) are drawn separately so each can take its own colour.
-  return { d: parts.join(""), lead: parts.slice(0, 2).join(""), rest: parts.slice(2).join(""), width: x - TRACKING, capHeight, bb };
+  return { d: parts.join(""), lead: parts.slice(0, 2).join(""), leadWidth, rest: parts.slice(2).join(""), width: x - TRACKING, capHeight, bb };
 }
 
 const WORD = wordmark("JoDesx");
@@ -91,9 +94,17 @@ const svg = (w, h, body, title) =>
 
 const round = (n) => Math.round(n * 100) / 100;
 
-/** The wordmark as two paths: "Jo" in the lead colour, "Desx" in the word colour. */
-const wordGroup = (pal, transform) =>
-  `<g transform="${transform}"><path fill="${pal.lead}" d="${WORD.lead}"/><path fill="${pal.word}" d="${WORD.rest}"/></g>`;
+/** The wordmark as two paths: "Jo" with the lead gradient, "Desx" in the word colour. */
+const wordGroup = (pal, transform) => {
+  const [from, to] = pal.lead;
+  const fill = from === to ? from : "url(#jo)";
+  const defs =
+    from === to
+      ? ""
+      : `<defs><linearGradient id="jo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${round(WORD.leadWidth)}" y2="0">` +
+        `<stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>`;
+  return `${defs}<g transform="${transform}"><path fill="${fill}" d="${WORD.lead}"/><path fill="${pal.word}" d="${WORD.rest}"/></g>`;
+};
 
 /** Horizontal lockup: symbol height = 1.45 × cap height, gap = 0.5 symbol height. */
 function horizontal(pal) {
@@ -177,7 +188,8 @@ export const HORIZONTAL_LOCKUP = {
   symbolTransform: "translate(${round(-SYMBOL_BOUNDS.x * (h.h / SYMBOL_BOUNDS.h))} ${round(-SYMBOL_BOUNDS.y * (h.h / SYMBOL_BOUNDS.h))}) scale(${round((h.h / SYMBOL_BOUNDS.h) * 1000) / 1000})",
   wordTransform: "translate(${round(SYMBOL_BOUNDS.w * (h.h / SYMBOL_BOUNDS.h) + h.h * 0.42)} ${round(h.h / 2 + WORD.capHeight / 2)})",
   wordPath: "${WORD.d}",
-  /** "Jo" and "Desx" separately, for the two-tone wordmark. */
+  /** "Jo" and "Desx" separately, for the two-tone wordmark. leadWidth spans the Jo gradient. */
+  leadWidth: ${round(WORD.leadWidth)},
   wordPathLead: "${WORD.lead}",
   wordPathRest: "${WORD.rest}",
 } as const;
