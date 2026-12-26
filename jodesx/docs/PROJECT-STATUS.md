@@ -62,7 +62,7 @@ Documents in `docs/security/` (v1.0): client-facing Security Overview, Informati
 
 ## Arabic website (26 Dec 2026)
 
-A full Arabic version of the site now exists at **/ar** (for example `/ar/services/sales`), written for Arab readers rather than translated word for word, in Modern Standard Arabic.
+A full Arabic version of the site is live at **https://www.jodesx.com/ar** (published 26 Dec 2026 after the owner approved the preview), written for Arab readers in Modern Standard Arabic. A first draft read too literally; the owner flagged it and every page was rewritten as native Arabic before publishing.
 
 - Typeface: IBM Plex Sans Arabic (open licence); JoDesx stays in Latin letters; Western digits.
 - Every page, the forms (with Arabic error messages), the diagrams (mirrored to read from the right), the search menu, the privacy policy and the terms (each with a note that the English text prevails) and a 404 page.
