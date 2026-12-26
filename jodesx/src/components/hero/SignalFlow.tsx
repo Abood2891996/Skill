@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SignalField } from "@/components/hero/SignalField";
+import { ui } from "@/content/ui";
+import { useLocale } from "@/hooks/useLocale";
 
-const LANES = ["Leads", "Content", "Inquiries", "Calls", "Tasks", "Data"];
 const CYAN = "53, 214, 232";
 const GREY = "150, 163, 184";
 const AMBER = "245, 177, 76";
@@ -34,6 +35,8 @@ export function SignalFlow() {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [reduced, setReduced] = useState(false);
+  const T = ui(useLocale()).flow;
+  const LANES = T.lanes;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -96,7 +99,7 @@ export function SignalFlow() {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      fontFamily = getComputedStyle(document.body).fontFamily;
+      fontFamily = getComputedStyle(box).fontFamily;
       build();
     };
 
@@ -154,9 +157,9 @@ export function SignalFlow() {
         ctx.lineTo(Math.round(x) + 0.5, b0 - 8);
         ctx.stroke();
         ctx.setLineDash([]);
-        if (!small) label(i ? "Verify" : "Review", x, t0 - 8, "center", 0.75);
+        if (!small) label(i ? T.verify : T.review, x, t0 - 8, "center", 0.75);
       });
-      if (small) label("Review · Verify", (sIn() + sOut()) / 2, t0 - 8, "center", 0.75);
+      if (small) label(T.reviewVerify, (sIn() + sOut()) / 2, t0 - 8, "center", 0.75);
       // station name
       ctx.font = `700 ${small ? 10 : 11}px ${fontFamily}`;
       ctx.textAlign = "center";
@@ -183,9 +186,9 @@ export function SignalFlow() {
         ctx.stroke();
       }
       const ly = ry + (small ? 16 : 18);
-      label("As received", sIn() / 2, ly, "center", 0.6);
-      label(small ? "Handled" : "Handled by JoDesx", (sIn() + sOut()) / 2, ly, "center", 0.85);
-      label("As delivered", (sOut() + w) / 2, ly, "center", 0.6);
+      label(T.received, sIn() / 2, ly, "center", 0.6);
+      label(small ? T.handled : T.handledBy, (sIn() + sOut()) / 2, ly, "center", 0.85);
+      label(T.delivered, (sOut() + w) / 2, ly, "center", 0.6);
     };
 
     const drawItem = (it: Item) => {
@@ -293,12 +296,12 @@ export function SignalFlow() {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [reduced]);
+  }, [reduced, T, LANES]);
 
   if (reduced) return <SignalField />;
 
   return (
-    <div ref={boxRef} className="signal-flow-box" aria-hidden="true">
+    <div ref={boxRef} className="signal-flow-box keep-ltr" aria-hidden="true">
       <canvas ref={canvasRef} className="signal-flow-canvas" />
     </div>
   );

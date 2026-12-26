@@ -9,6 +9,7 @@ import {
   applicationSchema,
   applicationSchemaOptionalMessage,
   availabilityOptions,
+  GENERAL_APPLICATION,
   checkCvBasics,
   CV_ACCEPT,
   type ApplicationField,
@@ -149,7 +150,20 @@ interface ApplicationFormProps {
 }
 
 export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = true, messageRequired = true, locale = "en" }: ApplicationFormProps) {
-  const t = STRINGS[locale];
+  // The Arabic wording was first written for a field role; an open application needs general prompts.
+  const t =
+    locale === "ar" && job === GENERAL_APPLICATION
+      ? {
+          ...STRINGS.ar,
+          experience: "خبرتك",
+          message: "لماذا أنت مناسب للعمل معنا؟",
+          applyingFor: "نوع الطلب:",
+          messageHint: "بضع جمل عن خبرتك ذات الصلة ونقاط قوتك، ولماذا يهمّك هذا النوع من العمل.",
+          languagesHint: "اذكر مستواك، مثال: العربية (اللغة الأم)، الإنجليزية (بطلاقة).",
+          locationPlaceholder: "مثال: عمّان، الأردن",
+          thanks: (name: string) => `شكرًا ${name}. تم إرسال`,
+        }
+      : STRINGS[locale];
   const localize = (found: Partial<Record<ApplicationField, string>>) => {
     if (locale === "en") return found;
     const out: Partial<Record<ApplicationField, string>> = {};

@@ -1,3 +1,4 @@
+import { lhref, type Locale } from "@/content/i18n";
 import { absoluteUrl, site } from "@/content/site";
 import type { Faq, Service } from "@/content/types";
 
@@ -41,14 +42,15 @@ export function websiteJsonLd(): JsonLd {
   };
 }
 
-export function serviceJsonLd(service: Service): JsonLd {
+export function serviceJsonLd(service: Service, locale: Locale = "en"): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
     serviceType: service.name,
     description: service.meta.description,
-    url: absoluteUrl(service.href),
+    inLanguage: locale,
+    url: absoluteUrl(lhref(locale, service.href)),
     provider: { "@id": absoluteUrl("/#organization") },
   };
 }

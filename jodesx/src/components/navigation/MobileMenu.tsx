@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { primaryNav } from "@/content/navigation";
-import { services } from "@/content/services";
+import { lhref, localeOf, switchHref } from "@/content/i18n";
+import { getServices } from "@/content/localized";
+import { primaryNavFor } from "@/content/navigation";
+import { ui } from "@/content/ui";
 import { cn } from "@/lib/utils/cn";
 
 interface MobileMenuProps {
@@ -19,6 +21,10 @@ interface MobileMenuProps {
  */
 export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const locale = localeOf(pathname);
+  const t = ui(locale);
+  const services = getServices(locale);
+  const primaryNav = primaryNavFor(locale);
 
   useEffect(() => {
     if (!open) return;
@@ -66,17 +72,17 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       hidden={!open}
       className="mobile-menu surface-dark fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto border-t border-line bg-navy-900 lg:hidden"
     >
-      <nav aria-label="Mobile" className="container-site flex min-h-full flex-col py-8">
-        <p className="kicker mb-4">Services</p>
+      <nav aria-label={t.mobileNav} className="container-site flex min-h-full flex-col py-8">
+        <p className="kicker mb-4">{t.services}</p>
         <ul className="grid gap-2">
           {services.map((s) => (
             <li key={s.slug}>
               <Link
-                href={s.href}
-                aria-current={pathname === s.href ? "page" : undefined}
+                href={lhref(locale, s.href)}
+                aria-current={pathname === lhref(locale, s.href) ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-4 rounded-[var(--radius-md)] border border-line p-4",
-                  pathname === s.href && "border-accent-text",
+                  pathname === lhref(locale, s.href) && "border-accent-text",
                 )}
               >
                 <ServiceGlyph slug={s.slug} size={32} className="flex-none" />
@@ -85,8 +91,8 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             </li>
           ))}
           <li>
-            <Link href="/services" className="link-signal mt-2 text-sm">
-              Compare all services
+            <Link href={lhref(locale, "/services")} className="link-signal mt-2 text-sm">
+              {t.compareAll}
             </Link>
           </li>
         </ul>
@@ -106,11 +112,11 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
         </ul>
 
         <div className="mt-auto grid gap-3 pt-10">
-          <Link href={pathname === "/ar" ? "/" : "/ar"} hrefLang={pathname === "/ar" ? "en" : "ar"} lang={pathname === "/ar" ? "en" : "ar"} className="btn btn-secondary w-full">
-            {pathname === "/ar" ? "English" : "العربية"}
-          </Link>
-          <Link href="/contact" className="btn btn-primary w-full">
-            Start an inquiry
+          <a href={switchHref(pathname)} hrefLang={t.otherLangCode} lang={t.otherLangCode} className="btn btn-secondary w-full">
+            {t.otherLangName}
+          </a>
+          <Link href={lhref(locale, "/contact")} className="btn btn-primary w-full">
+            {t.startInquiry}
           </Link>
         </div>
       </nav>

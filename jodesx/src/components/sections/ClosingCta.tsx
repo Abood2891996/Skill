@@ -1,7 +1,11 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { LogoSymbol } from "@/components/brand/Logo";
 
+import { lhref, type Locale } from "@/content/i18n";
+import { ui } from "@/content/ui";
+
 interface ClosingCtaProps {
+  locale?: Locale;
   title: string;
   body: string;
   primary?: { label: string; href: string };
@@ -9,12 +13,8 @@ interface ClosingCtaProps {
 }
 
 /** The final conversion block: one confident statement and a clear next step. */
-export function ClosingCta({
-  title,
-  body,
-  primary = { label: "Start an inquiry", href: "/contact" },
-  secondary,
-}: ClosingCtaProps) {
+export function ClosingCta({ locale = "en", title, body, primary: primaryProp, secondary }: ClosingCtaProps) {
+  const primary = primaryProp ?? { label: ui(locale).startInquiry, href: lhref(locale, "/contact") };
   return (
     <section aria-labelledby="closing-title" className="surface-dark relative overflow-hidden">
       <div aria-hidden="true" className="closing-lanes pointer-events-none absolute inset-0" />

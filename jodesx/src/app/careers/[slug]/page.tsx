@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const job = getJob((await params).slug);
   if (!job) return {};
   const ar = job.lang === "ar";
-  const meta = createMetadata({ title: `${job.title} — ${ar ? "وظائف" : "Careers"}`, description: job.summary, path: `/careers/${job.slug}` });
+  const meta = createMetadata({ title: `${job.title} — ${ar ? "وظائف" : "Careers"}`, description: job.summary, path: `/careers/${job.slug}`, locale: ar ? "ar" : "en", hasTranslation: false });
   const other = getCounterpart(job);
   if (other) {
     const en = ar ? other : job;

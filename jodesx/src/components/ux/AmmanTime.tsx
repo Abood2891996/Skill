@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ui } from "@/content/ui";
+import { useLocale } from "@/hooks/useLocale";
 
 const format = () =>
   new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Amman" }).format(new Date());
@@ -8,6 +10,7 @@ const format = () =>
 /** Live local time at JoDesx in Amman (client-only, so no hydration mismatch). */
 export function AmmanTime() {
   const [time, setTime] = useState<string | null>(null);
+  const t = ui(useLocale());
   useEffect(() => {
     const first = window.setTimeout(() => setTime(format()), 0);
     const id = window.setInterval(() => setTime(format()), 30_000);
@@ -21,7 +24,7 @@ export function AmmanTime() {
     <p className="flex items-center gap-2 text-sm text-fg-subtle">
       <span aria-hidden="true" className="live-dot" />
       <span>
-        Local time in Amman: <time className="tabular-nums text-fg-muted">{time}</time> (UTC+3)
+        {t.time.label} <time className="tabular-nums text-fg-muted" dir="ltr">{time}</time> <span dir="ltr">(UTC+3)</span>
       </span>
     </p>
   );

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { LocaleShell } from "@/components/layout/LocaleShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -16,6 +18,15 @@ const instrument = localFont({
   display: "swap",
   // Width axis (75–100) is used for condensed display type.
   declarations: [{ prop: "font-stretch", value: "75% 100%" }],
+});
+
+// Arabic typeface for /ar pages. Not preloaded, so English pages never download it.
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -38,15 +49,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={instrument.variable}>
+    <html lang="en" className={`${instrument.variable} ${arabic.variable}`}>
       <body>
-        <SiteHeader />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <SiteFooter />
-        <CommandMenu />
-        <Spotlight />
+        <LocaleShell footers={{ en: <SiteFooter locale="en" />, ar: <SiteFooter locale="ar" /> }}>
+          <SiteHeader />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <CommandMenu />
+          <Spotlight />
+        </LocaleShell>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </body>
     </html>

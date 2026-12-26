@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { services } from "@/content/services";
+import { lhref } from "@/content/i18n";
+import { getServices } from "@/content/localized";
+import { ui } from "@/content/ui";
+import { useLocale } from "@/hooks/useLocale";
 import type { ServiceSlug } from "@/content/types";
 import { teamHours, teamLanguages, teamSizes, teamWhere } from "@/lib/team-builder";
 import { cn } from "@/lib/utils/cn";
@@ -42,6 +45,14 @@ function Choice({ legend, name, options, value, onChange }: { legend: string; na
  */
 export function TeamBuilder() {
   const id = useId();
+  const locale = useLocale();
+  const t = ui(locale).team;
+  const services = getServices(locale);
+  const tr = (list: readonly Option[], map: Record<string, string>) => list.map((o) => ({ value: o.value, label: map[o.value] ?? o.label }));
+  const langs = tr(teamLanguages, t.langOptions);
+  const hoursList = tr(teamHours, t.hourOptions);
+  const whereList = tr(teamWhere, t.whereOptions);
+  const sizes = tr(teamSizes, t.sizeOptions);
   const [service, setService] = useState<ServiceSlug>("customer-support");
   const [lang, setLang] = useState<string>("ar-en");
   const [hours, setHours] = useState<string>("business");
@@ -54,16 +65,16 @@ export function TeamBuilder() {
   const leads = Math.max(1, Math.ceil(units / 12));
   const key = `${service}-${size}`;
   const label = (list: readonly Option[], v: string) => list.find((o) => o.value === v)?.label ?? "";
-  const href = `/contact?service=${service}&team=${size}&lang=${lang}&hours=${hours}&where=${where}`;
+  const href = lhref(locale, `/contact?service=${service}&team=${size}&lang=${lang}&hours=${hours}&where=${where}`);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
       <div className="grid content-start gap-7">
-        <Choice legend="1. What should the team handle?" name={`${id}-service`} options={services.map((s) => ({ value: s.slug, label: s.name }))} value={service} onChange={(v) => setService(v as ServiceSlug)} />
-        <Choice legend="2. In which languages?" name={`${id}-lang`} options={teamLanguages} value={lang} onChange={setLang} />
-        <Choice legend="3. Which hours?" name={`${id}-hours`} options={teamHours} value={hours} onChange={setHours} />
-        <Choice legend="4. Where should they work?" name={`${id}-where`} options={teamWhere} value={where} onChange={setWhere} />
-        <Choice legend="5. Roughly how many people?" name={`${id}-size`} options={teamSizes} value={size} onChange={setSize} />
+        <Choice legend={t.q1} name={`${id}-service`} options={services.map((s) => ({ value: s.slug, label: s.name }))} value={service} onChange={(v) => setService(v as ServiceSlug)} />
+        <Choice legend={t.q2} name={`${id}-lang`} options={langs} value={lang} onChange={setLang} />
+        <Choice legend={t.q3} name={`${id}-hours`} options={hoursList} value={hours} onChange={setHours} />
+        <Choice legend={t.q4} name={`${id}-where`} options={whereList} value={where} onChange={setWhere} />
+        <Choice legend={t.q5} name={`${id}-size`} options={sizes} value={size} onChange={setSize} />
       </div>
 
       <div className="lg:sticky lg:top-28 lg:self-start">
@@ -71,7 +82,7 @@ export function TeamBuilder() {
           <div className="flex items-center gap-4">
             <ServiceGlyph slug={chosen.slug} size={44} />
             <div>
-              <p className="text-sm text-fg-subtle">Your team outline</p>
+              <p className="text-sm text-fg-subtle">{t.outline}</p>
               <h3 className="type-title">{chosen.name}</h3>
             </div>
           </div>
@@ -87,19 +98,19 @@ export function TeamBuilder() {
           </div>
           <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-fg-subtle">
             <span className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="team-unit team-unit--lead team-unit--legend" /> Team lead: supervision and quality review
+              <span aria-hidden="true" className="team-unit team-unit--lead team-unit--legend" /> {t.lead}
             </span>
             <span className="flex items-center gap-1.5">
-              <span aria-hidden="true" className="team-unit team-unit--legend" /> Team member
+              <span aria-hidden="true" className="team-unit team-unit--legend" /> {t.member}
             </span>
           </p>
 
           <dl className="mt-7 grid gap-3 border-t border-line pt-6 text-sm sm:grid-cols-2">
             {[
-              ["Languages", label(teamLanguages, lang)],
-              ["Hours", label(teamHours, hours)],
-              ["Location", label(teamWhere, where)],
-              ["Team size", sizeOption.label],
+              [t.languages, label(langs, lang)],
+              [t.hours, label(hoursList, hours)],
+              [t.location, label(whereList, where)],
+              [t.size, label(sizes, size)],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="text-fg-subtle">{k}</dt>
@@ -109,7 +120,7 @@ export function TeamBuilder() {
           </dl>
 
           <ol className="mt-7 grid gap-2 border-t border-line pt-6 text-sm text-fg-muted">
-            {["A scoping conversation about your work", "Scope and procedures agreed in writing", "Team selected, trained and supervised, with regular reporting"].map((s, i) => (
+            {t.steps.map((s, i) => (
               <li key={s} className="flex items-center gap-3">
                 <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-[6px] border border-line-strong text-xs font-semibold text-fg">
                   {i + 1}
@@ -121,10 +132,10 @@ export function TeamBuilder() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={href} className="btn btn-primary">
-              Send this outline to JoDesx
+              {t.send}
             </Link>
-            <Link href={chosen.href} className="btn btn-secondary">
-              About {chosen.name}
+            <Link href={lhref(locale, chosen.href)} className="btn btn-secondary">
+              {t.about(chosen.name)}
             </Link>
           </div>
         </article>

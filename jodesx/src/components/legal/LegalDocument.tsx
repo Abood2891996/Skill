@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { lhref, type Locale } from "@/content/i18n";
 import { site } from "@/content/site";
+import { ui } from "@/content/ui";
 
 export interface LegalSection {
   id: string;
@@ -15,6 +17,7 @@ interface LegalDocumentProps {
   /** Plain-language overview shown above the full text. */
   summary?: ReactNode;
   sections: LegalSection[];
+  locale?: Locale;
 }
 
 /**
@@ -30,24 +33,36 @@ export function LegalEntityName() {
 }
 
 /** Shared layout for legal pages: dark header, section index and numbered sections. */
-export function LegalDocument({ title, path, lastUpdated, summary, sections }: LegalDocumentProps) {
+export function LegalDocument({ title, path, lastUpdated, summary, sections, locale = "en" }: LegalDocumentProps) {
+  const ar = locale === "ar";
   return (
     <>
       <div className="surface-dark pt-[calc(var(--header-h)+3.5rem)] pb-14">
         <div className="container-site">
           <Breadcrumbs
             items={[
-              { name: "Home", path: "/" },
+              { name: ui(locale).home, path: lhref(locale, "/") },
               { name: title, path },
             ]}
           />
           <h1 className="type-display-lg mt-10">{title}</h1>
-          <p className="mt-4 text-fg-muted">Last updated: {lastUpdated}</p>
+          <p className="mt-4 text-fg-muted">
+            {ar ? "آخر تحديث:" : "Last updated:"} {lastUpdated}
+          </p>
+          {ar && (
+            <p className="mt-3 max-w-2xl text-sm text-fg-subtle">
+              هذه ترجمة عربية للنص الإنجليزي. إذا اختلف معنى أي بند بين النصين، يُعتمد{" "}
+              <a href={path.replace(/^\/ar/, "")} className="underline underline-offset-4">
+                النص الإنجليزي
+              </a>
+              .
+            </p>
+          )}
         </div>
       </div>
       <div className="surface-light section-pad !pt-14">
         <div className="container-site grid gap-12 lg:grid-cols-[16rem_1fr]">
-          <nav aria-label={`${title} sections`} className="hidden lg:block">
+          <nav aria-label={ar ? `أقسام ${title}` : `${title} sections`} className="hidden lg:block">
             <ol className="sticky top-28 grid gap-2 text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>

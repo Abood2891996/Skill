@@ -1,4 +1,10 @@
 import { InViewPlayer } from "@/components/motion/InViewPlayer";
+import type { Locale } from "@/content/i18n";
+
+const LABELS: Record<Locale, Record<string, string>> = {
+  en: {},
+  ar: { Scope: "النطاق", Team: "الفريق", Quality: "الجودة", Documented: "موثّق", Reviewed: "مراجَع", Reported: "في التقرير" },
+};
 
 /**
  * How a JoDesx engagement comes together, drawn in the Signal vocabulary:
@@ -34,9 +40,10 @@ function lane(y: number) {
 /** Seconds after a pulse starts at which it reaches horizontal distance `x` (gates sit on the straight part). */
 const arrival = (x: number, length: number) => ((x / length) * 1000 * TRAVEL) / 1070;
 
-export function WhyVisual() {
+export function WhyVisual({ locale = "en" }: { locale?: Locale }) {
+  const tr = (label: string) => LABELS[locale][label] ?? label;
   return (
-    <InViewPlayer className="why-visual signal-field relative aspect-[480/290] w-full select-none">
+    <InViewPlayer className="keep-ltr why-visual signal-field relative aspect-[480/290] w-full select-none">
       <svg
         viewBox="0 0 480 290"
         className="absolute inset-0 h-full w-full"
@@ -83,7 +90,7 @@ export function WhyVisual() {
       </svg>
       {LANES.map((l) => (
         <span key={l.label} className="signal-label absolute -translate-y-[calc(100%+7px)]" style={{ left: 0, top: `${(l.y / 290) * 100}%` }}>
-          {l.label}
+          {tr(l.label)}
         </span>
       ))}
       {GATES.map((g) => (
@@ -92,14 +99,14 @@ export function WhyVisual() {
           className="signal-label absolute -translate-x-1/2 -translate-y-[calc(100%+6px)]"
           style={{ left: `${(g.x / 480) * 100}%`, top: `${(36 / 290) * 100}%` }}
         >
-          {g.label}
+          {tr(g.label)}
         </span>
       ))}
       <span
         className="signal-label signal-label-out absolute -translate-x-1/2 translate-y-[20px]"
         style={{ left: `${((OUT.x + 12) / 480) * 100}%`, top: `${(OUT.y / 290) * 100}%` }}
       >
-        Reported
+        {tr("Reported")}
       </span>
     </InViewPlayer>
   );

@@ -1,8 +1,9 @@
-import { qualityPhilosophy } from "@/content/pages";
+import type { Locale } from "@/content/i18n";
+import { getContent } from "@/content/localized";
 
 /** The four-step quality loop, drawn as a closed circuit of units. */
-export function QualityLoop() {
-  const steps = qualityPhilosophy.loop;
+export function QualityLoop({ locale = "en" }: { locale?: Locale }) {
+  const steps = getContent(locale).qualityPhilosophy.loop;
   return (
     <ol className="quality-loop relative grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2">
       {steps.map((s, i) => (

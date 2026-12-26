@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ui } from "@/content/ui";
+import { useLocale } from "@/hooks/useLocale";
 
 /** The words that rotate after "Operations, structured around your". The first is the static, server-rendered one. */
-const WORDS = ["business.", "sales.", "support.", "calls.", "data.", "back office.", "moderation."] as const;
 const INTERVAL_MS = 1700;
 
 /**
@@ -13,6 +14,7 @@ const INTERVAL_MS = 1700;
  */
 export function KineticHeadline({ id, lead }: { id: string; lead: string }) {
   const [index, setIndex] = useState(0);
+  const WORDS = ui(useLocale()).kinetic;
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -29,7 +31,7 @@ export function KineticHeadline({ id, lead }: { id: string; lead: string }) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [WORDS.length]);
 
   return (
     <h1 id={id} className="type-display-xl max-w-[13ch]">

@@ -7,18 +7,24 @@ import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } fr
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { primaryNav } from "@/content/navigation";
-import { services } from "@/content/services";
+import { lhref, localeOf, switchHref } from "@/content/i18n";
+import { getServices } from "@/content/localized";
+import { primaryNavFor } from "@/content/navigation";
+import { ui } from "@/content/ui";
 import { useDismiss } from "@/hooks/useDismiss";
 import { cn } from "@/lib/utils/cn";
 import { MobileMenu } from "./MobileMenu";
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  return href === "/" || href === "/ar" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const locale = localeOf(pathname);
+  const t = ui(locale);
+  const services = getServices(locale);
+  const primaryNav = primaryNavFor(locale);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -80,7 +86,7 @@ export function SiteHeader() {
   };
 
   const closeMobile = useCallback(() => setMobileOpen(false), []);
-  const servicesActive = isActive(pathname, "/services");
+  const servicesActive = isActive(pathname, lhref(locale, "/services"));
 
   return (
     <>
@@ -92,15 +98,15 @@ export function SiteHeader() {
       )}
       onFocusCapture={() => setHidden(false)}
     >
-      <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute left-4 top-3 z-10">
-        Skip to content
+      <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute start-4 top-3 z-10">
+        {t.skip}
       </a>
       <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" className="-m-2 rounded-md p-2" aria-label="JoDesx home">
+        <Link href={lhref(locale, "/")} className="-m-2 rounded-md p-2" aria-label={t.homeLabel}>
           <Logo height={26} decorative />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={t.mainNav} className="hidden items-center gap-1 lg:flex">
           <div ref={servicesRef} className="relative" onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
             <button
               ref={servicesButtonRef}
@@ -117,7 +123,7 @@ export function SiteHeader() {
                 setServicesOpen((o) => !o);
               }}
             >
-              Services
+              {t.services}
               <ChevronDown
                 size={16}
                 aria-hidden="true"
@@ -128,15 +134,15 @@ export function SiteHeader() {
             <div
               id={panelId}
               hidden={!servicesOpen}
-              className="services-panel absolute -left-4 top-full w-[min(44rem,calc(100vw-2rem))] pt-3"
+              className="services-panel absolute -start-4 top-full w-[min(44rem,calc(100vw-2rem))] pt-3"
             >
               <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-navy-800 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
                 <ul className="grid grid-cols-2 gap-px bg-line">
                   {services.map((s) => (
                     <li key={s.slug} className="bg-navy-800 [&:last-child:nth-child(odd)]:col-span-2">
                       <Link
-                        href={s.href}
-                        aria-current={pathname === s.href ? "page" : undefined}
+                        href={lhref(locale, s.href)}
+                        aria-current={pathname === lhref(locale, s.href) ? "page" : undefined}
                         className="group flex h-full gap-4 p-5 transition-colors hover:bg-slate-700/60 focus-visible:bg-slate-700/60"
                       >
                         <ServiceGlyph slug={s.slug} size={36} className="flex-none" />
@@ -149,9 +155,9 @@ export function SiteHeader() {
                   ))}
                 </ul>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4 text-sm">
-                  <span className="text-fg-muted">Not sure which service fits your situation?</span>
-                  <Link href="/services" className="link-signal text-sm">
-                    Compare all services
+                  <span className="text-fg-muted">{t.notSure}</span>
+                  <Link href={lhref(locale, "/services")} className="link-signal text-sm">
+                    {t.compareAll}
                   </Link>
                 </div>
               </div>
@@ -172,24 +178,18 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <CommandMenuButton />
-          {pathname === "/ar" ? (
-            <Link href="/" hrefLang="en" lang="en" className="nav-link text-sm">
-              English
-            </Link>
-          ) : (
-            <Link href="/ar" hrefLang="ar" lang="ar" className="nav-link text-sm">
-              العربية
-            </Link>
-          )}
-          <Link href="/contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
-            Start an inquiry
+          <a href={switchHref(pathname)} hrefLang={t.otherLangCode} lang={t.otherLangCode} className="nav-link text-sm">
+            {t.otherLangName}
+          </a>
+          <Link href={lhref(locale, "/contact")} className="btn btn-primary btn-sm hidden sm:inline-flex">
+            {t.startInquiry}
           </Link>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-[var(--radius-md)] border border-line-strong text-fg lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? t.closeMenu : t.openMenu}
             onClick={() => setMobileOpen((o) => !o)}
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}

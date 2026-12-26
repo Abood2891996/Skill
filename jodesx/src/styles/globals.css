@@ -691,7 +691,38 @@
   letter-spacing: normal !important;
 }
 .lang-ar {
-  font-family: var(--font-instrument), "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
+  font-family: var(--font-arabic), var(--font-instrument), "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
+}
+/* Arabic script needs taller lines than the condensed Latin display type. */
+.lang-ar .type-display-xl,
+.lang-ar .type-display-lg,
+.lang-ar .type-display-md,
+.lang-ar .type-title {
+  font-variation-settings: normal;
+  font-weight: 700;
+}
+.lang-ar .type-display-xl {
+  line-height: 1.3;
+}
+.lang-ar .type-display-lg,
+.lang-ar .type-display-md {
+  line-height: 1.35;
+}
+.lang-ar .type-title {
+  font-weight: 600;
+  line-height: 1.45;
+}
+.lang-ar .type-lead,
+.lang-ar p,
+.lang-ar li {
+  line-height: 1.85;
+}
+.lang-ar .uppercase {
+  text-transform: none;
+}
+/* Diagrams and canvases keep their left-to-right flow inside Arabic pages. */
+.lang-ar .keep-ltr {
+  direction: ltr;
 }
 .lang-ar .job-prose li {
   padding-left: 0;
@@ -859,4 +890,68 @@
 @media (prefers-reduced-motion: reduce) {
   .live-dot, .command-menu[open] .command-menu__panel { animation: none; }
   .spotlight::after { transition: none; }
+}
+
+/* ==========================================================================
+   Right-to-left (Arabic pages under /ar): mirror direction-dependent details.
+   ========================================================================== */
+[dir="rtl"] .link-signal svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .link-signal:hover svg {
+  transform: translateX(-3px) scaleX(-1);
+}
+[dir="rtl"] .service-panel-line {
+  left: auto;
+  right: 0;
+  transform-origin: right;
+}
+[dir="rtl"] .legal-prose ul {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+[dir="rtl"] .legal-prose th,
+[dir="rtl"] .legal-prose td {
+  text-align: right;
+}
+[dir="rtl"] .reason-index {
+  right: auto;
+  left: 1.25rem;
+}
+[dir="rtl"] .nav-link.is-active::after {
+  left: auto;
+  right: 0.875rem;
+}
+[dir="rtl"] .blueprint-connector {
+  left: auto;
+  right: 23.5px;
+}
+[dir="rtl"] .engagement-rail .rail-light {
+  left: auto;
+  right: 4px;
+}
+@media (min-width: 768px) {
+  [dir="rtl"] .blueprint-connector {
+    left: auto;
+    right: calc(50% + 2.25rem);
+  }
+  [dir="rtl"] .blueprint-connector-fill {
+    transform-origin: right center;
+  }
+  [dir="rtl"] .engagement-rail .rail-progress {
+    transform-origin: right center;
+  }
+  [dir="rtl"] .engagement-rail .rail-light {
+    right: 0;
+  }
+  [dir="rtl"] .engagement-rail[data-seen="true"] .rail-light {
+    animation-name: rail-light-h-rtl;
+  }
+}
+@keyframes rail-light-h-rtl {
+  0% { right: -96px; opacity: 0; }
+  6% { opacity: 1; }
+  56% { opacity: 1; }
+  62% { right: 100%; opacity: 0; }
+  100% { right: 100%; opacity: 0; }
 }

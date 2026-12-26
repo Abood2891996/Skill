@@ -19,9 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     { path: "/about", priority: 0.6 },
     { path: "/contact", priority: 0.8 },
-    { path: "/ar", priority: 0.8 },
     { path: "/privacy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
   ];
+  // Arabic version of every page (job postings have their own Arabic slugs above).
+  const arabic = routes
+    .filter((r) => !r.path.startsWith("/careers/") || r.path === "/careers/apply")
+    .map((r) => ({ path: r.path === "/" ? "/ar" : `/ar${r.path}`, priority: Math.max(0.2, r.priority - 0.1) }));
+  routes.push(...arabic);
   return routes.map((r) => ({ url: absoluteUrl(r.path), lastModified: now, changeFrequency: "monthly", priority: r.priority }));
 }
