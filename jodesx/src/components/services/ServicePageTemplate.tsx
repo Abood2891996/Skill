@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { OperationsBlueprint } from "@/components/interactive/OperationsBlueprint";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -6,16 +5,24 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section, SectionHeader } from "@/components/ui/Section";
-import { services } from "@/content/services";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import { getContent } from "@/content/bundle";
 import type { Service } from "@/content/types";
-import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from "@/lib/seo/structured-data";
+import { fmt, getUi, type Locale } from "@/i18n";
+import { faqJsonLd, serviceJsonLd } from "@/lib/seo/structured-data";
+import { crumbsJsonLd } from "@/views/shared";
 import { ServiceGlyph } from "./ServiceGlyph";
 
 /** Shared layout for every service page; all content comes from src/content/services.ts. */
-export function ServicePageTemplate({ service }: { service: Service }) {
+export function ServicePageTemplate({ service, locale = "en" }: { service: Service; locale?: Locale }) {
+  const { services } = getContent(locale);
+  const ui = getUi(locale);
+  const t = ui.service;
+  // English runs the name into a sentence ("Discuss customer support"); Arabic keeps it as is.
+  const inline = locale === "en" ? service.name.toLowerCase() : service.name;
   const crumbs = [
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
+    { name: ui.common.home, path: "/" },
+    { name: ui.common.services, path: "/services" },
     { name: service.name, path: service.href },
   ];
   const related = services.filter((s) => s.slug !== service.slug);
@@ -27,11 +34,12 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         title={service.hero.title}
         lead={service.hero.lead}
         crumbs={crumbs}
+        crumbLabel={ui.common.breadcrumb}
         aside={
           <div className="panel p-6 sm:p-8">
             <div className="flex items-center gap-4">
               <ServiceGlyph slug={service.slug} size={44} />
-              <h2 className="font-semibold">Signs this service could help</h2>
+              <h2 className="font-semibold">{t.signs}</h2>
             </div>
             <ul className="mt-6 grid gap-4">
               {service.problems.map((p) => (
@@ -44,9 +52,9 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           </div>
         }
       >
-        <ButtonLink href={contactHref}>Discuss {service.name.toLowerCase()}</ButtonLink>
+        <ButtonLink href={contactHref}>{fmt(t.discuss, { name: inline })}</ButtonLink>
         <ButtonLink href="#workflow" variant="secondary">
-          See the workflow
+          {t.seeWorkflow}
         </ButtonLink>
       </PageHero>
 
@@ -62,7 +70,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         </ul>
         {service.channels && (
           <div className="mt-10 flex flex-wrap items-center gap-3">
-            <h3 className="mr-2 font-semibold">{service.channels.title}</h3>
+            <h3 className="me-2 font-semibold">{service.channels.title}</h3>
             <ul className="flex flex-wrap gap-2">
               {service.channels.items.map((c) => (
                 <li key={c} className="rounded-[var(--radius-sm)] border border-line-strong px-3 py-1 text-sm text-fg-muted">
@@ -83,12 +91,12 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <Section surface="dark" id="workflow" labelledBy="workflow-title">
         <SectionHeader
           id="workflow-title"
-          kicker="Operations Blueprint"
-          title={`How ${service.name.toLowerCase()} work flows`}
+          kicker={t.blueprintKicker}
+          title={fmt(t.workflowTitle, { name: inline })}
           size="md"
         />
         <div className="mt-10">
-          <OperationsBlueprint initial={service.slug} lockService />
+          <OperationsBlueprint services={[service]} initial={service.slug} lockService />
         </div>
       </Section>
 
@@ -109,19 +117,19 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <Section surface="paper" labelledBy="usecases-title">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeader id="usecases-title" title="Where it is typically used" size="md" />
+            <SectionHeader id="usecases-title" title={t.useCases} size="md" />
             <ul className="mt-8 border-t border-line">
               {service.useCases.map((u) => (
                 <li key={u.title} className="flex flex-col gap-1 border-b border-line py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <h3 className="font-semibold">{u.title}</h3>
-                  <p className="text-fg-muted sm:max-w-[24rem] sm:text-right">{u.body}</p>
+                  <p className="text-fg-muted sm:max-w-[24rem] sm:text-end">{u.body}</p>
                 </li>
               ))}
             </ul>
           </div>
           <div>
             <h2 className="type-display-md" id="engagement-title">
-              Ways to engage
+              {t.engage}
             </h2>
             <ul className="mt-8 grid gap-4" aria-labelledby="engagement-title">
               {service.engagement.map((e) => (
@@ -137,12 +145,12 @@ export function ServicePageTemplate({ service }: { service: Service }) {
 
       <Section surface="light" labelledBy="service-faq-title">
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <SectionHeader id="service-faq-title" title="Common questions" size="md" />
+          <SectionHeader id="service-faq-title" title={t.faq} size="md" />
           <FaqList faqs={service.faqs} />
         </div>
         <nav aria-labelledby="related-title" className="mt-20 border-t border-line pt-10">
           <h2 id="related-title" className="text-sm font-semibold text-fg-muted">
-            Other JoDesx services
+            {t.related}
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {related.map((r) => (
@@ -160,11 +168,18 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <ClosingCta
         title={service.cta.title}
         body={service.cta.body}
-        primary={{ label: `Discuss ${service.name.toLowerCase()}`, href: contactHref }}
-        secondary={{ label: "How we work", href: "/how-we-work" }}
+        primary={{ label: fmt(t.discuss, { name: inline }), href: contactHref }}
+        secondary={{ label: ui.common.howWeWork, href: "/how-we-work" }}
+        locale={locale}
       />
 
-      <JsonLd data={[serviceJsonLd(service), faqJsonLd(service.faqs), breadcrumbJsonLd(crumbs)]} />
+      <JsonLd
+        data={[
+          serviceJsonLd(service, locale),
+          faqJsonLd(service.faqs),
+          crumbsJsonLd(locale, crumbs),
+        ]}
+      />
     </>
   );
 }

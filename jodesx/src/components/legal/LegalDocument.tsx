@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { site } from "@/content/site";
+import { fmt, getUi, type Locale } from "@/i18n";
 
 export interface LegalSection {
   id: string;
@@ -15,6 +16,7 @@ interface LegalDocumentProps {
   /** Plain-language overview shown above the full text. */
   summary?: ReactNode;
   sections: LegalSection[];
+  locale?: Locale;
 }
 
 /**
@@ -30,24 +32,26 @@ export function LegalEntityName() {
 }
 
 /** Shared layout for legal pages: dark header, section index and numbered sections. */
-export function LegalDocument({ title, path, lastUpdated, summary, sections }: LegalDocumentProps) {
+export function LegalDocument({ title, path, lastUpdated, summary, sections, locale = "en" }: LegalDocumentProps) {
+  const ui = getUi(locale);
   return (
     <>
       <div className="surface-dark pt-[calc(var(--header-h)+3.5rem)] pb-14">
         <div className="container-site">
           <Breadcrumbs
+            label={ui.common.breadcrumb}
             items={[
-              { name: "Home", path: "/" },
+              { name: ui.common.home, path: "/" },
               { name: title, path },
             ]}
           />
           <h1 className="type-display-lg mt-10">{title}</h1>
-          <p className="mt-4 text-fg-muted">Last updated: {lastUpdated}</p>
+          <p className="mt-4 text-fg-muted">{fmt(ui.legal.lastUpdated, { date: lastUpdated })}</p>
         </div>
       </div>
       <div className="surface-light section-pad !pt-14">
         <div className="container-site grid gap-12 lg:grid-cols-[16rem_1fr]">
-          <nav aria-label={`${title} sections`} className="hidden lg:block">
+          <nav aria-label={fmt(ui.legal.sections, { title })} className="hidden lg:block">
             <ol className="sticky top-28 grid gap-2 text-sm">
               {sections.map((s, i) => (
                 <li key={s.id}>

@@ -23,6 +23,9 @@ export const jobFrontMatter = z.object({
   cv: z.enum(["yes", "no"], { error: "cv must be yes or no" }).optional(),
   /** "no" makes the "Why are you a good fit?" answer optional for this role. Defaults to "yes". */
   motivation: z.enum(["yes", "no"], { error: "motivation must be yes or no" }).optional(),
+  /** Optional wording for the application form's "Why are you a good fit?" field, for roles where a CV-style answer doesn't fit. */
+  formMessageLabel: z.string().min(3).max(80).optional(),
+  formMessageHint: z.string().min(3).max(160).optional(),
   /** Language of this posting. Defaults to "en". */
   lang: z.enum(["en", "ar"], { error: "lang must be en or ar" }).optional(),
   /** For a translated posting: the file name (without .md) of the original job. */

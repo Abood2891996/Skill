@@ -15,7 +15,7 @@ export function ServiceGlyph({ slug, className, size = 48 }: { slug: ServiceSlug
       width={size}
       height={size}
       fill="none"
-      className={cn("service-glyph", className)}
+      className={cn("service-glyph rtl:-scale-x-100", className)}
       aria-hidden="true"
       focusable="false"
     >

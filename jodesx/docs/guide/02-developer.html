@@ -75,13 +75,16 @@ npm run dev                    # http://localhost:3000</pre>
   <ul>
     <li>Every page is statically prerendered at build time. Only <code>/api/contact</code> and <code>/api/careers/apply</code> run on the server (Node runtime).</li>
     <li>Job pages use <code>generateStaticParams</code> with <code>dynamicParams = false</code>: a job exists only if its Markdown file existed at build time.</li>
-    <li><code>app/template.tsx</code> wraps routes in <code>RouteTransition</code>, which fades content in <em>only on client-side navigations</em>. Never fade the first paint from opacity 0 — Chrome then records no LCP (this bug was found and fixed).</li>
+    <li><strong>Two languages, two root layouts.</strong> English pages live in <code>src/app/(en)/</code> (URLs unchanged), Arabic pages in <code>src/app/(ar)/ar/</code> (<code>/ar/...</code>). Both layouts render <code>components/layout/SiteShell</code> with their locale; see B15.</li>
+    <li><code>template.tsx</code> (one per language group) wraps routes in <code>RouteTransition</code>, which fades content in <em>only on client-side navigations</em>. Never fade the first paint from opacity 0 — Chrome then records no LCP (this bug was found and fixed).</li>
   </ul>
 
   <h3>Content model (<code>src/content/</code>)</h3>
   <table class="compact">
     <tbody>
-      <tr><td style="width:24%"><code>types.ts</code></td><td><code>ServiceSlug</code> union, <code>Service</code>, <code>BlueprintStage</code>, <code>Faq</code>, <code>TextBlock</code>. Adding a slug makes TypeScript flag every place that must handle it.</td></tr>
+      <tr><td style="width:24%"><code>bundle.ts</code></td><td>Collects all content of one language (<code>getContent(locale)</code>). The Arabic bundle <code>ar/index.ts</code> must have the same shape (TypeScript checks it).</td></tr>
+      <tr><td><code>copy.ts</code> / <code>ar/copy.ts</code></td><td>Page headings, leads, calls to action and page metadata (titles and descriptions).</td></tr>
+      <tr><td><code>types.ts</code></td><td><code>ServiceSlug</code> union, <code>Service</code>, <code>BlueprintStage</code>, <code>Faq</code>, <code>TextBlock</code>. Adding a slug makes TypeScript flag every place that must handle it.</td></tr>
       <tr><td><code>services.ts</code></td><td>Six <code>Service</code> objects: hero, problems, capabilities, workflow (feeds the Operations Blueprint), quality, use cases, engagement, FAQs, CTA, SEO meta. Exports <code>services</code>, <code>getService()</code>.</td></tr>
       <tr><td><code>pages.ts</code></td><td>Home, About, process steps, engagement flow, challenge selector entries, quality loop, environments, engagement models, comparison rows, general FAQs.</td></tr>
       <tr><td><code>why.ts</code></td><td>Why JoDesx: hero, core/more reasons, comparison table, commitments.</td></tr>
@@ -119,13 +122,14 @@ npm run dev                    # http://localhost:3000</pre>
     <li><strong>Signal motion</strong> — <code>signal.css</code>. Every animation has a reduced-motion still frame.</li>
     <li><strong>Brand rules</strong> — see <code>docs/BRAND-GUIDELINES.md</code>. Sentence case; no all-caps eyebrows; numbered markers only for real sequences.</li>
   </ul>
-  <div class="callout tip"><p><strong>Change the brand colours:</strong> edit hex values in <code>tokens.css</code> only. <strong>Change the font:</strong> replace the file in <code>src/app/fonts/</code> and the <code>localFont</code> call in <code>app/layout.tsx</code>; keep the <code>--font-instrument</code> variable name or update <code>globals.css</code>. The OG images load the <code>.woff</code> files in the same folder.</p></div>
+  <div class="callout tip"><p><strong>Change the brand colours:</strong> edit hex values in <code>tokens.css</code> only. <strong>Change the font:</strong> replace the file in <code>src/app/fonts/</code> and the <code>localFont</code> call in <code>src/lib/fonts.ts</code> (Arabic: <code>src/lib/fonts-arabic.ts</code>, IBM Plex Sans Arabic); keep the <code>--font-instrument</code> variable name or update <code>globals.css</code>. The OG images load the <code>.woff</code> files in the same folder.</p></div>
 </section>
 
 <section id="b5">
   <h2><span class="num">B5</span> Recipe: add a new page</h2>
   <ol class="steps">
-    <li>Create <code>src/app/partners/page.tsx</code> (folder name = URL):</li>
+    <li>Write the page once as a view that takes the language: <code>src/views/PartnersView.tsx</code>, reading its text from <code>getContent(locale).copy</code> (add a <code>partnersPage</code> block to <code>copy.ts</code> <em>and</em> <code>ar/copy.ts</code>).</li>
+    <li>Add two thin route files: <code>src/app/(en)/partners/page.tsx</code> and <code>src/app/(ar)/ar/partners/page.tsx</code>, each rendering the view with its locale and exporting <code>metadata</code> from <code>createMetadata({ ..., locale })</code>. A single-language page is written directly, like the example below:</li>
   </ol>
 <pre>import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -171,7 +175,8 @@ export default function PartnersPage() {
     <li><code>src/components/services/ServiceGlyph.tsx</code> — add a glyph to <code>GLYPHS</code> (48-unit grid; lanes, gates, a <code>.glyph-unit</code> square).</li>
     <li><code>src/content/pages.ts</code> — add a value for the new slug in every <code>comparisonRows</code> row (required by type); optionally add <code>challenges</code> and <code>environments</code> entries.</li>
     <li><code>src/lib/validation/contact.ts</code> — add it to <code>serviceOptions</code> (form dropdown + email label).</li>
-    <li>Create <code>src/app/services/sales-support/page.tsx</code> and <code>opengraph-image.tsx</code> by copying an existing service folder and changing the slug.</li>
+    <li>Create <code>src/app/(en)/services/sales-support/page.tsx</code> and <code>opengraph-image.tsx</code>, and <code>src/app/(ar)/ar/services/sales-support/page.tsx</code>, by copying an existing service folder and changing the slug.</li>
+    <li>Arabic: add the service to <code>src/content/ar/services.ts</code>, the comparison rows in <code>src/content/ar/pages.ts</code>, and its name in <code>contact.options.services</code> of <code>src/i18n/ui/ar.ts</code>.</li>
     <li>Optional: add a job team in <code>src/lib/careers/job-schema.ts</code> (<code>jobTeams</code>).</li>
     <li>Run <code>npm run check</code> and the browser suite; check the Blueprint layout (it is designed for five stages per service).</li>
   </ol>
@@ -236,11 +241,12 @@ export default function PartnersPage() {
 <section id="b10">
   <h2><span class="num">B10</span> SEO</h2>
   <ul>
-    <li><code>lib/seo/metadata.ts</code> — <code>createMetadata({title, description, path})</code>: title template “… | JoDesx”, canonical, Open Graph, Twitter.</li>
+    <li><code>lib/seo/metadata.ts</code> — <code>createMetadata({title, description, path, locale})</code>: title template “… | JoDesx”, canonical per language, <code>hreflang</code> alternates (en / ar / x-default), Open Graph, Twitter. Pass <code>bilingual: false</code> for pages in one language only (job postings).</li>
     <li><code>lib/seo/structured-data.ts</code> — Organization, WebSite, Service, FAQPage, BreadcrumbList builders; render with <code>&lt;JsonLd data={…} /&gt;</code>.</li>
     <li><code>app/sitemap.ts</code>, <code>app/robots.ts</code> — generated; <code>/api/</code> disallowed.</li>
     <li><code>lib/seo/og-image.tsx</code> — branded 1200×630 social images; used by <code>opengraph-image.tsx</code> files (root + services).</li>
-    <li>Google Search Console verification: <code>verification.google</code> in <code>app/layout.tsx</code> — keep it.</li>
+    <li>The Arabic social card is a static image, <code>public/brand/jodesx-og-ar.png</code>, made by <code>node scripts/build-og-ar.cjs</code> (next/og cannot shape Arabic script).</li>
+    <li>Google Search Console verification: <code>verification.google</code> in <code>components/layout/SiteShell.tsx</code> — keep it.</li>
   </ul>
 </section>
 
@@ -273,6 +279,9 @@ export default function PartnersPage() {
     <li><strong>Apostrophes in JSX text</strong> — use <code>&amp;rsquo;</code> (lint rule <code>react/no-unescaped-entities</code>).</li>
     <li><strong><code>NEXT_PUBLIC_*</code> variables</strong> are inlined at build: change → redeploy.</li>
     <li><strong>Restarting a local production server</strong> after a rebuild: stop the old <code>next-server</code> process first, or it serves stale chunks (500s).</li>
+    <li><strong>Arabic text</strong> — never add <code>letter-spacing</code> to Arabic (it pulls joined letters apart; <code>styles/rtl.css</code> resets it), and give Arabic display type more line height than Latin.</li>
+    <li><strong>Direction</strong> — use logical utilities (<code>ms-</code>, <code>pe-</code>, <code>start-</code>, <code>text-start</code>, <code>border-s</code>) instead of left/right, and <code>rtl:-scale-x-100</code> on arrows. Drawings made with physical coordinates (canvas, SVG diagrams) are mirrored in code.</li>
+    <li><strong>Switching language</strong> reloads the page: each language has its own root layout.</li>
     <li><strong>Vercel body limit</strong> — 4.5 MB per request; the CV cap (4 MB) stays below it.</li>
   </ul>
 </section>
@@ -284,6 +293,18 @@ export default function PartnersPage() {
     <li><strong>Major upgrades</strong> (Next, React, Tailwind, Zod): read the official upgrade guides; upgrade one at a time on a branch; check the Vercel preview.</li>
     <li><strong>Security</strong>: <code>npm audit</code>; rotate the Resend key if exposed; review GitHub/Vercel access yearly.</li>
     <li><strong>Docs</strong>: keep <code>jodesx/docs/</code> current — especially <code>PROJECT-STATUS.md</code> — and rebuild this guide with <code>node scripts/build-guide.cjs</code>.</li>
+  </ul>
+</section>
+
+<section id="b15">
+  <h2><span class="num">B15</span> The Arabic site (languages and right-to-left)</h2>
+  <ul>
+    <li><strong>Addresses:</strong> English at the root (<code>/services</code>), Arabic under <code>/ar</code> (<code>/ar/services</code>). Job postings keep their own language and URL. No automatic redirect: visitors switch with the English / العربية button, and the choice is remembered in the browser.</li>
+    <li><strong>Helpers</strong> (<code>src/i18n/</code>): <code>localizePath</code> adds <code>/ar</code> to internal links, <code>counterpartPath</code> gives the same page in the other language, <code>fmt</code> fills <code>{placeholders}</code>, <code>plural</code> picks Arabic plural forms (zero, one, two, few, many).</li>
+    <li><strong>Interface words</strong> (buttons, labels, form errors): <code>src/i18n/ui/en.ts</code> and <code>ar.ts</code>, delivered to client components by <code>LocaleProvider</code> (<code>useLocale</code>, <code>useUi</code>). Links inside components use <code>ui/LocaleLink</code>, which adds <code>/ar</code> automatically.</li>
+    <li><strong>Pages</strong> are written once in <code>src/views/</code> and rendered by a thin route file in each language group.</li>
+    <li><strong>Right-to-left</strong>: <code>&lt;html dir="rtl"&gt;</code> plus logical utilities flip the layout; <code>styles/rtl.css</code> holds Arabic typography and the decorative pieces drawn with left/right (closing lanes, Blueprint connector, engagement rail). The hero canvas, the Why JoDesx diagram and the reduced-motion hero are mirrored in their components.</li>
+    <li><strong>Tests:</strong> <code>tests/i18n.test.ts</code> checks the link helpers and Arabic plurals, that the Arabic dictionary covers every English key, and that the Arabic copy has no translationese (قام بـ، الخاص بك، يتم), superlatives or extra languages.</li>
   </ul>
 </section>
 

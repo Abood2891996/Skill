@@ -1,11 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { challenges } from "@/content/pages";
-import { getService } from "@/content/services";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import type { Challenge } from "@/content/pages";
+import type { ServiceSlug } from "@/content/types";
+import { fmt } from "@/i18n/config";
+import { useUi } from "@/i18n/LocaleProvider";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -13,7 +15,8 @@ import { cn } from "@/lib/utils/cn";
  * to theirs and get a matching service, a short diagnosis and a first step.
  * Built on native radio inputs, so arrow-key navigation works by default.
  */
-export function ChallengeSelector() {
+export function ChallengeSelector({ challenges, services }: { challenges: Challenge[]; services: { slug: ServiceSlug; name: string; href: string }[] }) {
+  const { challenge: t } = useUi();
   const name = useId();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -29,12 +32,12 @@ export function ChallengeSelector() {
     }
   };
   const selected = challenges.find((c) => c.id === selectedId) ?? null;
-  const service = selected ? getService(selected.service) : null;
+  const service = selected ? (services.find((s) => s.slug === selected.service) ?? null) : null;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
       <fieldset>
-        <legend className="mb-4 text-sm font-medium text-fg-muted">Choose the challenge closest to yours</legend>
+        <legend className="mb-4 text-sm font-medium text-fg-muted">{t.legend}</legend>
         <div className="grid gap-2">
           {challenges.map((c) => {
             const checked = c.id === selectedId;
@@ -76,23 +79,24 @@ export function ChallengeSelector() {
             <div className="flex items-center gap-4">
               <ServiceGlyph slug={service.slug} size={44} />
               <div>
-                <p className="text-sm text-fg-subtle">Recommended service</p>
+                <p className="text-sm text-fg-subtle">{t.recommended}</p>
                 <h3 className="type-title">{service.name}</h3>
               </div>
             </div>
             <p className="mt-6 text-fg-muted">{selected.diagnosis}</p>
             <div className="mt-6 border-t border-line pt-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
-                <span className="size-2 bg-cyan-400" aria-hidden="true" />A sensible first step
+                <span className="size-2 bg-cyan-400" aria-hidden="true" />
+                {t.firstStep}
               </p>
               <p className="mt-1.5 text-fg">{selected.firstStep}</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={`/contact?service=${service.slug}&challenge=${selected.id}`} className="btn btn-primary">
-                Discuss this challenge
+                {t.discuss}
               </Link>
               <Link href={service.href} className="btn btn-secondary">
-                About {service.name}
+                {fmt(t.about, { name: service.name })}
               </Link>
             </div>
           </article>
@@ -100,7 +104,7 @@ export function ChallengeSelector() {
           <div className="grid min-h-72 place-items-center rounded-[var(--radius-lg)] border border-dashed border-line-strong p-8 text-center">
             <div className="max-w-xs">
               <span aria-hidden="true" className="mx-auto mb-5 block size-3 bg-violet-600" />
-              <p className="text-fg-muted">Select a challenge to see which service addresses it and where a first conversation would start.</p>
+              <p className="text-fg-muted">{t.empty}</p>
             </div>
           </div>
         )}

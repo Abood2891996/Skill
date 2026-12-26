@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/** The words that rotate after "Operations, structured around your". The first is the static, server-rendered one. */
-const WORDS = ["business.", "sales.", "support.", "calls.", "data.", "back office.", "moderation."] as const;
 const INTERVAL_MS = 1700;
 
 /**
@@ -11,7 +9,8 @@ const INTERVAL_MS = 1700;
  * Screen readers and search engines get the plain sentence; the animation is
  * decorative, pauses when the tab is hidden, and is off for reduced motion.
  */
-export function KineticHeadline({ id, lead }: { id: string; lead: string }) {
+/** `words` rotate after `lead`; the first is the static, server-rendered one (copy.home.kinetic). */
+export function KineticHeadline({ id, lead, words: WORDS }: { id: string; lead: string; words: readonly string[] }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -29,7 +28,7 @@ export function KineticHeadline({ id, lead }: { id: string; lead: string }) {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [WORDS.length]);
 
   return (
     <h1 id={id} className="type-display-xl max-w-[13ch]">

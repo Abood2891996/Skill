@@ -1,23 +1,26 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { primaryNav } from "@/content/navigation";
-import { services } from "@/content/services";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import { useUi } from "@/i18n/LocaleProvider";
+import type { HeaderNav } from "./SiteHeader";
 import { cn } from "@/lib/utils/cn";
 
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
   pathname: string;
+  nav: HeaderNav;
 }
 
 /**
  * Full-height mobile navigation. Traps focus while open, closes on Escape,
  * locks page scroll, and returns focus to the toggle on close.
  */
-export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, pathname, nav }: MobileMenuProps) {
+  const { common, header } = useUi();
+  const { primary: primaryNav, services } = nav;
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,8 +69,8 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       hidden={!open}
       className="mobile-menu surface-dark fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto border-t border-line bg-navy-900 lg:hidden"
     >
-      <nav aria-label="Mobile" className="container-site flex min-h-full flex-col py-8">
-        <p className="kicker mb-4">Services</p>
+      <nav aria-label={header.mobileNav} className="container-site flex min-h-full flex-col py-8">
+        <p className="kicker mb-4">{common.services}</p>
         <ul className="grid gap-2">
           {services.map((s) => (
             <li key={s.slug}>
@@ -86,7 +89,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           ))}
           <li>
             <Link href="/services" className="link-signal mt-2 text-sm">
-              Compare all services
+              {header.compareAll}
             </Link>
           </li>
         </ul>
@@ -107,7 +110,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
 
         <div className="mt-auto pt-10">
           <Link href="/contact" className="btn btn-primary w-full">
-            Start an inquiry
+            {common.startInquiry}
           </Link>
         </div>
       </nav>

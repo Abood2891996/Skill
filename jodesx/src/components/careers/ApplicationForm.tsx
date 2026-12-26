@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { AlertCircle, Check, FileText, LoaderCircle, Upload, X } from "lucide-react";
 import { Field, Select, TextArea, TextInput } from "@/components/forms/fields";
@@ -88,7 +88,7 @@ const STRINGS = {
     phoneHint: "مع مفتاح الدولة، مثل ‎+966",
     location: "المدينة والدولة",
     locationPlaceholder: "مثال: الرياض، السعودية",
-    experience: "عملك",
+    experience: "خبرتك",
     cv: "السيرة الذاتية",
     optional: "(اختياري)",
     drop: "اسحب سيرتك الذاتية هنا أو اضغط لاختيار ملف",
@@ -100,9 +100,9 @@ const STRINGS = {
     choose: "اختر",
     availability: { immediately: "فورًا", "2-weeks": "خلال أسبوعين", "1-month": "خلال شهر", later: "بعد أكثر من شهر" } as Record<string, string>,
     profile: "رابط LinkedIn أو أعمالك",
-    message: "حدّثنا عن عملك",
-    messageHint: "نوع عملك، ومكانه، ونوع جوالك.",
-    consent: ["أوافق على أن تستخدم JoDesx بياناتي لتقييم طلبي، كما هو موضّح في", "سياسة الخصوصية"],
+    message: "لماذا تناسبك هذه الوظيفة؟",
+    messageHint: "بضع جمل عن خبرتك ونقاط قوّتك، وما يجذبك إلى هذا العمل.",
+    consent: ["أوافق على أن تستخدم JoDesx بياناتي وسيرتي الذاتية لتقييم طلبي، وفق ما توضّحه", "سياسة الخصوصية"],
     send: "إرسال الطلب",
     sending: "جارٍ إرسال الطلب…",
     usedFor: "تُستخدم بياناتك للتوظيف فقط.",
@@ -124,7 +124,7 @@ const STRINGS = {
       languages: "اكتب اللغات التي تتكلمها.",
       availability: "اختر متى تستطيع البدء.",
       profileUrl: "اكتب رابطًا كاملًا يبدأ بـ https://",
-      message: "اكتب نبذة قصيرة (50 حرفًا على الأقل) أو اتركها فارغة.",
+      message: "اكتب نبذة لا تقل عن 50 حرفًا.",
       consent: "يجب الموافقة على سياسة الخصوصية.",
       cv: "أرفق السيرة الذاتية بصيغة PDF أو Word، بحجم 4 ميغابايت أو أقل.",
     } as Partial<Record<ApplicationField, string>>,
@@ -146,10 +146,28 @@ interface ApplicationFormProps {
   messageRequired?: boolean;
   /** Interface language. */
   locale?: "en" | "ar";
+  /** Per-role wording for the "Why are you a good fit?" field (job front matter). */
+  messageLabel?: string;
+  messageHint?: string;
 }
 
-export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = true, messageRequired = true, locale = "en" }: ApplicationFormProps) {
-  const t = STRINGS[locale];
+export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = true, messageRequired = true, locale = "en", messageLabel, messageHint }: ApplicationFormProps) {
+  const base = STRINGS[locale];
+  // Hands-on roles without a CV (cv: no) ask about the applicant's work rather than their experience.
+  const handsOnAr = locale === "ar" && !cvRequired;
+  const t = {
+    ...base,
+    ...(handsOnAr
+      ? { experience: "عملك", consent: ["أوافق على أن تستخدم JoDesx بياناتي لتقييم طلبي، كما هو موضّح في", "سياسة الخصوصية"] }
+      : {}),
+    message: messageLabel ?? base.message,
+    messageHint: messageHint ?? base.messageHint,
+    fieldErrors: {
+      ...base.fieldErrors,
+      // An optional note may be left empty; say so in the message.
+      ...(locale === "ar" && !messageRequired ? { message: "اكتب نبذة قصيرة (50 حرفًا على الأقل) أو اتركها فارغة." } : {}),
+    },
+  };
   const localize = (found: Partial<Record<ApplicationField, string>>) => {
     if (locale === "en") return found;
     const out: Partial<Record<ApplicationField, string>> = {};
@@ -434,7 +452,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
         </Field>
       </fieldset>
 
-      <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute start-[-10000px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="app-website">Website</label>
         <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>

@@ -1,17 +1,28 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { services } from "@/content/services";
-import type { ServiceSlug } from "@/content/types";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import type { BlueprintStage, ServiceSlug } from "@/content/types";
+import { fmt } from "@/i18n/config";
+import { useLocale, useUi } from "@/i18n/LocaleProvider";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils/cn";
 
 const STEP_MS = 3200;
 
+/** The slice of a service the blueprint shows (kept small: it is passed to the client). */
+export interface BlueprintService {
+  slug: ServiceSlug;
+  name: string;
+  href: string;
+  workflowIntro: string;
+  workflow: BlueprintStage[];
+}
+
 interface OperationsBlueprintProps {
+  services: BlueprintService[];
   /** Service shown first. */
   initial?: ServiceSlug;
   /** Hide the service tabs (used on individual service pages). */
@@ -25,7 +36,9 @@ interface OperationsBlueprintProps {
  * A conceptual, interactive view of how work moves through each service.
  * It shows process structure only — never live or simulated operational data.
  */
-export function OperationsBlueprint({ initial = "customer-support", lockService = false, labelledBy }: OperationsBlueprintProps) {
+export function OperationsBlueprint({ services, initial = "customer-support", lockService = false, labelledBy }: OperationsBlueprintProps) {
+  const { blueprint: t, common } = useUi();
+  const rtl = useLocale() === "ar";
   const uid = useId();
   const reducedMotion = usePrefersReducedMotion();
   const [slug, setSlug] = useState<ServiceSlug>(initial);
@@ -60,13 +73,16 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
     setStageIndex(0);
     const index = services.findIndex((s) => s.slug === next);
     tabRefs.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, []);
+  }, [services]);
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = services.length - 1;
+    // Arrow keys follow the reading direction: in Arabic, ArrowLeft moves forward.
+    const forward = rtl ? "ArrowLeft" : "ArrowRight";
+    const back = rtl ? "ArrowRight" : "ArrowLeft";
     const target =
-      e.key === "ArrowRight" ? (index === last ? 0 : index + 1)
-      : e.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      e.key === forward ? (index === last ? 0 : index + 1)
+      : e.key === back ? (index === 0 ? last : index - 1)
       : e.key === "Home" ? 0
       : e.key === "End" ? last
       : null;
@@ -95,7 +111,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
           <div
             role="tablist"
             aria-labelledby={labelledBy}
-            aria-label={labelledBy ? undefined : "Choose a service"}
+            aria-label={labelledBy ? undefined : t.chooseService}
             className="flex snap-x overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {services.map((s, i) => {
@@ -114,7 +130,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
                   onClick={() => selectService(s.slug)}
                   onKeyDown={(e) => onTabKey(e, i)}
                   className={cn(
-                    "group relative flex flex-1 snap-start items-center gap-2.5 whitespace-nowrap px-4 py-5 text-left transition-colors xl:px-5",
+                    "group relative flex flex-1 snap-start items-center gap-2.5 whitespace-nowrap px-4 py-5 text-start transition-colors xl:px-5",
                     selected ? "text-fg" : "text-fg-subtle hover:text-fg-muted",
                   )}
                 >
@@ -123,7 +139,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-4 bottom-0 h-0.5 origin-left bg-cyan-400 transition-transform duration-500 ease-signal xl:inset-x-5",
+                      "absolute inset-x-4 bottom-0 h-0.5 origin-left rtl:origin-right bg-cyan-400 transition-transform duration-500 ease-signal xl:inset-x-5",
                       selected ? "scale-x-100" : "scale-x-0",
                     )}
                   />
@@ -138,7 +154,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
         id={panelId}
         role={lockService ? "group" : "tabpanel"}
         aria-labelledby={lockService ? undefined : `${uid}-tab-${slug}`}
-        aria-label={lockService ? `${service.name} workflow` : undefined}
+        aria-label={lockService ? fmt(t.workflowOf, { name: service.name }) : undefined}
         className="relative p-5 sm:p-8 lg:p-10"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -151,7 +167,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
               aria-pressed={!autoplay}
             >
               {autoplay ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-              {autoplay ? "Pause walkthrough" : "Play walkthrough"}
+              {autoplay ? t.pause : t.play}
             </button>
           )}
         </div>
@@ -162,7 +178,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
             const active = i === stageIndex;
             const passed = i < stageIndex;
             return (
-              <li key={s.id} className="relative pb-8 pl-16 last:pb-0 md:pb-0 md:pl-0">
+              <li key={s.id} className="relative pb-8 ps-16 last:pb-0 md:pb-0 md:ps-0">
                 {i < stages.length - 1 && (
                   <span aria-hidden="true" className="blueprint-connector">
                     <span className="blueprint-connector-fill" data-on={i < stageIndex} />
@@ -172,11 +188,11 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
                   type="button"
                   onClick={() => chooseStage(i)}
                   aria-pressed={active}
-                  className="group flex w-full flex-col items-start gap-0 text-left md:items-center md:text-center"
+                  className="group flex w-full flex-col items-start gap-0 text-start md:items-center md:text-center"
                 >
                   <span
                     className={cn(
-                      "blueprint-node absolute left-0 top-0 grid size-12 place-items-center rounded-[14px] border bg-navy-900 text-sm font-semibold transition-all duration-500 ease-signal md:relative md:size-14",
+                      "blueprint-node absolute start-0 top-0 grid size-12 place-items-center rounded-[14px] border bg-navy-900 text-sm font-semibold transition-all duration-500 ease-signal md:relative md:size-14",
                       active
                         ? "border-cyan-400 text-fg shadow-[0_0_0_6px_rgb(53_214_232/0.1),0_0_30px_-4px_rgb(53_214_232/0.55)]"
                         : passed
@@ -187,7 +203,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
                     {active ? <span className="size-3 bg-violet-400" aria-hidden="true" /> : <span aria-hidden="true">{i + 1}</span>}
                   </span>
                   <span className={cn("block pt-2.5 font-semibold transition-colors md:mt-4 md:pt-0", active ? "text-fg" : "text-fg-muted")}>
-                    <span className="sr-only">Step {i + 1}: </span>
+                    <span className="sr-only">{fmt(common.stepPrefix, { n: i + 1 })}</span>
                     {s.label}
                   </span>
                   <span className="mt-1 block text-sm leading-snug text-fg-subtle md:px-1">{s.summary}</span>
@@ -195,7 +211,7 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
 
                 {s.branch && (
                   <div className="mt-3 flex items-center gap-2 md:mt-5 md:flex-col md:gap-0">
-                    <span aria-hidden="true" className="h-px w-5 border-t border-dashed border-violet-400/70 md:h-5 md:w-px md:border-l md:border-t-0" />
+                    <span aria-hidden="true" className="h-px w-5 border-t border-dashed border-violet-400/70 md:h-5 md:w-px md:border-s md:border-t-0" />
                     <span className="rounded-full border border-violet-400/50 bg-violet-400/10 px-3 py-1 text-xs font-medium text-violet-300">
                       {s.branch.label}
                     </span>
@@ -209,17 +225,15 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
         {/* Detail */}
         <div className="mt-10 grid gap-6 rounded-[var(--radius-lg)] border border-line bg-navy-900/80 p-6 sm:p-8 md:grid-cols-[1.4fr_1fr]" aria-live="polite">
           <div key={`${slug}-${stage.id}`} className="blueprint-detail">
-            <p className="text-sm text-fg-subtle">
-              Step {stageIndex + 1} of {stages.length}
-            </p>
+            <p className="text-sm text-fg-subtle">{fmt(t.stepOf, { n: stageIndex + 1, total: stages.length })}</p>
             <h3 className="type-title mt-2">{stage.label}</h3>
             <p className="mt-3 text-fg-muted">{stage.detail}</p>
           </div>
-          <div key={`${slug}-${stage.id}-check`} className="blueprint-detail flex flex-col gap-4 border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <div key={`${slug}-${stage.id}-check`} className="blueprint-detail flex flex-col gap-4 border-t border-line pt-6 md:border-s md:border-t-0 md:ps-8 md:pt-0">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
                 <span className="size-2 bg-cyan-400" aria-hidden="true" />
-                Checkpoint
+                {t.checkpoint}
               </p>
               <p className="mt-1.5 text-fg-muted">{stage.checkpoint}</p>
             </div>
@@ -236,10 +250,10 @@ export function OperationsBlueprint({ initial = "customer-support", lockService 
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-sm">
-          <p className="text-fg-subtle">A simplified view. Each engagement is configured around your own process and tools.</p>
+          <p className="text-fg-subtle">{t.simplified}</p>
           {!lockService && (
             <Link href={service.href} className="link-signal">
-              Explore {service.name}
+              {fmt(t.explore, { name: service.name })}
             </Link>
           )}
         </div>

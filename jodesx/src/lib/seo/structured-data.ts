@@ -1,9 +1,11 @@
 import { absoluteUrl, site } from "@/content/site";
 import type { Faq, Service } from "@/content/types";
+import { localizePath, type Locale } from "@/i18n/config";
 
 type JsonLd = Record<string, unknown>;
 
-export function organizationJsonLd(): JsonLd {
+/** `description` is the site description in the page language. */
+export function organizationJsonLd(description: string = site.description): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -11,7 +13,7 @@ export function organizationJsonLd(): JsonLd {
     name: site.name,
     url: site.url,
     logo: absoluteUrl("/brand/jodesx-social-avatar.png"),
-    description: site.description,
+    description,
     address: { "@type": "PostalAddress", addressCountry: "JO" },
     sameAs: Object.values(site.social),
     ...(site.contactEmail
@@ -29,26 +31,27 @@ export function organizationJsonLd(): JsonLd {
   };
 }
 
-export function websiteJsonLd(): JsonLd {
+export function websiteJsonLd(locale: Locale = "en"): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": absoluteUrl("/#website"),
+    "@id": absoluteUrl(locale === "en" ? "/#website" : `${localizePath(locale, "/")}#website`),
     name: site.name,
-    url: site.url,
+    url: locale === "en" ? site.url : absoluteUrl(localizePath(locale, "/")),
     publisher: { "@id": absoluteUrl("/#organization") },
-    inLanguage: "en",
+    inLanguage: locale,
   };
 }
 
-export function serviceJsonLd(service: Service): JsonLd {
+export function serviceJsonLd(service: Service, locale: Locale = "en"): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
     serviceType: service.name,
     description: service.meta.description,
-    url: absoluteUrl(service.href),
+    url: absoluteUrl(localizePath(locale, service.href)),
+    ...(locale === "en" ? {} : { inLanguage: locale }),
     provider: { "@id": absoluteUrl("/#organization") },
   };
 }

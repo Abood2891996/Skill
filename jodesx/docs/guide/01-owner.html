@@ -34,6 +34,10 @@
       <tr><td><code>/sitemap.xml</code></td><td>Automatic list of pages for Google (not for people).</td></tr>
     </tbody>
   </table>
+
+  <h3>The Arabic site (www.jodesx.com/ar)</h3>
+  <p>Every English text file above has an Arabic twin with the same name in <code>src/content/ar/</code> (for example <code>src/content/ar/services.ts</code>), and the interface words are in <code>src/i18n/ui/ar.ts</code>. The Arabic privacy policy and terms are in <code>src/app/(ar)/ar/privacy/page.tsx</code> and <code>src/app/(ar)/ar/terms/page.tsx</code>; the English versions prevail.</p>
+  <div class="callout tip"><p><strong>When you change English text, change the Arabic too.</strong> The Arabic is written for Arab readers rather than translated word for word, so rewrite the idea in natural Arabic. Keep “JoDesx” in Latin letters and use Western digits (1, 2, 3). Job postings stay in the language they were written in.</p></div>
 </section>
 
 <section id="a2">
@@ -107,24 +111,24 @@
     <thead><tr><th style="width:30%">What you want to change</th><th>File (inside <code>jodesx/</code>)</th><th style="width:26%">Look for</th></tr></thead>
     <tbody>
       <tr><td>Homepage headline, intro and closing message</td><td><code>src/content/pages.ts</code></td><td><code>export const home</code></td></tr>
-      <tr><td>Homepage section titles (e.g. “Where is the pressure…”)</td><td><code>src/app/page.tsx</code></td><td>the visible sentence</td></tr>
+      <tr><td>Section titles, leads and buttons on every page (e.g. “Where is the pressure…”)</td><td><code>src/content/copy.ts</code></td><td>the page name, e.g. <code>home</code>, <code>contactPage</code></td></tr>
       <tr><td>The challenge selector options</td><td><code>src/content/pages.ts</code></td><td><code>challenges</code></td></tr>
       <tr><td>Everything on a service page, incl. its workflow steps</td><td><code>src/content/services.ts</code></td><td>the service name</td></tr>
       <tr><td>Service comparison table</td><td><code>src/content/pages.ts</code></td><td><code>comparisonRows</code></td></tr>
       <tr><td>Why JoDesx reasons, “What every engagement includes” and commitments</td><td><code>src/content/why.ts</code></td><td><code>coreReasons</code>, <code>moreReasons</code>, <code>inclusions</code>, <code>commitments</code></td></tr>
       <tr><td>Engagement steps (How we work)</td><td><code>src/content/pages.ts</code></td><td><code>processSteps</code>, <code>engagementFlow</code></td></tr>
-      <tr><td>Responsibilities lists on How we work</td><td><code>src/app/how-we-work/page.tsx</code></td><td><code>responsibilities</code></td></tr>
+      <tr><td>Responsibilities lists on How we work</td><td><code>src/content/copy.ts</code></td><td><code>howPage</code> → <code>ours</code>, <code>yours</code></td></tr>
       <tr><td>Quality loop, environments, engagement models</td><td><code>src/content/pages.ts</code></td><td><code>qualityPhilosophy</code>, <code>environments</code>, <code>engagementModels</code></td></tr>
       <tr><td>Homepage FAQ</td><td><code>src/content/pages.ts</code></td><td><code>generalFaqs</code></td></tr>
       <tr><td>About page</td><td><code>src/content/pages.ts</code></td><td><code>export const about</code></td></tr>
       <tr><td>Careers page text, hiring steps, candidate FAQ</td><td><code>src/content/careers.ts</code></td><td>the visible sentence</td></tr>
-      <tr><td>Contact page “What happens next”</td><td><code>src/app/contact/page.tsx</code></td><td><code>nextSteps</code></td></tr>
+      <tr><td>Contact page “What happens next”</td><td><code>src/content/copy.ts</code></td><td><code>contactPage</code> → <code>nextSteps</code></td></tr>
       <tr><td>Form options (services, team size, start dates)</td><td><code>src/lib/validation/contact.ts</code></td><td><code>Options</code></td></tr>
       <tr><td>Menu and footer links</td><td><code>src/content/navigation.ts</code></td><td><code>primaryNav</code>, <code>footerNav</code></td></tr>
-      <tr><td>Footer sentences</td><td><code>src/components/layout/SiteFooter.tsx</code></td><td>the visible sentence</td></tr>
-      <tr><td>Privacy policy / Terms of use</td><td><code>src/app/privacy/page.tsx</code> / <code>src/app/terms/page.tsx</code></td><td>the section title</td></tr>
+      <tr><td>Footer sentences, menu words, button labels, form labels and error messages</td><td><code>src/i18n/ui/en.ts</code></td><td>the visible sentence</td></tr>
+      <tr><td>Privacy policy / Terms of use</td><td><code>src/app/(en)/privacy/page.tsx</code> / <code>src/app/(en)/terms/page.tsx</code></td><td>the section title</td></tr>
       <tr><td>Company legal name, privacy email</td><td><code>src/content/site.ts</code></td><td><code>legal</code>, <code>privacyEmail</code></td></tr>
-      <tr><td>Google title &amp; description of a page</td><td>top of that page's file (<code>createMetadata</code>) — services: <code>meta</code> in <code>services.ts</code></td><td><code>title:</code> / <code>description:</code></td></tr>
+      <tr><td>Google title &amp; description of a page</td><td><code>src/content/copy.ts</code> → <code>meta</code> — services: <code>meta</code> in <code>services.ts</code></td><td><code>title:</code> / <code>description:</code></td></tr>
     </tbody>
   </table>
 

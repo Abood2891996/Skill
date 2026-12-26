@@ -1,4 +1,5 @@
 import { InViewPlayer } from "@/components/motion/InViewPlayer";
+import { getUi, type Locale } from "@/i18n";
 
 /**
  * How a JoDesx engagement comes together, drawn in the Signal vocabulary:
@@ -34,12 +35,16 @@ function lane(y: number) {
 /** Seconds after a pulse starts at which it reaches horizontal distance `x` (gates sit on the straight part). */
 const arrival = (x: number, length: number) => ((x / length) * 1000 * TRAVEL) / 1070;
 
-export function WhyVisual() {
+export function WhyVisual({ locale = "en" }: { locale?: Locale }) {
+  const t = getUi(locale).whyVisual;
+  // Arabic: the drawing is mirrored so work flows right to left; labels stay upright.
+  const mirror = locale === "ar";
+  const x = (v: number) => `${((mirror ? 480 - v : v) / 480) * 100}%`;
   return (
-    <InViewPlayer className="why-visual signal-field relative aspect-[480/290] w-full select-none">
+    <InViewPlayer className="why-visual signal-field relative aspect-[480/290] w-full select-none" dir="ltr">
       <svg
         viewBox="0 0 480 290"
-        className="absolute inset-0 h-full w-full"
+        className={mirror ? "absolute inset-0 h-full w-full -scale-x-100" : "absolute inset-0 h-full w-full"}
         fill="none"
         aria-hidden="true"
         focusable="false"
@@ -81,25 +86,29 @@ export function WhyVisual() {
         <path d={`M${TURN + R} ${OUT.y}H${OUT.x}`} stroke="var(--cyan-400)" strokeOpacity="0.6" strokeWidth="1.5" />
         <rect x={OUT.x} y={OUT.y - 12} width="24" height="24" rx="3" className="signal-output" />
       </svg>
-      {LANES.map((l) => (
-        <span key={l.label} className="signal-label absolute -translate-y-[calc(100%+7px)]" style={{ left: 0, top: `${(l.y / 290) * 100}%` }}>
-          {l.label}
+      {LANES.map((l, i) => (
+        <span
+          key={l.label}
+          className="signal-label absolute -translate-y-[calc(100%+7px)]"
+          style={{ [mirror ? "right" : "left"]: 0, top: `${(l.y / 290) * 100}%` }}
+        >
+          {t.lanes[i] ?? l.label}
         </span>
       ))}
-      {GATES.map((g) => (
+      {GATES.map((g, i) => (
         <span
           key={g.label}
           className="signal-label absolute -translate-x-1/2 -translate-y-[calc(100%+6px)]"
-          style={{ left: `${(g.x / 480) * 100}%`, top: `${(36 / 290) * 100}%` }}
+          style={{ left: x(g.x), top: `${(36 / 290) * 100}%` }}
         >
-          {g.label}
+          {t.gates[i] ?? g.label}
         </span>
       ))}
       <span
         className="signal-label signal-label-out absolute -translate-x-1/2 translate-y-[20px]"
-        style={{ left: `${((OUT.x + 12) / 480) * 100}%`, top: `${(OUT.y / 290) * 100}%` }}
+        style={{ left: x(OUT.x + 12), top: `${(OUT.y / 290) * 100}%` }}
       >
-        Reported
+        {t.reported}
       </span>
     </InViewPlayer>
   );

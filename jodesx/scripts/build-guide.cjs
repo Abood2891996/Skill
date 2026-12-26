@@ -39,12 +39,14 @@ const updated = new Date().toLocaleDateString("en-GB", { day: "numeric", month: 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>JoDesx Website Guide</title>
 <style>
 @font-face { font-family: "Instrument Sans"; src: url("${font("InstrumentSans-Variable.woff2")}") format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; }
+@font-face { font-family: "Plex Arabic"; src: url("${font("IBMPlexSansArabic-400.woff2")}") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex Arabic"; src: url("${font("IBMPlexSansArabic-600.woff2")}") format("woff2"); font-weight: 600; }
 :root { --navy:#0B1220; --slate:#172438; --cyan:#35D6E8; --cyan7:#0B7483; --violet:#786BFF; --violet6:#5B4FE0; --soft:#F4F7FB; --ink:#0B1220; --muted:#4A5970; --line:#DCE3EE; }
 @page { size: A4; margin: 18mm 17mm 20mm; @bottom-left { content: "JoDesx website guide"; font: 500 8pt "Instrument Sans"; color: #8C9AB0; } @bottom-right { content: counter(page); font: 600 8pt "Instrument Sans"; color: #4A5970; } }
 @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { margin: 0; font-family: "Instrument Sans", sans-serif; font-size: 9.6pt; line-height: 1.55; color: var(--ink); }
+body { margin: 0; font-family: "Instrument Sans", "Plex Arabic", sans-serif; font-size: 9.6pt; line-height: 1.55; color: var(--ink); }
 h1, h2, h3 { font-weight: 600; line-height: 1.12; margin: 0; break-after: avoid; }
 h1 { font-size: 30pt; font-stretch: 80%; letter-spacing: -0.02em; }
 h2 { font-size: 18pt; font-stretch: 82%; letter-spacing: -0.015em; margin: 0 0 9pt; padding-top: 2pt; }

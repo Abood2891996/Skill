@@ -1,10 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, Check, Copy, LoaderCircle } from "lucide-react";
-import { challenges } from "@/content/pages";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import type { Challenge } from "@/content/pages";
+import { fmt } from "@/i18n/config";
+import { useLocale, useUi } from "@/i18n/LocaleProvider";
 import { teamBrief } from "@/lib/team-builder";
 import {
   contactMethodOptions,
@@ -72,8 +74,20 @@ function toInput(v: Values, startedAt: number): ContactInput {
   };
 }
 
-export function ContactForm({ contactEmail }: { contactEmail: string }) {
+export function ContactForm({ contactEmail, challenges }: { contactEmail: string; challenges: Challenge[] }) {
   const params = useSearchParams();
+  const locale = useLocale();
+  const ui = useUi();
+  const t = ui.contact;
+  /** Option labels in the page language (values stay the same in every language). */
+  const optionLabel = (map: Record<string, string>, o: { value: string; label: string }) => map[o.value] ?? o.label;
+  /** Replaces the validator's English messages with this language's, field by field. */
+  const localize = (found: Partial<Record<ContactField, string>>) => {
+    if (!t.fieldErrors) return found;
+    const out: Partial<Record<ContactField, string>> = {};
+    for (const k of Object.keys(found) as ContactField[]) out[k] = t.fieldErrors[k] ?? found[k];
+    return out;
+  };
   const [values, setValues] = useState<Values>(() => {
     const service = params.get("service") ?? "";
     const challenge = challenges.find((c) => c.id === params.get("challenge"));
@@ -81,7 +95,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       ...EMPTY,
       service: serviceOptions.some((o) => o.value === service) ? service : "",
       teamSize: teamSizeOptions.some((o) => o.value === params.get("team")) ? (params.get("team") as string) : EMPTY.teamSize,
-      requirements: (challenge ? `Main challenge: ${challenge.label}.\n\n` : "") + teamBrief(params),
+      requirements: (challenge ? `${fmt(t.mainChallenge, { label: challenge.label })}\n\n` : "") + teamBrief(params, ui.team.options, ui.team.briefPrefix),
     };
   });
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
@@ -100,7 +114,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
 
   const validate = (v: Values) => {
     const parsed = contactSchema.safeParse(toInput(v, startedAt));
-    return parsed.success ? {} : fieldErrors(parsed.error);
+    return parsed.success ? {} : localize(fieldErrors(parsed.error));
   };
 
   const update = <K extends keyof Values>(key: K, value: Values[K]) => {
@@ -150,30 +164,32 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         return;
       }
       if (data.code === "validation" && data.fields) {
-        setErrors(data.fields);
+        setErrors(localize(data.fields));
         setStatus({ kind: "idle" });
         return;
       }
       if (data.code === "not_configured") {
-        setStatus({ kind: "not_configured", message: data.message ?? "Online inquiries are not connected yet." });
+        setStatus({ kind: "not_configured", message: locale === "en" ? (data.message ?? t.notConnected) : t.notConnected });
         return;
       }
-      setStatus({ kind: "error", message: data.message ?? "Something went wrong while sending. Please try again." });
+      setStatus({ kind: "error", message: locale === "en" ? (data.message ?? t.genericError) : t.genericError });
     } catch {
-      setStatus({ kind: "error", message: "We couldn't reach the server. Check your connection and try again." });
+      setStatus({ kind: "error", message: t.offline });
     }
   }
 
   const summaryText = () => {
-    const label = (opts: readonly { value: string; label: string }[], v: string) => opts.find((o) => o.value === v)?.label ?? "—";
+    const label = (map: Record<string, string>, v: string) => map[v] ?? "—";
+    const s = t.summary;
+    const o = t.options;
     return [
-      `Name: ${values.name}`,
-      `Email: ${values.email}`,
-      `Company: ${values.company}`,
-      `Service: ${label(serviceOptions, values.service)}`,
-      `Team size: ${label(teamSizeOptions, values.teamSize)}`,
-      `Timeline: ${label(timelineOptions, values.timeline)}`,
-      `Preferred contact: ${label(contactMethodOptions, values.contactMethod)}${values.phone ? ` (${values.phone})` : ""}`,
+      `${s.name}: ${values.name}`,
+      `${s.email}: ${values.email}`,
+      `${s.company}: ${values.company}`,
+      `${s.service}: ${label(o.services, values.service)}`,
+      `${s.teamSize}: ${label(o.teamSizes, values.teamSize)}`,
+      `${s.timeline}: ${label(o.timelines, values.timeline)}`,
+      `${s.contact}: ${label(o.methods, values.contactMethod)}${values.phone ? ` (${values.phone})` : ""}`,
       "",
       values.requirements,
     ].join("\n");
@@ -195,13 +211,16 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         <span className="grid size-12 place-items-center rounded-full bg-navy-900 text-cyan-400">
           <Check size={22} aria-hidden="true" />
         </span>
-        <h2 className="type-display-md mt-6">Inquiry received.</h2>
+        <h2 className="type-display-md mt-6">{t.received}</h2>
         <p className="mt-4 text-fg-muted">
-          Thank you, {values.name.split(" ")[0]}. Your inquiry has been delivered to the JoDesx team
+          {fmt(t.thanks, { name: values.name.split(" ")[0] ?? "" })}
           {status.reference ? (
             <>
               {" "}
-              with reference <strong className="text-fg">{status.reference}</strong>
+              {t.withRef}{" "}
+              <strong className="text-fg" dir="ltr">
+                {status.reference}
+              </strong>
             </>
           ) : null}
           .
@@ -209,21 +228,23 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         <ol className="mt-8 grid gap-4 border-t border-line pt-6">
           <li className="flex gap-3">
             <span className="font-semibold text-accent-text">1.</span>
-            <span className="text-fg-muted">We read it and note any questions about scope.</span>
+            <span className="text-fg-muted">{t.next[0]}</span>
           </li>
           <li className="flex gap-3">
             <span className="font-semibold text-accent-text">2.</span>
             <span className="text-fg-muted">
-              We contact you by {contactMethodOptions.find((o) => o.value === values.contactMethod)?.label.toLowerCase()} to arrange a first conversation.
+              {fmt(t.next[1]!, {
+                method: locale === "en" ? (t.options.methods[values.contactMethod] ?? "").toLowerCase() : (t.options.methods[values.contactMethod] ?? ""),
+              })}
             </span>
           </li>
           <li className="flex gap-3">
             <span className="font-semibold text-accent-text">3.</span>
-            <span className="text-fg-muted">If there is a fit, we follow up with a written outline of scope and structure.</span>
+            <span className="text-fg-muted">{t.next[2]}</span>
           </li>
         </ol>
         <Link href="/how-we-work" className="link-signal mt-8">
-          Read how engagements run
+          {t.readHow}
         </Link>
       </div>
     );
@@ -232,25 +253,25 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const submitting = status.kind === "submitting";
   const personalEmailHint =
     values.email.includes("@") && isPersonalEmail(values.email) && !errorFor("email")
-      ? "A company address helps us understand who we're speaking with — but this one works too."
+      ? t.personalEmail
       : undefined;
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="contact-form grid gap-10" aria-describedby="form-required-note">
       <p id="form-required-note" className="text-sm text-fg-subtle">
-        Fields marked <span aria-hidden="true">*</span>
-        <span className="sr-only">required</span> are required.
+        {t.requiredNote[0]} <span aria-hidden="true">*</span>
+        <span className="sr-only">{t.requiredSr}</span> {t.requiredNote[1]}
       </p>
 
       <fieldset className="grid gap-5">
-        <legend className="type-title mb-5">About you</legend>
+        <legend className="type-title mb-5">{t.aboutYou}</legend>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="name" label="Full name" required error={errorFor("name")}>
+          <Field id="name" label={t.fullName} required error={errorFor("name")}>
             {(a) => (
               <TextInput {...a} name="name" autoComplete="name" value={values.name} onChange={(e) => update("name", e.target.value)} onBlur={() => blur("name")} />
             )}
           </Field>
-          <Field id="company" label="Company" required error={errorFor("company")}>
+          <Field id="company" label={t.company} required error={errorFor("company")}>
             {(a) => (
               <TextInput
                 {...a}
@@ -263,11 +284,12 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
             )}
           </Field>
         </div>
-        <Field id="email" label="Work email" required error={errorFor("email")} hint={personalEmailHint}>
+        <Field id="email" label={t.email} required error={errorFor("email")} hint={personalEmailHint}>
           {(a) => (
             <TextInput
               {...a}
               name="email"
+              dir="ltr"
               type="email"
               inputMode="email"
               autoComplete="email"
@@ -281,16 +303,16 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       </fieldset>
 
       <fieldset className="grid gap-5">
-        <legend className="type-title mb-5">About the work</legend>
-        <Field id="service" label="Service of interest" required error={errorFor("service")}>
+        <legend className="type-title mb-5">{t.aboutWork}</legend>
+        <Field id="service" label={t.service} required error={errorFor("service")}>
           {(a) => (
             <Select {...a} name="service" value={values.service} onChange={(e) => update("service", e.target.value)} onBlur={() => blur("service")}>
               <option value="" disabled>
-                Choose a service
+                {t.chooseService}
               </option>
               {serviceOptions.map((o) => (
                 <option key={o.value} value={o.value}>
-                  {o.label}
+                  {optionLabel(t.options.services, o)}
                 </option>
               ))}
             </Select>
@@ -298,10 +320,10 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
         </Field>
         <Field
           id="requirements"
-          label="What do you need help with?"
+          label={t.requirements}
           required
           error={errorFor("requirements")}
-          hint="The work involved, rough volumes, tools you use, and anything that makes it tricky."
+          hint={t.requirementsHint}
           counter={`${values.requirements.trim().length} / 4000`}
         >
           {(a) => (
@@ -317,25 +339,25 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
           )}
         </Field>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="teamSize" label="Estimated team size" optional>
+          <Field id="teamSize" label={t.teamSize} optional optionalText={t.optional}>
             {(a) => (
               <Select {...a} name="teamSize" value={values.teamSize} onChange={(e) => update("teamSize", e.target.value)}>
-                <option value="">Select if known</option>
+                <option value="">{t.selectIfKnown}</option>
                 {teamSizeOptions.map((o) => (
                   <option key={o.value} value={o.value}>
-                    {o.label}
+                    {optionLabel(t.options.teamSizes, o)}
                   </option>
                 ))}
               </Select>
             )}
           </Field>
-          <Field id="timeline" label="Preferred start" optional>
+          <Field id="timeline" label={t.timeline} optional optionalText={t.optional}>
             {(a) => (
               <Select {...a} name="timeline" value={values.timeline} onChange={(e) => update("timeline", e.target.value)}>
-                <option value="">Select if known</option>
+                <option value="">{t.selectIfKnown}</option>
                 {timelineOptions.map((o) => (
                   <option key={o.value} value={o.value}>
-                    {o.label}
+                    {optionLabel(t.options.timelines, o)}
                   </option>
                 ))}
               </Select>
@@ -345,7 +367,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       </fieldset>
 
       <fieldset className="grid gap-5">
-        <legend className="type-title mb-5">How should we reach you?</legend>
+        <legend className="type-title mb-5">{t.reach}</legend>
         <div className="grid grid-cols-3 gap-2">
           {contactMethodOptions.map((o) => {
             const checked = values.contactMethod === o.value;
@@ -365,17 +387,18 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
                   onChange={() => update("contactMethod", o.value)}
                   className="sr-only"
                 />
-                {o.label}
+                {optionLabel(t.options.methods, o)}
               </label>
             );
           })}
         </div>
         {values.contactMethod === "phone" && (
-          <Field id="phone" label="Phone number" required error={errorFor("phone")} hint="Include the country code.">
+          <Field id="phone" label={t.phone} required error={errorFor("phone")} hint={t.phoneHint}>
             {(a) => (
               <TextInput
                 {...a}
                 name="phone"
+                dir="ltr"
                 type="tel"
                 autoComplete="tel"
                 value={values.phone}
@@ -388,7 +411,7 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
       </fieldset>
 
       {/* Honeypot — hidden from people and assistive tech; bots tend to fill it. */}
-      <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute start-[-10000px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>
@@ -406,15 +429,15 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
             className="mt-1 size-[18px] flex-none accent-[var(--violet-600)]"
           />
           <span className="text-fg-muted">
-            I agree that JoDesx may use these details to respond to my inquiry, as described in the{" "}
+            {t.consent[0]}{" "}
             <Link href="/privacy" className="font-medium text-fg underline underline-offset-4">
-              privacy policy
+              {t.consent[1]}
             </Link>
             . <span aria-hidden="true">*</span>
           </span>
         </label>
         {errorFor("consent") && (
-          <p id="consent-error" className="field-error ml-[30px]">
+          <p id="consent-error" className="field-error ms-[30px]">
             <AlertCircle size={15} aria-hidden="true" />
             {errorFor("consent")}
           </p>
@@ -428,23 +451,23 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
             {status.message}
           </p>
           {status.kind === "not_configured" && (
-            <div className="mt-3 grid gap-3 pl-[26px] text-fg-muted">
+            <div className="mt-3 grid gap-3 ps-[26px] text-fg-muted">
               <p>
                 {contactEmail ? (
                   <>
-                    Please send your inquiry by email to{" "}
-                    <a className="font-medium text-fg underline underline-offset-4" href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Inquiry from ${values.company}`)}&body=${encodeURIComponent(summaryText())}`}>
+                    {t.emailInstead[0]}{" "}
+                    <a className="font-medium text-fg underline underline-offset-4" href={`mailto:${contactEmail}?subject=${encodeURIComponent(fmt(t.mailSubject, { company: values.company }))}&body=${encodeURIComponent(summaryText())}`}>
                       {contactEmail}
                     </a>
-                    . Your details are kept in the form below.
+                    {t.emailInstead[1]}
                   </>
                 ) : (
-                  <>Your details are kept in the form. Copy them below so nothing is lost.</>
+                  <>{t.keptInForm}</>
                 )}
               </p>
               <button type="button" onClick={copySummary} className="btn btn-secondary btn-sm w-fit">
                 {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-                {copied ? "Copied" : "Copy my inquiry"}
+                {copied ? t.copied : t.copy}
               </button>
             </div>
           )}
@@ -456,13 +479,13 @@ export function ContactForm({ contactEmail }: { contactEmail: string }) {
           {submitting ? (
             <>
               <LoaderCircle size={18} className="animate-spin" aria-hidden="true" />
-              Sending inquiry…
+              {t.sending}
             </>
           ) : (
-            "Send inquiry"
+            t.send
           )}
         </button>
-        <p className="text-sm text-fg-subtle">We only use these details to respond to you.</p>
+        <p className="text-sm text-fg-subtle">{t.usedOnly}</p>
       </div>
     </form>
   );

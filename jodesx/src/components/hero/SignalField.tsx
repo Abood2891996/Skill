@@ -29,6 +29,14 @@ const LANES = [
   { y: 472, label: "Data" },
 ] as const;
 
+/** Visible words of the diagram, in the page language. Keys and geometry stay the same. */
+export interface SignalFieldLabels {
+  lanes: string[];
+  review: string;
+  quality: string;
+  reported: string;
+}
+
 const CYCLE_S = 7; // one full rotation through all lanes
 const TRAVEL_SHARE = 0.5; // portion of the cycle a pulse spends travelling
 const DASH = 70; // pulse length in normalised path units (path length = 1000)
@@ -60,7 +68,11 @@ function arrival(distance: number, length: number) {
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-export function SignalField() {
+export function SignalField({ labels, mirror = false }: { labels?: SignalFieldLabels; mirror?: boolean }) {
+  const laneLabel = (i: number, fallback: string) => labels?.lanes[i] ?? fallback;
+  const gateLabel = (i: number, fallback: string) => (labels ? (i ? labels.quality : labels.review) : fallback);
+  // Mirrored (Arabic): the drawing flips so lanes run right to left; labels stay upright.
+  const xPct = (v: number) => pct(mirror ? VB.w - v : v, VB.w);
   const lanes = LANES.map((lane, i) => {
     const { d, length } = lanePath(lane.y);
     const start = (i * CYCLE_S) / LANES.length;
@@ -68,10 +80,10 @@ export function SignalField() {
   });
 
   return (
-    <InViewPlayer className="signal-field relative aspect-[640/560] w-full select-none">
+    <InViewPlayer className="signal-field relative aspect-[640/560] w-full select-none" dir="ltr">
       <svg
         viewBox={`0 0 ${VB.w} ${VB.h}`}
-        className="absolute inset-0 h-full w-full overflow-visible"
+        className={mirror ? "absolute inset-0 h-full w-full overflow-visible -scale-x-100" : "absolute inset-0 h-full w-full overflow-visible"}
         fill="none"
         aria-hidden="true"
         focusable="false"
@@ -167,29 +179,29 @@ export function SignalField() {
       </svg>
 
       {/* HTML labels keep text crisp and legible at every size */}
-      {LANES.map((l) => (
+      {LANES.map((l, i) => (
         <span
           key={l.label}
           className="signal-label absolute -translate-y-[calc(100%+6px)]"
-          style={{ left: "8%", top: pct(l.y, VB.h) }}
+          style={{ [mirror ? "right" : "left"]: "8%", top: pct(l.y, VB.h) }}
         >
-          {l.label}
+          {laneLabel(i, l.label)}
         </span>
       ))}
-      {GATES.map((g) => (
+      {GATES.map((g, i) => (
         <span
           key={g.label}
           className="signal-label absolute -translate-x-1/2 -translate-y-[calc(100%+8px)]"
-          style={{ left: pct(g.x, VB.w), top: pct(LANES[0].y - 40, VB.h) }}
+          style={{ left: xPct(g.x), top: pct(LANES[0].y - 40, VB.h) }}
         >
-          {g.label}
+          {gateLabel(i, g.label)}
         </span>
       ))}
       <span
         className="signal-label signal-label-out absolute -translate-x-1/2 translate-y-[22px]"
-        style={{ left: pct(OUT_END + 12, VB.w), top: pct(OUT_Y, VB.h) }}
+        style={{ left: xPct(OUT_END + 12), top: pct(OUT_Y, VB.h) }}
       >
-        Reported
+        {labels?.reported ?? "Reported"}
       </span>
     </InViewPlayer>
   );

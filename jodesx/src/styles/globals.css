@@ -2,6 +2,7 @@
 @import "./tokens.css";
 @import "./navigation.css";
 @import "./signal.css";
+@import "./rtl.css";
 
 /* ==========================================================================
    Tailwind theme bridge — exposes the JoDesx tokens as utilities
@@ -514,7 +515,7 @@
 
   .legal-prose ul {
     list-style: square;
-    padding-left: 1.25rem;
+    padding-inline-start: 1.25rem;
     display: grid;
     gap: 0.5rem;
   }
@@ -537,7 +538,7 @@
   /* Large outlined index behind each core reason card (decorative). */
   .reason-index {
     position: absolute;
-    right: 1.25rem;
+    inset-inline-end: 1.25rem;
     top: 0.25rem;
     font-size: clamp(4.5rem, 3rem + 5vw, 7rem);
     line-height: 1;
@@ -616,14 +617,14 @@
 
   .job-prose li {
     position: relative;
-    padding-left: 1.5rem;
+    padding-inline-start: 1.5rem;
     color: var(--fg-muted);
   }
 
   .job-prose li::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0.65em;
     width: 0.4rem;
     height: 0.4rem;
@@ -655,7 +656,7 @@
 
   .legal-prose th,
   .legal-prose td {
-    text-align: left;
+    text-align: start;
     vertical-align: top;
     padding: 0.6rem 0.75rem;
     border-bottom: 1px solid var(--line);
@@ -691,15 +692,7 @@
   letter-spacing: normal !important;
 }
 .lang-ar {
-  font-family: var(--font-instrument), "Segoe UI", Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
-}
-.lang-ar .job-prose li {
-  padding-left: 0;
-  padding-right: 1.5rem;
-}
-.lang-ar .job-prose li::before {
-  left: auto;
-  right: 0;
+  font-family: var(--font-arabic, "Segoe UI"), var(--font-instrument), Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
 }
 
 /* Numbered steps in job posts: one step per line, with a numbered square. */

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { cn } from "@/lib/utils/cn";
 
 type Variant = "primary" | "secondary";

@@ -38,7 +38,7 @@
 .nav-link.is-active::after {
   content: "";
   position: absolute;
-  left: 0.875rem;
+  inset-inline-start: 0.875rem;
   bottom: 0.25rem;
   width: 0.75rem;
   height: 2px;
@@ -85,4 +85,29 @@
 
 .faq-item summary:hover .type-title {
   color: var(--accent-text);
+}
+
+/* Language switch (English ↔ Arabic). Compact pill next to the search button. */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast) var(--ease-out-soft),
+    border-color var(--dur-fast) var(--ease-out-soft);
+}
+.lang-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg-subtle);
+}
+.lang-toggle:lang(ar) {
+  font-family: var(--font-arabic, "Segoe UI"), Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;
 }

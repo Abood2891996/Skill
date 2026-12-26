@@ -1,20 +1,18 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { LogoSymbol } from "@/components/brand/Logo";
+import { getUi, type Locale } from "@/i18n";
 
 interface ClosingCtaProps {
   title: string;
   body: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
+  locale?: Locale;
 }
 
 /** The final conversion block: one confident statement and a clear next step. */
-export function ClosingCta({
-  title,
-  body,
-  primary = { label: "Start an inquiry", href: "/contact" },
-  secondary,
-}: ClosingCtaProps) {
+export function ClosingCta({ title, body, primary, secondary, locale = "en" }: ClosingCtaProps) {
+  primary ??= { label: getUi(locale).common.startInquiry, href: "/contact" };
   return (
     <section aria-labelledby="closing-title" className="surface-dark relative overflow-hidden">
       <div aria-hidden="true" className="closing-lanes pointer-events-none absolute inset-0" />

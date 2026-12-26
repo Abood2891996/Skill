@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 23 December 2026.
+Last updated: 26 December 2026.
 
 ## Phases
 
@@ -32,7 +32,7 @@ These are business facts or authorisations the site depends on. Each has a safe 
 | 1 | **Production domain** | `https://www.jodesx.com` — confirmed (domain purchased; `jodesx.com` redirects to www in Vercel) | `NEXT_PUBLIC_SITE_URL` |
 | 2 | **Inquiry delivery** — webhook or Resend, and the receiving inbox | ✅ Done 17 Nov 2026: Resend (domain jodesx.com verified) → Zoho Mail inbox; end-to-end test email received | Vercel environment variables on project `skill-dawz` |
 | 3 | **Public contact email** | Set by the owner in Vercel if desired | `NEXT_PUBLIC_CONTACT_EMAIL` |
-| 4 | **Privacy policy legal review** | Privacy Policy completed and Terms of Use added 17 Nov 2026 (legal entity named, Jordan PDPL + GDPR rights, processors listed, 6-month applicant retention). **Still recommended: one review by a Jordanian lawyer.** Zoho alias `privacy@jodesx.com` created by the owner (17 Nov 2026). | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx`, `src/content/site.ts` |
+| 4 | **Privacy policy legal review** | Privacy Policy completed and Terms of Use added 17 Nov 2026 (legal entity named, Jordan PDPL + GDPR rights, processors listed, 6-month applicant retention). **Still recommended: one review by a Jordanian lawyer.** Zoho alias `privacy@jodesx.com` created by the owner (17 Nov 2026). | `src/app/(en)/privacy/page.tsx`, `src/app/(en)/terms/page.tsx` (Arabic: `src/app/(ar)/ar/…`), `src/content/site.ts` |
 | 5 | **Engagement models** — dedicated team / managed workflow / flexible capacity; "pilot first" approach | Presented as available options | `src/content/pages.ts` → `engagementModels`; service `engagement` arrays |
 | 6 | **Coverage hours & languages** | Described as "agreed during scoping" / "confirmed before committing" | `services.ts` FAQs |
 | 7 | **Data-handling commitments** (e.g. NDAs, access controls you can contractually offer) | Phrased as "agreed in writing during scoping" | `pages.ts` → `generalFaqs` |
@@ -41,7 +41,7 @@ These are business facts or authorisations the site depends on. Each has a safe 
 | 10 | **Job postings** | ✅ Example postings removed 17 Nov 2026 at the owner's request; careers page shows open applications until real roles are posted | `src/content/jobs/` (see POSTING-JOBS.md) |
 | 11 | **Candidate-facing commitments** — structured onboarding, supervised start, rotation/break planning for moderators, growth into QA/training/leadership, "every application is read by a person" | Stated on Careers | `src/content/careers.ts` |
 | 12 | **Why JoDesx commitments** — named contact per client, documentation belongs to the client, scope in writing | Stated as commitments | `src/content/why.ts` |
-| 13 | **Applicant data retention period** | ✅ Decided 17 Nov 2026: **6 months** from receipt, then deleted (hired candidates → employment records). Stated in Privacy §3 and the careers FAQ; applied in Zoho by a filter + monthly clean-up (see guide A9) | `src/app/privacy/page.tsx`, `src/content/careers.ts` |
+| 13 | **Applicant data retention period** | ✅ Decided 17 Nov 2026: **6 months** from receipt, then deleted (hired candidates → employment records). Stated in Privacy §3 and the careers FAQ; applied in Zoho by a filter + monthly clean-up (see guide A9) | `src/app/(en)/privacy/page.tsx`, `src/content/careers.ts` |
 
 ## Live setup (17 Nov 2026)
 
@@ -50,7 +50,7 @@ These are business facts or authorisations the site depends on. Each has a safe 
 - Registrar: **Spaceship** (spaceship.com). Expires **16 Nov 2027**. Transfer lock **on** (verified in the .com registry 17 Nov 2026); auto-renew **on** and account 2FA set by the owner (17 Nov 2026). Nameservers: ns1/ns2.vercel-dns.com — do not change.
 - Email: Zoho Mail mailboxes on jodesx.com; website forms delivered through Resend.
 - Security headers: securityheaders.com grade **A** (17 Nov 2026). `'unsafe-inline'` scripts accepted deliberately (see ARCHITECTURE.md); CORS limited to the site's origin.
-- DMARC: `_dmarc` TXT `v=DMARC1; p=none; rua=mailto:dmarc@jodesx.com` added 17 Nov 2026, verified with MXToolbox. **To do (early–mid December 2026):** switch to `p=quarantine` after 2–4 weeks without delivery problems.
+- DMARC: `_dmarc` TXT added 17 Nov 2026 with `p=none`; switched to `v=DMARC1; p=quarantine; rua=mailto:dmarc@jodesx.com` on 23 Dec 2026. SPF is `v=spf1 include:zohomail.com -all` (old Neo records removed 23 Dec 2026).
 
 ## Services update (18 Nov 2026)
 
@@ -59,6 +59,18 @@ Call Center added as a fifth service (inbound, outbound, technical support, tele
 ## Security programme (18 Nov 2026)
 
 Documents in `docs/security/` (v1.0): client-facing Security Overview, Information Security Policy (employee acknowledgement), Confidentiality Agreement (**draft — lawyer review and Arabic version required**), checklists. Decisions by the owner: company-owned laptops only; screening = identity + non-conviction certificate; client notification within 24 hours of a confirmed incident. **Do not send the Security Overview to clients until the "before sending" items in `docs/security/IMPLEMENTATION-AR.md` are complete** (security@ alias, MFA everywhere, Bitwarden, encrypted managed laptops with tested remote wipe, signed NDAs, office measures).
+
+## Arabic website (26 Dec 2026)
+
+A full Arabic version of the site now exists at **/ar** (for example `/ar/services/sales`), written for Arab readers rather than translated word for word, in Modern Standard Arabic.
+
+- Typeface: IBM Plex Sans Arabic (open licence); JoDesx stays in Latin letters; Western digits.
+- Every page, the forms (with Arabic error messages), the diagrams (mirrored to read from the right), the search menu, the privacy policy and the terms (each with a note that the English text prevails) and a 404 page.
+- Visitors switch with the **English / العربية** button in the header; there is no automatic redirect. Job postings stay in their own language.
+- Search engines: each page declares its other-language version (hreflang); the sitemap lists both; Arabic pages share the card `public/brand/jodesx-og-ar.png`.
+- Where the Arabic text lives: `src/content/ar/` (same file names as English) and `src/i18n/ui/ar.ts` for buttons and labels. When English text changes, update the Arabic too (guide A-section “The Arabic site”).
+- Checks: English pages compared word for word before and after (unchanged apart from the language button); all 16 Arabic pages pass accessibility checks at desktop and mobile widths, with no broken links or horizontal scrolling; `tests/i18n.test.ts` guards links, plurals, dictionary coverage and Arabic wording.
+- Arabic skills used: `arabic-writing`, `arabic-design`, `arabic-rtl-best-practices`, `mena-marketing-localization` (in `.claude/skills/`).
 
 ## Email and DNS incident (19 Nov 2026)
 

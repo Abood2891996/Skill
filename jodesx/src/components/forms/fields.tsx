@@ -38,7 +38,7 @@ export function Field({ id, label, required, optional, optionalText = "(optional
           {optional && <span className="ms-1.5 text-sm font-normal text-fg-subtle">{optionalText}</span>}
         </label>
         {counter && (
-          <span className="text-xs tabular-nums text-fg-subtle" aria-hidden="true">
+          <span className="text-xs tabular-nums text-fg-subtle" aria-hidden="true" dir="ltr">
             {counter}
           </span>
         )}
@@ -78,10 +78,10 @@ export function TextArea({ className, ...props }: TextareaHTMLAttributes<HTMLTex
 export function Select({ className, children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative">
-      <select className={cn(controlBase, "h-12 appearance-none pr-10", className)} {...props}>
+      <select className={cn(controlBase, "h-12 appearance-none pe-10", className)} {...props}>
         {children}
       </select>
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" fill="none">
+      <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute end-3.5 top-1/2 size-4 -translate-y-1/2 text-fg-subtle" fill="none">
         <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
       </svg>
     </div>

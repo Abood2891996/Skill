@@ -1,8 +1,5 @@
-import { qualityPhilosophy } from "@/content/pages";
-
 /** The four-step quality loop, drawn as a closed circuit of units. */
-export function QualityLoop() {
-  const steps = qualityPhilosophy.loop;
+export function QualityLoop({ steps }: { steps: { title: string; body: string }[] }) {
   return (
     <ol className="quality-loop relative grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2">
       {steps.map((s, i) => (

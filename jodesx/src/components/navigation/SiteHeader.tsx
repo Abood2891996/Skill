@@ -1,29 +1,42 @@
 "use client";
 
-import Link from "next/link";
 import { CommandMenuButton } from "@/components/ux/CommandMenu";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ServiceGlyph } from "@/components/services/ServiceGlyph";
-import { primaryNav } from "@/content/navigation";
-import { services } from "@/content/services";
+import type { NavLink } from "@/content/navigation";
+import type { ServiceSlug } from "@/content/types";
+import { LocaleLink as Link } from "@/components/ui/LocaleLink";
+import { parsePath } from "@/i18n/config";
+import { useUi } from "@/i18n/LocaleProvider";
+import { LanguageToggle } from "./LanguageToggle";
 import { useDismiss } from "@/hooks/useDismiss";
 import { cn } from "@/lib/utils/cn";
 import { MobileMenu } from "./MobileMenu";
+
+/** What the header needs from the page content, kept small so it can be passed to the client. */
+export interface HeaderNav {
+  primary: NavLink[];
+  services: { slug: ServiceSlug; name: string; href: string; summary: string }[];
+}
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function SiteHeader() {
-  const pathname = usePathname();
+export function SiteHeader({ nav }: { nav: HeaderNav }) {
+  const { common, header } = useUi();
+  const fullPath = usePathname() || "/";
+  /** Locale-free path, so "/ar/services" is matched against "/services". */
+  const pathname = parsePath(fullPath).path;
+  const { primary: primaryNav, services } = nav;
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [prevPath, setPrevPath] = useState(pathname);
+  const [prevPath, setPrevPath] = useState(fullPath);
   const servicesRef = useRef<HTMLDivElement>(null);
   const servicesButtonRef = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
@@ -32,8 +45,8 @@ export function SiteHeader() {
   const panelId = useId();
 
   // Close menus on navigation (state adjustment during render, per React guidance).
-  if (prevPath !== pathname) {
-    setPrevPath(pathname);
+  if (prevPath !== fullPath) {
+    setPrevPath(fullPath);
     setServicesOpen(false);
     setMobileOpen(false);
   }
@@ -79,7 +92,7 @@ export function SiteHeader() {
     hoverTimer.current = window.setTimeout(() => setServicesOpen(false), 180);
   };
 
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const closeMobile = useCallback(() => setMobileOpen(false), [setMobileOpen]);
   const servicesActive = isActive(pathname, "/services");
 
   return (
@@ -92,15 +105,15 @@ export function SiteHeader() {
       )}
       onFocusCapture={() => setHidden(false)}
     >
-      <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute left-4 top-3 z-10">
-        Skip to content
+      <a href="#main" className="sr-only-focusable btn btn-primary btn-sm absolute start-4 top-3 z-10">
+        {common.skipToContent}
       </a>
       <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" className="-m-2 rounded-md p-2" aria-label="JoDesx home">
+        <Link href="/" className="-m-2 rounded-md p-2" aria-label={common.homeAria}>
           <Logo height={26} decorative />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={header.mainNav} className="hidden items-center gap-1 lg:flex">
           <div ref={servicesRef} className="relative" onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
             <button
               ref={servicesButtonRef}
@@ -117,7 +130,7 @@ export function SiteHeader() {
                 setServicesOpen((o) => !o);
               }}
             >
-              Services
+              {common.services}
               <ChevronDown
                 size={16}
                 aria-hidden="true"
@@ -128,7 +141,7 @@ export function SiteHeader() {
             <div
               id={panelId}
               hidden={!servicesOpen}
-              className="services-panel absolute -left-4 top-full w-[min(44rem,calc(100vw-2rem))] pt-3"
+              className="services-panel absolute -start-4 top-full w-[min(44rem,calc(100vw-2rem))] pt-3"
             >
               <div className="overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-navy-800 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
                 <ul className="grid grid-cols-2 gap-px bg-line">
@@ -149,9 +162,9 @@ export function SiteHeader() {
                   ))}
                 </ul>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4 text-sm">
-                  <span className="text-fg-muted">Not sure which service fits your situation?</span>
+                  <span className="text-fg-muted">{header.notSure}</span>
                   <Link href="/services" className="link-signal text-sm">
-                    Compare all services
+                    {header.compareAll}
                   </Link>
                 </div>
               </div>
@@ -171,16 +184,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <LanguageToggle />
           <CommandMenuButton />
           <Link href="/contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
-            Start an inquiry
+            {common.startInquiry}
           </Link>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-[var(--radius-md)] border border-line-strong text-fg lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? header.closeMenu : header.openMenu}
             onClick={() => setMobileOpen((o) => !o)}
           >
             {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
@@ -191,7 +205,7 @@ export function SiteHeader() {
     </header>
     {/* Rendered outside <header>: the header's translate would otherwise become the
         containing block for this fixed-position panel. */}
-    <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} />
+    <MobileMenu open={mobileOpen} onClose={closeMobile} pathname={pathname} nav={nav} />
     </>
   );
 }

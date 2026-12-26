@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/i18n/LocaleProvider";
 
 interface Gate {
   top: number;
@@ -13,6 +14,8 @@ interface Gate {
  * Decorative only (aria-hidden), pointer-events none, transform-only updates.
  */
 export function ScrollSignal({ containerRef }: { containerRef: React.RefObject<HTMLElement | null> }) {
+  // In Arabic the signal runs down the right margin (the reading start).
+  const rtl = useLocale() === "ar";
   const [gates, setGates] = useState<Gate[]>([]);
   const [span, setSpan] = useState({ top: 0, height: 0, left: 8 });
   const fillRef = useRef<HTMLDivElement>(null);
@@ -78,7 +81,7 @@ export function ScrollSignal({ containerRef }: { containerRef: React.RefObject<H
   if (!span.height) return null;
 
   return (
-    <div aria-hidden="true" className="scroll-signal" style={{ top: span.top, height: span.height, left: span.left }}>
+    <div aria-hidden="true" className="scroll-signal" style={{ top: span.top, height: span.height, [rtl ? "right" : "left"]: span.left }}>
       <div className="scroll-signal__track" />
       <div ref={fillRef} className="scroll-signal__fill" />
       {gates.map((g, i) => (

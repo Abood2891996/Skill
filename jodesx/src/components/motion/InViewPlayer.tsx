@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils/cn";
  * off-screen (via `data-playing`). Also marks `data-seen` the first time it
  * enters the viewport, which components use to trigger one-time draw-ins.
  */
-export function InViewPlayer({ children, className }: { children: ReactNode; className?: string }) {
+export function InViewPlayer({ children, className, dir }: { children: ReactNode; className?: string; dir?: "ltr" | "rtl" }) {
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -29,7 +29,7 @@ export function InViewPlayer({ children, className }: { children: ReactNode; cla
   }, []);
 
   return (
-    <div ref={ref} className={cn(className)} data-playing={playing} data-seen={seen}>
+    <div ref={ref} className={cn(className)} dir={dir} data-playing={playing} data-seen={seen}>
       {children}
     </div>
   );

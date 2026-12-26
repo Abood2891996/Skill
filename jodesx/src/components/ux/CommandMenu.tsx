@@ -3,9 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Search } from "lucide-react";
-import { generalFaqs } from "@/content/pages";
-import { services } from "@/content/services";
 import { site } from "@/content/site";
+import type { Faq } from "@/content/types";
+import { fmt, localizePath } from "@/i18n/config";
+import { useLocale, useUi } from "@/i18n/LocaleProvider";
 
 interface Item {
   group: string;
@@ -15,24 +16,27 @@ interface Item {
   keywords?: string;
 }
 
-const ITEMS: Item[] = [
-  { group: "Actions", label: "Start an inquiry", hint: "Tell us about the work", href: "/contact", keywords: "contact quote proposal price email" },
-  { group: "Actions", label: "Build your team", hint: "Shape a team outline", href: "/#build-your-team", keywords: "team size configure" },
-  { group: "Actions", label: "See open roles", hint: "Careers at JoDesx", href: "/careers#roles", keywords: "jobs hiring work apply" },
-  ...services.map((s) => ({ group: "Services", label: s.name, hint: s.tagline, href: s.href, keywords: s.summary })),
-  { group: "Pages", label: "All services", href: "/services" },
-  { group: "Pages", label: "Why JoDesx", href: "/why-jodesx" },
-  { group: "Pages", label: "How we work", href: "/how-we-work", keywords: "process steps" },
-  { group: "Pages", label: "About", href: "/about", keywords: "company jordan" },
-  { group: "Pages", label: "Careers", href: "/careers" },
-  { group: "Pages", label: "Privacy policy", href: "/privacy" },
-  { group: "Pages", label: "Terms of use", href: "/terms" },
-  ...generalFaqs.map((f) => ({ group: "Questions", label: f.question, href: "/#faq", keywords: f.answer })),
-];
+/** What the search needs from the page content (passed from the layout). */
+export interface CommandData {
+  services: { name: string; tagline: string; summary: string; href: string }[];
+  faqs: Faq[];
+}
 
 /** Quick navigation, opened with ⌘K / Ctrl+K or the header search button. */
-export function CommandMenu() {
+export function CommandMenu({ data }: { data: CommandData }) {
   const router = useRouter();
+  const locale = useLocale();
+  const { command } = useUi();
+  const QUESTIONS = command.groups.questions;
+  const ITEMS: Item[] = useMemo(
+    () => [
+      ...command.actions.map((a) => ({ group: command.groups.actions, ...a })),
+      ...data.services.map((s) => ({ group: command.groups.services, label: s.name, hint: s.tagline, href: s.href, keywords: s.summary })),
+      ...command.pages.map((p) => ({ group: command.groups.pages, ...p })),
+      ...data.faqs.map((f) => ({ group: QUESTIONS, label: f.question, href: "/#faq", keywords: f.answer })),
+    ],
+    [command, data, QUESTIONS],
+  );
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -41,13 +45,13 @@ export function CommandMenu() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return ITEMS.filter((i) => i.group !== "Questions");
+    if (!q) return ITEMS.filter((i) => i.group !== QUESTIONS);
     const words = q.split(/\s+/);
     return ITEMS.filter((i) => {
       const hay = `${i.label} ${i.hint ?? ""} ${i.keywords ?? ""}`.toLowerCase();
       return words.every((w) => hay.includes(w));
     }).slice(0, 12);
-  }, [query]);
+  }, [query, ITEMS, QUESTIONS]);
 
   const open = useCallback(() => {
     const d = dialogRef.current;
@@ -76,11 +80,14 @@ export function CommandMenu() {
     };
   }, [open, close]);
 
-  const go = (item: Item | undefined) => {
-    if (!item) return;
-    close();
-    router.push(item.href);
-  };
+  const go = useCallback(
+    (item: Item | undefined) => {
+      if (!item) return;
+      dialogRef.current?.close();
+      router.push(localizePath(locale, item.href));
+    },
+    [router, locale],
+  );
 
   const onInputKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
@@ -104,7 +111,7 @@ export function CommandMenu() {
     <dialog
       ref={dialogRef}
       className="command-menu"
-      aria-label="Search JoDesx"
+      aria-label={command.dialog}
       onClick={(e) => {
         if (e.target === dialogRef.current) close();
       }}
@@ -120,7 +127,7 @@ export function CommandMenu() {
               setActive(0);
             }}
             onKeyDown={onInputKey}
-            placeholder="Search services, pages and questions…"
+            placeholder={command.placeholder}
             className="h-14 w-full bg-transparent text-base text-fg outline-none placeholder:text-fg-subtle"
             role="combobox"
             aria-expanded="true"
@@ -130,10 +137,10 @@ export function CommandMenu() {
           />
           <kbd className="command-menu__kbd">Esc</kbd>
         </div>
-        <ul id={listId} role="listbox" aria-label="Results" className="max-h-[60vh] overflow-y-auto p-2">
+        <ul id={listId} role="listbox" aria-label={command.results} className="max-h-[60vh] overflow-y-auto p-2">
           {results.length === 0 ? (
             <li className="px-4 py-8 text-center text-sm text-fg-muted" role="option" aria-selected="false" aria-disabled="true">
-              No results. Try “support”, “Arabic” or “jobs”, or email {site.contactEmail || "us"}.
+              {fmt(command.noResults, { email: site.contactEmail })}
             </li>
           ) : (
             results.map((item, i) => {
@@ -148,13 +155,15 @@ export function CommandMenu() {
                     aria-selected={i === active}
                     className="command-menu__item"
                     onMouseMove={() => setActive(i)}
+                    // Event handler only; the dialog ref is read on click, never during render.
+                    // eslint-disable-next-line react-hooks/refs
                     onClick={() => go(item)}
                   >
                     <span className="min-w-0">
                       <span className="block truncate font-medium text-fg">{item.label}</span>
                       {item.hint ? <span className="block truncate text-sm text-fg-subtle">{item.hint}</span> : null}
                     </span>
-                    <ArrowRight size={16} aria-hidden="true" className="flex-none text-fg-subtle" />
+                    <ArrowRight size={16} aria-hidden="true" className="flex-none text-fg-subtle rtl:-scale-x-100" />
                   </div>
                 </li>
               );
@@ -162,8 +171,8 @@ export function CommandMenu() {
           )}
         </ul>
         <p className="flex items-center gap-4 border-t border-line px-5 py-3 text-xs text-fg-subtle">
-          <span><kbd className="command-menu__kbd">↑</kbd> <kbd className="command-menu__kbd">↓</kbd> to move</span>
-          <span><kbd className="command-menu__kbd">Enter</kbd> to open</span>
+          <span><kbd className="command-menu__kbd">↑</kbd> <kbd className="command-menu__kbd">↓</kbd> {command.move}</span>
+          <span><kbd className="command-menu__kbd">Enter</kbd> {command.open}</span>
         </p>
       </div>
     </dialog>
@@ -172,6 +181,7 @@ export function CommandMenu() {
 
 /** Header button that opens the command menu. */
 export function CommandMenuButton() {
+  const { header } = useUi();
   const [mac, setMac] = useState(true);
   useEffect(() => {
     const t = window.setTimeout(() => setMac(/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)), 0);
@@ -185,7 +195,7 @@ export function CommandMenuButton() {
       aria-keyshortcuts="Control+K Meta+K"
     >
       <Search size={16} aria-hidden="true" />
-      <span>Search</span>
+      <span>{header.search}</span>
       <kbd aria-hidden="true" className="command-menu__kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
     </button>
   );

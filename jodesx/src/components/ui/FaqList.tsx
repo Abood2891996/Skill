@@ -7,7 +7,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
     <div className="border-t border-line">
       {faqs.map((faq) => (
         <details key={faq.question} className="faq-item group border-b border-line">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-start [&::-webkit-details-marker]:hidden">
             <span className="type-title">{faq.question}</span>
             <span
               aria-hidden="true"
@@ -16,7 +16,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
               <Plus size={16} strokeWidth={2} />
             </span>
           </summary>
-          <div className="faq-answer pb-7 pr-12">
+          <div className="faq-answer pb-7 pe-12">
             <p className="prose-measure text-fg-muted">{faq.answer}</p>
           </div>
         </details>

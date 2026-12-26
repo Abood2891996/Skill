@@ -9,6 +9,8 @@ cv: no
 motivation: no
 lang: ar
 translationOf: hands-on-work-video-contributor-saudi-arabia
+formMessageLabel: حدّثنا عن عملك
+formMessageHint: نوع عملك، ومكانه، ونوع جوالك.
 status: open
 posted: 2026-11-23
 summary: اكسب 5 دولار (حوالي 19 ريال) عن كل ساعة فيديو مقبولة من شغلك اليومي. صوّر عملك اليدوي بجوالك في أي مكان عمل تجاري بالسعودية.

@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SignalField } from "@/components/hero/SignalField";
+import { useLocale, useUi } from "@/i18n/LocaleProvider";
 
-const LANES = ["Leads", "Content", "Inquiries", "Calls", "Tasks", "Data"];
+const LANE_COUNT = 6;
 const CYAN = "53, 214, 232";
 const GREY = "150, 163, 184";
 const AMBER = "245, 177, 76";
@@ -29,8 +30,12 @@ const ease = (t: number) => t * t * (3 - 2 * t);
  * passes through the JoDesx station (review, then verify) and leaves as
  * aligned, evenly spaced, checked items. Paused off-screen and in hidden
  * tabs; reduced motion gets the static diagram.
+ * On the Arabic site the flow is mirrored (work moves right to left, in the
+ * reading direction) while the labels stay readable.
  */
 export function SignalFlow() {
+  const { signal: t } = useUi();
+  const rtl = useLocale() === "ar";
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [reduced, setReduced] = useState(false);
@@ -52,6 +57,7 @@ export function SignalFlow() {
     let w = 0, h = 0, small = false;
     let fontFamily = "system-ui, sans-serif";
     let items: Item[] = [];
+    const LANES = t.lanes.slice(0, LANE_COUNT);
     const arrivals = LANES.map(() => 0); // pulse on each lane's delivery mark
     const flashes: { x: number; y: number; t: number }[] = [];
     let scan = 0;
@@ -95,16 +101,32 @@ export function SignalFlow() {
       canvas.style.height = `${h}px`;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Mirror the drawing horizontally for right-to-left reading.
+      if (rtl) ctx.setTransform(-dpr, 0, 0, dpr, canvas.width, 0);
+      else ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fontFamily = getComputedStyle(document.body).fontFamily;
       build();
     };
 
-    const label = (text: string, x: number, y: number, align: CanvasTextAlign, alpha = 0.62, size = small ? 10 : 11) => {
+    /** Draws text unmirrored even when the scene is mirrored (RTL). */
+    const text = (value: string, x: number, y: number, align: CanvasTextAlign) => {
+      if (!rtl) {
+        ctx.textAlign = align;
+        ctx.fillText(value, x, y);
+        return;
+      }
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(-1, 1);
+      ctx.textAlign = align === "left" ? "right" : align === "right" ? "left" : align;
+      ctx.fillText(value, 0, 0);
+      ctx.restore();
+    };
+
+    const label = (value: string, x: number, y: number, align: CanvasTextAlign, alpha = 0.62, size = small ? 10 : 11) => {
       ctx.font = `600 ${size}px ${fontFamily}`;
-      ctx.textAlign = align;
       ctx.fillStyle = `rgba(${GREY},${alpha})`;
-      ctx.fillText(text, x, y);
+      text(value, x, y, align);
     };
 
     const drawFrame = () => {
@@ -154,14 +176,13 @@ export function SignalFlow() {
         ctx.lineTo(Math.round(x) + 0.5, b0 - 8);
         ctx.stroke();
         ctx.setLineDash([]);
-        if (!small) label(i ? "Verify" : "Review", x, t0 - 8, "center", 0.75);
+        if (!small) label(i ? t.verify : t.review, x, t0 - 8, "center", 0.75);
       });
-      if (small) label("Review · Verify", (sIn() + sOut()) / 2, t0 - 8, "center", 0.75);
+      if (small) label(t.reviewVerify, (sIn() + sOut()) / 2, t0 - 8, "center", 0.75);
       // station name
       ctx.font = `700 ${small ? 10 : 11}px ${fontFamily}`;
-      ctx.textAlign = "center";
       ctx.fillStyle = `rgba(${CYAN},0.9)`;
-      ctx.fillText("JoDesx", (sIn() + sOut()) / 2, b0 + 16);
+      text("JoDesx", (sIn() + sOut()) / 2, b0 + 16, "center");
 
       // ruler: as received | handled | as delivered
       const ry = h - (small ? 22 : 26);
@@ -183,9 +204,9 @@ export function SignalFlow() {
         ctx.stroke();
       }
       const ly = ry + (small ? 16 : 18);
-      label("As received", sIn() / 2, ly, "center", 0.6);
-      label(small ? "Handled" : "Handled by JoDesx", (sIn() + sOut()) / 2, ly, "center", 0.85);
-      label("As delivered", (sOut() + w) / 2, ly, "center", 0.6);
+      label(t.received, sIn() / 2, ly, "center", 0.6);
+      label(small ? t.handled : t.handledBy, (sIn() + sOut()) / 2, ly, "center", 0.85);
+      label(t.delivered, (sOut() + w) / 2, ly, "center", 0.6);
     };
 
     const drawItem = (it: Item) => {
@@ -227,12 +248,14 @@ export function SignalFlow() {
       ctx.roundRect(it.x - 4.5, y - 4.5, 9, 9, 2);
       ctx.fill();
       if (verified) {
+        // The check mark keeps its usual shape when the scene is mirrored.
+        const m = rtl ? -1 : 1;
         ctx.strokeStyle = "rgba(8,14,26,0.95)";
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.moveTo(it.x - 2.2, y + 0.2);
-        ctx.lineTo(it.x - 0.5, y + 1.9);
-        ctx.lineTo(it.x + 2.4, y - 1.8);
+        ctx.moveTo(it.x - 2.2 * m, y + 0.2);
+        ctx.lineTo(it.x - 0.5 * m, y + 1.9);
+        ctx.lineTo(it.x + 2.4 * m, y - 1.8);
         ctx.stroke();
       }
     };
@@ -293,9 +316,9 @@ export function SignalFlow() {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [reduced]);
+  }, [reduced, rtl, t]);
 
-  if (reduced) return <SignalField />;
+  if (reduced) return <SignalField labels={t} mirror={rtl} />;
 
   return (
     <div ref={boxRef} className="signal-flow-box" aria-hidden="true">

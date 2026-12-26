@@ -18,12 +18,16 @@ Deliberately **not** added: an animation library (CSS handles all motion, keepin
 ```
 src/
   app/                         Routes (App Router)
-    page.tsx                   Home
-    services/                  Overview + 4 service routes (+ per-service OG images)
-    how-we-work/  about/  contact/  privacy/
-    api/contact/route.ts       Inquiry endpoint (the only dynamic route)
-    layout.tsx  template.tsx   Shell, fonts, metadata, route transition
-    sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.png  not-found.tsx
+    (en)/                      English site, root layout <html lang="en"> (URLs unchanged: /, /services, …)
+      layout.tsx template.tsx not-found.tsx [...missing]/
+      page.tsx services/ why-jodesx/ how-we-work/ about/ careers/ contact/ privacy/ terms/
+    (ar)/                      Arabic site, root layout <html lang="ar" dir="rtl">
+      layout.tsx template.tsx not-found.tsx
+      ar/                      /ar, /ar/services, … (same pages; Arabic privacy/terms written here)
+    api/                       Inquiry and application endpoints
+    sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg  apple-icon.png  manifest.ts  fonts/
+  views/            One component per page, rendered by both languages (HomeView, ServicesView, …)
+  i18n/             Locale helpers (localizePath, counterpartPath, plural), LocaleProvider, ui/en.ts + ui/ar.ts
   components/
     brand/          Logo + generated logo geometry
     navigation/     SiteHeader (desktop dropdown), MobileMenu
@@ -35,14 +39,14 @@ src/
     forms/          ContactForm, field primitives
     motion/         InViewPlayer, RouteTransition
     ui/             Section, ButtonLink, TextLink, FaqList, Breadcrumbs, JsonLd
-  content/          ALL copy and structured content (typed)
+  content/          ALL copy and structured content (typed); Arabic twins in content/ar/
   hooks/            useDismiss, usePrefersReducedMotion
   lib/
     validation/     contact schema + option lists
     contact/        delivery adapters, rate limiter
     seo/            metadata factory, JSON-LD builders, OG renderer
     utils/          cn()
-  styles/           tokens.css, globals.css, navigation.css, signal.css
+  styles/           tokens.css, globals.css, navigation.css, signal.css, rtl.css (Arabic typography + mirrored decoration)
 public/brand/       Logo assets (generated)
 scripts/            build-brand.mjs, export-brand-png.cjs
 tests/              Unit tests (node:test)
@@ -58,6 +62,8 @@ docs/               This documentation
 - **Controls**: `.btn` + `.btn-primary|secondary|sm`, `.link-signal`, `.panel`, `.form-control`, `.field-error`.
 
 ## 4. Routing and rendering
+
+**Two languages.** English lives in the `(en)` route group and Arabic in `(ar)/ar`; each group has its own root layout, both rendering `components/layout/SiteShell` (fonts, header, footer, command menu, JSON-LD). Pages are written once in `src/views/` and receive the locale. Client components read the locale and interface strings from `i18n/LocaleProvider`; links use `ui/LocaleLink`, which prefixes `/ar`. Job postings stay in their own language and URL. Every bilingual page emits `hreflang` alternates (en, ar, x-default) and the sitemap lists both versions.
 
 All pages are **statically prerendered** (`○` in the build output). `/api/contact` is the only dynamic route (`ƒ`). Service pages share `ServicePageTemplate`; each route file only selects its content and metadata, so adding a service means adding content + one 12-line route.
 

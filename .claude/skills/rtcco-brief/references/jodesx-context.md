@@ -28,7 +28,8 @@ Use the facts relevant to the task. If a fact here conflicts with the codebase o
 - Code: GitHub repo `abood2891996/Skill`, website in folder `jodesx/`, live branch `main`.
 - Hosting: Vercel project `skill-dawz` (Root Directory `jodesx`); DNS managed in Vercel.
 - Domain registrar: Spaceship — expires 16 Nov 2027, auto-renew on, transfer lock on.
-- DMARC: `p=none` since 17 Nov 2026; switch to `p=quarantine` in early–mid December 2026.
+- DMARC: `p=quarantine` since 23 Dec 2026 (SPF `include:zohomail.com -all`; Neo email records removed).
+- Website languages: English at `/`, Arabic at `/ar` (Arabic text in `jodesx/src/content/ar/` and `jodesx/src/i18n/ui/ar.ts`; keep both languages in step). Job postings stay in their own language.
 - Email: Zoho Mail inboxes on @jodesx.com; website forms delivered by Resend. Settings are Vercel environment variables (see `jodesx/docs/DEPLOYMENT.md`).
 - Google Search Console verified; sitemap submitted.
 - LinkedIn company page: https://www.linkedin.com/company/jodesx/ (linked in the footer and Organization `sameAs`). Copy: `jodesx/docs/LINKEDIN-COPY.md`.
