@@ -106,8 +106,11 @@ export function SignalFlow() {
     const label = (text: string, x: number, y: number, align: CanvasTextAlign, alpha = 0.62, size = small ? 10 : 11) => {
       ctx.font = `600 ${size}px ${fontFamily}`;
       ctx.textAlign = align;
+      // Arabic labels need right-to-left shaping order inside this left-to-right diagram.
+      ctx.direction = /[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr";
       ctx.fillStyle = `rgba(${GREY},${alpha})`;
       ctx.fillText(text, x, y);
+      ctx.direction = "ltr";
     };
 
     const drawFrame = () => {

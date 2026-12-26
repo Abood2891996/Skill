@@ -7,7 +7,7 @@ export interface Crumb {
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={items[0]?.path.startsWith("/ar") ? "مسار التنقل" : "Breadcrumb"}>
       <ol className="flex flex-wrap items-center gap-2 text-sm text-fg-subtle">
         {items.map((c, i) => {
           const last = i === items.length - 1;
