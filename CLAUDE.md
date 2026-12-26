@@ -10,6 +10,26 @@ use the `rtcco-brief` skill (`.claude/skills/rtcco-brief/`): build the brief, fi
 show the 5-line brief, then do the work and check it against the brief.
 Skip the brief only for quick questions and one-line fixes.
 
+## Ask before using the optional skills
+The owner decided (27 Dec 2026): whenever a request fits one of the skills below, first ask in one short
+question whether to use it ("هذا الطلب يناسبه سكيل X، أستخدمه؟"), naming the skill(s) and what they add.
+Ask once per request, bundled with any other question. Do not ask when the owner names the skill, already
+answered for this request, or says to work without questions (then pick the fitting ones and say which).
+
+| Request | Skill |
+| --- | --- |
+| Quote, proposal, scope of work | `proposal-builder` |
+| Procedure, SOP, who does what | `process-doc` |
+| Finding and qualifying prospects | `prospecting` |
+| Reviewing a contract | `review-contract` |
+| Answering a client's objection | `sales-objection-handling` |
+| Negotiating price or terms | `negotiation-concession-planner` |
+| Scoring a sales call | `sales-call-review` |
+| Screening applicants | `hiring-screener` |
+| Weekly or monthly report | `status-report` |
+| Being found in ChatGPT / AI search | `ai-seo` |
+| Website or visual design | `no-ai-design-slop`, `audit-ai-design-slop`, `ui-research`, `emil-design-eng`, `design-taste-frontend`, `hallmark`, `impeccable`, `frontend-design` |
+
 ## LinkedIn
 For LinkedIn posts, comments, profile or content plans, use the `linkedin-marketing` skill
 (`.claude/skills/linkedin-marketing/`, bundle of 12 sub-skills under `skills/`).

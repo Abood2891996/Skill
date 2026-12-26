@@ -1,0 +1,1 @@
+Source: https://github.com/emilkowalski/skills @ bc06a6f, path skills/ui-research. Installed 27 Dec 2026 at the owner's request, after review.

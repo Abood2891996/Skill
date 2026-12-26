@@ -1,0 +1,1 @@
+Source: https://github.com/coreyhaines31/marketingskills @ 52e78c7, path skills/ai-seo. Installed 27 Dec 2026 at the owner's request, after review.

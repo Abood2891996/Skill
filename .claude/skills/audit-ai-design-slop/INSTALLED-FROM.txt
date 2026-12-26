@@ -1,0 +1,1 @@
+Source: https://github.com/mengto/skills @ e822e1e, path agent-skills/ui/audit-ai-design-slop. Installed 27 Dec 2026 at the owner's request, after review.

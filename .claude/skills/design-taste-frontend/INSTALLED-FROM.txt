@@ -1,0 +1,2 @@
+Source: https://github.com/leonxlnx/taste-skill @ 033b4aa, path skills/taste-skill. Installed 27 Dec 2026 at the owner's request, after review.
+Not included: assets/photos (66 MB stock photo library).
