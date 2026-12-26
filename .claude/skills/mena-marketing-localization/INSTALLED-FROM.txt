@@ -1,0 +1,2 @@
+Installed from https://github.com/arabagentskills/skills (MIT licence) on 26 Dec 2026.
+Reviewed: text only, no hooks, no scripts, no network calls. Excluded: README, evals.
