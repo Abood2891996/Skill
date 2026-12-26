@@ -105,7 +105,10 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
           ))}
         </ul>
 
-        <div className="mt-auto pt-10">
+        <div className="mt-auto grid gap-3 pt-10">
+          <Link href={pathname === "/ar" ? "/" : "/ar"} hrefLang={pathname === "/ar" ? "en" : "ar"} lang={pathname === "/ar" ? "en" : "ar"} className="btn btn-secondary w-full">
+            {pathname === "/ar" ? "English" : "العربية"}
+          </Link>
           <Link href="/contact" className="btn btn-primary w-full">
             Start an inquiry
           </Link>

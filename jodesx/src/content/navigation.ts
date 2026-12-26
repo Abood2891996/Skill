@@ -33,6 +33,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "About JoDesx", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Start an inquiry", href: "/contact" },
+      { label: "JoDesx بالعربية", href: "/ar" },
     ],
   },
   {

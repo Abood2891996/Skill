@@ -17,15 +17,24 @@ import { engagementModels, environments, generalFaqs, home, qualityPhilosophy } 
 import { coreReasons } from "@/content/why";
 import { getService } from "@/content/services";
 import { createMetadata } from "@/lib/seo/metadata";
+import { absoluteUrl } from "@/content/site";
 import { faqJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata = createMetadata({
+const homeMeta = createMetadata({
   title: "JoDesx — Sales, call center and operations teams in Jordan",
   description:
     "Jordan-based outsourcing company running sales, call center, customer support, moderation, back-office and AI data teams in Arabic and English.",
   path: "/",
   absoluteTitle: true,
 });
+
+export const metadata = {
+  ...homeMeta,
+  alternates: {
+    canonical: absoluteUrl("/"),
+    languages: { en: absoluteUrl("/"), ar: absoluteUrl("/ar"), "x-default": absoluteUrl("/") },
+  },
+};
 
 export default function HomePage() {
   return (

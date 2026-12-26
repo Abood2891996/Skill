@@ -172,6 +172,15 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <CommandMenuButton />
+          {pathname === "/ar" ? (
+            <Link href="/" hrefLang="en" lang="en" className="nav-link text-sm">
+              English
+            </Link>
+          ) : (
+            <Link href="/ar" hrefLang="ar" lang="ar" className="nav-link text-sm">
+              العربية
+            </Link>
+          )}
           <Link href="/contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
             Start an inquiry
           </Link>
