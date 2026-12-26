@@ -34,7 +34,7 @@ export const coreReasons: Reason[] = [
   {
     id: "language",
     title: "Native Arabic. Professional English.",
-    body: "Our people speak Arabic natively, understand the region's dialects and culture, and work in professional English. Your customers are answered by people who understand what they mean, as well as what they say.",
+    body: "Our people speak Arabic natively, understand the region’s dialects and culture, and work in professional English. Your customers are answered by people who understand what they mean, as well as what they say.",
     outcome: "Every customer served in their own language.",
   },
   {
@@ -111,7 +111,7 @@ export const inclusions: Inclusion[] = [
   { label: "Reporting", detail: "Volumes, turnaround and quality findings, on a schedule agreed with you." },
   { label: "Working model", detail: "Remote or on-site at our offices in Jordan, as your operation requires." },
   { label: "Scaling", detail: "Capacity adjusted within the flexibility agreed in your engagement." },
-  { label: "Documentation", detail: "Written procedures for every task — and yours to keep." },
+  { label: "Documentation", detail: "Written procedures for every task, and yours to keep." },
 ];
 
 /** Plain-language commitments. */

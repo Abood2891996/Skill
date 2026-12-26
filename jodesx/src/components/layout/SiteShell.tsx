@@ -4,7 +4,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CommandMenu } from "@/components/ux/CommandMenu";
-import { Spotlight } from "@/components/ux/Spotlight";
 import { getContent } from "@/content/bundle";
 import { site } from "@/content/site";
 import { getUi, localeInfo, type Locale } from "@/i18n";
@@ -30,8 +29,8 @@ export function rootMetadata(locale: Locale): Metadata {
 }
 
 export const rootViewport: Viewport = {
-  themeColor: "#0B1220",
-  colorScheme: "dark light",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 /**
@@ -61,7 +60,6 @@ export function SiteShell({ locale, fontClass = "", children }: { locale: Locale
           </main>
           <SiteFooter locale={locale} />
           <CommandMenu data={commandData} />
-          <Spotlight />
         </LocaleProvider>
         <JsonLd data={[organizationJsonLd(c.copy.meta.siteDescription), websiteJsonLd(locale)]} />
       </body>

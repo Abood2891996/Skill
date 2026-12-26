@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/config";
 import * as careers from "./careers";
 import { copy } from "./copy";
+import { examples } from "./examples";
 import { footerNav, primaryNav } from "./navigation";
 import * as pages from "./pages";
 import { services } from "./services";
@@ -11,6 +12,7 @@ import { arContent } from "./ar";
 /** Everything a page needs to render in one language. The Arabic bundle (./ar) has the same shape. */
 export const enContent = {
   copy,
+  examples,
   services,
   nav: { primary: primaryNav, footer: footerNav },
   home: pages.home,

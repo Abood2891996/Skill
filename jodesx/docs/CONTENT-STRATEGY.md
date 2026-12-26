@@ -13,7 +13,7 @@ Operations, support, trust & safety and data leads at international businesses â
 | What does JoDesx do? | Home hero + six-service grid |
 | Is my problem one they solve? | Challenge selector; "Signs this service could help" on each service page |
 | Which service? | Services overview comparison table; challenge selector |
-| How would it actually run? | Operations Blueprint (per-service stages, checkpoints, escalations) |
+| How would it actually run? | Workflow steps on each service page (stages, checkpoints, escalations) |
 | Can I trust them with it? | Quality loop; responsibilities on both sides; honest FAQs; About |
 | What happens if I get in touch? | "What happens next" beside the form; How we work |
 | Start | Contextual CTAs â†’ pre-filled contact form |

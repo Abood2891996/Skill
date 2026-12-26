@@ -2,7 +2,7 @@
 
 import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
-import { AlertCircle, Check, FileText, LoaderCircle, Upload, X } from "lucide-react";
+import { AlertCircle, FileText, LoaderCircle, Upload, X } from "lucide-react";
 import { Field, Select, TextArea, TextInput } from "@/components/forms/fields";
 import {
   applicationFieldErrors,
@@ -287,10 +287,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
 
   if (status.kind === "success") {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="blueprint-detail rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10">
-        <span className="grid size-12 place-items-center rounded-full bg-navy-900 text-cyan-400">
-          <Check size={22} aria-hidden="true" />
-        </span>
+      <div ref={resultRef} tabIndex={-1} role="status" className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10">
         <h3 className="type-display-md mt-6">{t.received}</h3>
         <p className="mt-4 text-fg-muted">
           {t.thanks(values.fullName.split(" ")[0] ?? "")} <strong className="text-fg">{roleTitle}</strong> {t.sentTo}
@@ -368,7 +365,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
             />
             {cv ? (
               <div className="flex items-center gap-4">
-                <span className="grid size-11 flex-none place-items-center rounded-[var(--radius-md)] bg-navy-900 text-cyan-400">
+                <span className="grid size-11 flex-none place-items-center rounded-[var(--radius-md)] bg-petrol-900 text-paper">
                   <FileText size={20} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -452,7 +449,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
         </Field>
       </fieldset>
 
-      <div aria-hidden="true" className="absolute start-[-10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
         <label htmlFor="app-website">Website</label>
         <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>
@@ -467,7 +464,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
             onBlur={() => blur("consent")}
             aria-invalid={Boolean(errorFor("consent"))}
             aria-describedby={errorFor("consent") ? "consent-error" : undefined}
-            className="mt-1 size-[18px] flex-none accent-[var(--violet-600)]"
+            className="mt-1 size-[18px] flex-none accent-[var(--petrol-600)]"
           />
           <span className="text-fg-muted">
             {t.consent[0]}{" "}

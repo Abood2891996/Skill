@@ -1,11 +1,13 @@
 import { useId } from "react";
 import { HORIZONTAL_LOCKUP, SYMBOL_PATHS } from "./logo-geometry";
 
-type Tone = "dark" | "light";
+type Tone = "dark" | "light" | "mono";
 
 const TONES: Record<Tone, { j: string; d: string; signal: string; lead: [string, string]; word: string }> = {
   // "dark" = for use on dark backgrounds. `lead` is the "Jo" gradient: the J's cyan to the unit's violet.
   dark: { j: "#35D6E8", d: "#F4F7FB", signal: "#786BFF", lead: ["#35D6E8", "#786BFF"], word: "#F4F7FB" },
+  // One ink, for solid colour fields (footer).
+  mono: { j: "#FFFFFF", d: "#FFFFFF", signal: "#FFFFFF", lead: ["#FFFFFF", "#FFFFFF"], word: "#FFFFFF" },
   light: { j: "#0E8FA0", d: "#0B1220", signal: "#5B4FE0", lead: ["#0E8FA0", "#5B4FE0"], word: "#0B1220" },
 };
 

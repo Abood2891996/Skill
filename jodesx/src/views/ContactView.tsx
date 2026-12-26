@@ -19,8 +19,7 @@ export function ContactView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <div className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-14">
-        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+      <div className="surface-dark pt-[calc(var(--header-h)+2.5rem)] pb-14">
         <div className="container-site relative">
           <Breadcrumbs items={crumbs} label={ui.common.breadcrumb} />
           <h1 className="type-display-xl mt-10 max-w-4xl">{p.title}</h1>
@@ -33,10 +32,9 @@ export function ContactView({ locale }: { locale: Locale }) {
           <aside className="order-2 lg:order-1">
             <div className="lg:sticky lg:top-28">
               <h2 className="type-title">{p.nextTitle}</h2>
-              <ol className="mt-6 grid gap-0 border-s border-line-strong">
+              <ol className="mt-4 grid border-t border-line-strong">
                 {p.nextSteps.map((s, i) => (
-                  <li key={s.title} className="relative pb-8 ps-7 last:pb-0">
-                    <span aria-hidden="true" className="absolute -start-[5px] top-1.5 size-[9px] bg-navy-900" />
+                  <li key={s.title} className="border-b border-line py-4">
                     <h3 className="font-semibold">
                       <span className="sr-only">{fmt(ui.common.stepPrefix, { n: i + 1 })}</span>
                       {s.title}
@@ -70,7 +68,7 @@ export function ContactView({ locale }: { locale: Locale }) {
             </div>
           </aside>
 
-          <div className="order-1 rounded-[var(--radius-xl)] border border-line bg-paper p-6 shadow-[0_30px_60px_-40px_rgb(11_18_32/0.35)] sm:p-10 lg:order-2">
+          <div className="order-1 rounded-[var(--radius-xl)] border border-line bg-paper p-6 sm:p-10 lg:order-2">
             <Suspense fallback={<div className="min-h-[60rem]" aria-busy="true" />}>
               <ContactForm contactEmail={site.contactEmail} challenges={c.challenges} />
             </Suspense>

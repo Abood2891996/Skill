@@ -20,15 +20,12 @@ export function AmmanTime() {
   }, []);
   if (!time) return null;
   return (
-    <p className="flex items-center gap-2 text-sm text-fg-subtle">
-      <span aria-hidden="true" className="live-dot" />
-      <span>
+    <p className="text-sm text-fg-subtle">
         {footer.localTime}{" "}
         <time className="tabular-nums text-fg-muted" dir="ltr">
           {time}
         </time>{" "}
         <span dir="ltr">(UTC+3)</span>
-      </span>
     </p>
   );
 }

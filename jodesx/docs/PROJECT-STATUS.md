@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 26 December 2026.
+Last updated: 27 December 2026.
 
 ## Phases
 
@@ -59,6 +59,16 @@ Call Center added as a fifth service (inbound, outbound, technical support, tele
 ## Security programme (18 Nov 2026)
 
 Documents in `docs/security/` (v1.0): client-facing Security Overview, Information Security Policy (employee acknowledgement), Confidentiality Agreement (**draft — lawyer review and Arabic version required**), checklists. Decisions by the owner: company-owned laptops only; screening = identity + non-conviction certificate; client notification within 24 hours of a confirmed incident. **Do not send the Security Overview to clients until the "before sending" items in `docs/security/IMPLEMENTATION-AR.md` are complete** (security@ alias, MFA everywhere, Bitwarden, encrypted managed laptops with tested remote wipe, signed NDAs, office measures).
+
+## Redesign without photos (27 Dec 2026)
+
+Goal from the owner: more professional, and nothing that looks AI-made. No photos are available.
+
+- Petrol, white and a marker yellow replace the dark navy with cyan and violet glow. The logo is unchanged.
+- The hero shows the work: a message, our reply and the reviewer's highlighted note, one example per service, labelled as examples.
+- Removed: animated hero diagram, rotating headline word, scroll line, glows, background grids, pulsing dots, icon tiles, eyebrow labels, decorative numbers, and most boxes. The homepage is about 40% shorter; the quality loop moved to How we work and the industries list to Services.
+- English headline is now “We run your daily operations.”, matching the approved Arabic one. Long dashes were taken out of the English copy.
+- 15 reviewed skills installed; CLAUDE.md tells Claude to ask before using them.
 
 ## Arabic website (26 Dec 2026)
 

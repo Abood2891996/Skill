@@ -1,4 +1,3 @@
-import { ArrowRight, BookOpenCheck, Globe, GraduationCap, HeartPulse, MessagesSquare, TrendingUp } from "lucide-react";
 import { JobBoard, type JobSummary } from "@/components/careers/JobBoard";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
@@ -12,15 +11,6 @@ import { fmt, getUi, plural, type Locale } from "@/i18n";
 import { formatPosted, getCounterpart, getOpenJobs, type Job } from "@/lib/careers/jobs";
 import { faqJsonLd } from "@/lib/seo/structured-data";
 import { crumbsJsonLd } from "./shared";
-
-const ICONS = {
-  training: GraduationCap,
-  clarity: BookOpenCheck,
-  feedback: MessagesSquare,
-  global: Globe,
-  wellbeing: HeartPulse,
-  growth: TrendingUp,
-} as const;
 
 /**
  * Open roles for this language: a posting is shown in the page language when a translation
@@ -64,39 +54,22 @@ export function CareersView({ locale }: { locale: Locale }) {
         title={c.careersHero.title}
         lead={c.careersHero.lead}
         aside={
-          <div className="panel p-6 sm:p-7">
-            <p className="flex items-center gap-2.5 text-sm text-fg-muted">
-              <span aria-hidden="true" className="relative flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-cyan-400 opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2.5 rounded-full bg-cyan-400" />
-              </span>
-              {plural(locale, p.openCount, open.length)}
-            </p>
-            <ul className="mt-5 grid gap-2">
+          <div>
+            <p className="border-b border-line-strong pb-3 text-fg-muted">{plural(locale, p.openCount, open.length)}</p>
+            <ul>
               {jobs.slice(0, 4).map((j) => (
-                <li key={j.slug} lang={j.lang && j.lang !== locale ? j.lang : undefined}>
-                  <LocaleLink
-                    href={`/careers/${j.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-[var(--radius-md)] border border-line px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-slate-700/40"
-                  >
-                    <span>
-                      <span className="block font-semibold">{j.title}</span>
-                      <span className="block text-sm text-fg-subtle">
-                        {j.type} · {j.workplace}
-                      </span>
+                <li key={j.slug} lang={j.lang && j.lang !== locale ? j.lang : undefined} className="border-b border-line">
+                  <LocaleLink href={`/careers/${j.slug}`} className="block py-4 underline-offset-4 hover:underline">
+                    <span className="block font-semibold">{j.title}</span>
+                    <span className="block text-sm text-fg-muted">
+                      {j.type}
+                      {locale === "ar" ? "، " : ", "}
+                      {j.workplace}
                     </span>
-                    <ArrowRight
-                      size={18}
-                      className="flex-none text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-cyan-300 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                      aria-hidden="true"
-                    />
                   </LocaleLink>
                 </li>
               ))}
             </ul>
-            <LocaleLink href="/careers/apply" className="link-signal mt-5 text-sm">
-              {ui.common.sendOpenApplication}
-            </LocaleLink>
           </div>
         }
       >
@@ -108,19 +81,13 @@ export function CareersView({ locale }: { locale: Locale }) {
 
       <Section surface="light" id="life" labelledBy="life-title">
         <SectionHeader id="life-title" title={p.life.title} lead={p.life.lead} size="md" />
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {c.reasonsToJoin.map((r) => {
-            const Icon = ICONS[r.icon];
-            return (
-              <li key={r.title} className="bg-surface-raised p-7 sm:p-8">
-                <span className="grid size-11 place-items-center rounded-[var(--radius-md)] bg-navy-900 text-cyan-400">
-                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <h3 className="type-title mt-6">{r.title}</h3>
-                <p className="mt-2.5 text-fg-muted">{r.body}</p>
-              </li>
-            );
-          })}
+        <ul className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {c.reasonsToJoin.map((r) => (
+            <li key={r.title} className="border-t border-line-strong pt-4">
+              <h3 className="type-title">{r.title}</h3>
+              <p className="mt-2 text-fg-muted">{r.body}</p>
+            </li>
+          ))}
         </ul>
       </Section>
 
@@ -145,11 +112,10 @@ export function CareersView({ locale }: { locale: Locale }) {
       <Section surface="dark" labelledBy="look-title">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <SectionHeader id="look-title" title={p.look.title} lead={p.look.lead} size="md" />
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {c.whatWeLookFor.map((q) => (
-              <li key={q.title} className="rounded-[var(--radius-lg)] border border-line bg-slate-700/30 p-6">
-                <h3 className="flex items-center gap-3 font-semibold">
-                  <span aria-hidden="true" className="size-2.5 bg-violet-400" />
+              <li key={q.title} className="border-t border-line-strong pt-4">
+                <h3 className="font-semibold">
                   {q.title}
                 </h3>
                 <p className="mt-2 text-fg-muted">{q.body}</p>
@@ -161,13 +127,12 @@ export function CareersView({ locale }: { locale: Locale }) {
 
       <Section surface="light" labelledBy="process-title">
         <SectionHeader id="process-title" title={p.process.title} lead={p.process.lead} size="md" />
-        <ol className="mt-12 grid gap-0 border-s border-line-strong md:grid-cols-3 md:gap-x-8 md:gap-y-10 md:border-s-0 lg:grid-cols-6">
+        <ol className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
           {c.hiringSteps.map((s, i) => (
-            <li key={s.title} className="relative pb-8 ps-8 last:pb-0 md:border-t md:border-line-strong md:pb-0 md:ps-0 md:pt-6">
-              <span aria-hidden="true" className="absolute -start-[5px] top-1.5 size-[9px] bg-navy-900 md:-top-[5px] md:start-0" />
-              <p className="text-sm font-semibold text-violet-600">{fmt(p.process.step, { n: i + 1 })}</p>
+            <li key={s.title} className="border-t border-line-strong pt-4">
+              <p className="text-sm text-fg-muted">{fmt(p.process.step, { n: i + 1 })}</p>
               <h3 className="mt-1 font-semibold">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{s.body}</p>
+              <p className="mt-1.5 text-fg-muted">{s.body}</p>
             </li>
           ))}
         </ol>

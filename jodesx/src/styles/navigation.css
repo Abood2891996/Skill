@@ -1,15 +1,8 @@
 /* Header, navigation and disclosure styles. */
 
 .site-header {
-  border-bottom: 1px solid transparent;
-  background-color: transparent;
-}
-
-.site-header.is-solid {
-  background-color: rgb(11 18 32 / 0.86);
-  border-bottom-color: var(--line);
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--paper);
 }
 
 .nav-link {
@@ -30,7 +23,7 @@
   color: var(--fg);
 }
 
-/* Active page: a short signal bar beneath the label. */
+/* Active page: underlined. */
 .nav-link.is-active {
   color: var(--fg);
 }
@@ -40,9 +33,9 @@
   position: absolute;
   inset-inline-start: 0.875rem;
   bottom: 0.25rem;
-  width: 0.75rem;
+  inset-inline-end: 0.875rem;
   height: 2px;
-  background: var(--cyan-400);
+  background: var(--petrol-900);
 }
 
 .services-panel:not([hidden]) > div {
@@ -87,26 +80,22 @@
   color: var(--accent-text);
 }
 
-/* Language switch (English ↔ Arabic). Compact pill next to the search button. */
+/* Language switch (English ↔ Arabic). A plain text link next to the search button. */
 .lang-toggle {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-md);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.2;
   color: var(--fg-muted);
   white-space: nowrap;
-  transition:
-    color var(--dur-fast) var(--ease-out-soft),
-    border-color var(--dur-fast) var(--ease-out-soft);
+  transition: color var(--dur-fast) var(--ease-out-soft);
 }
 .lang-toggle:hover {
   color: var(--fg);
-  border-color: var(--fg-subtle);
 }
 .lang-toggle:lang(ar) {
   font-family: var(--font-arabic, "Segoe UI"), Tahoma, "Geeza Pro", "Noto Sans Arabic", system-ui, sans-serif;

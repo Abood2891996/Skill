@@ -8,6 +8,8 @@ import * as pages from "../src/content/ar/pages.ts";
 import * as why from "../src/content/ar/why.ts";
 import * as careers from "../src/content/ar/careers.ts";
 import { copy } from "../src/content/ar/copy.ts";
+import { examples as examplesAr } from "../src/content/ar/examples.ts";
+import { examples as examplesEn } from "../src/content/examples.ts";
 
 test("localizePath prefixes internal links for Arabic and leaves the rest alone", () => {
   assert.equal(localizePath("ar", "/"), "/ar");
@@ -74,7 +76,7 @@ test("the Arabic UI dictionary covers every English key", () => {
 
 /** All Arabic text of the site, for wording checks. */
 function arabicText(): string {
-  return JSON.stringify([ar, services, pages, why, careers, copy]);
+  return JSON.stringify([ar, services, pages, why, careers, copy, examplesAr]);
 }
 
 test("Arabic copy avoids translationese and banned claims", () => {
@@ -103,4 +105,15 @@ test("Arabic services keep the same slugs and links as English", () => {
     ["content-moderation", "customer-support", "call-center", "sales", "back-office", "ai-data-operations"],
   );
   for (const s of services) assert.equal(s.href, `/services/${s.slug}`);
+});
+
+test("every service has a worked example in both languages, with one marked phrase", () => {
+  const slugs = services.map((s) => s.slug).sort();
+  for (const list of [examplesEn, examplesAr]) {
+    assert.deepEqual(list.map((e) => e.slug).sort(), slugs);
+    for (const e of list) assert.equal(e.review.match(/\[\[.+?\]\]/g)?.length, 1, `${e.slug}: one [[marked]] phrase`);
+  }
+  // The page must say that the examples are written by us.
+  assert.match(en.example.disclaimer, /example/i);
+  assert.match(ar.example.disclaimer, /مثال/);
 });

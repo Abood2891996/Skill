@@ -2,6 +2,7 @@ import type { SiteContent } from "../bundle";
 import type { NavLink } from "../navigation";
 import * as careers from "./careers";
 import { copy } from "./copy";
+import { examples } from "./examples";
 import * as pages from "./pages";
 import { services } from "./services";
 import * as why from "./why";
@@ -11,6 +12,7 @@ const serviceLinks: NavLink[] = services.map((s) => ({ label: s.name, href: s.hr
 /** محتوى الموقع العربي كاملًا، بالشكل نفسه الذي تتّخذه النسخة الإنجليزية (تتحقّق منه TypeScript). */
 export const arContent: SiteContent = {
   copy,
+  examples,
   services,
   nav: {
     primary: [
