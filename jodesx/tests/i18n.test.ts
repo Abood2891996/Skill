@@ -80,9 +80,13 @@ function arabicText(): string {
 test("Arabic copy avoids translationese and banned claims", () => {
   const text = arabicText();
   // Calques the Arabic style guide forbids: "قام بـ + verbal noun", detached "الخاص بك", passive agent "من قبل".
-  for (const tell of ["قام ب", "قامت ب", "الخاص بك", "الخاصة بك", "من قبل فريق", "من قِبل", "يتم ", "تم إ"]) {
+  // Also calques found in review: "تمّ" as an all-purpose passive, "capacity" as طاقة, "not just older" as لا عمرًا.
+  for (const tell of ["قام ب", "قامت ب", "الخاص بك", "الخاصة بك", "من قبل فريق", "من قِبل", "يتم ", "طاقة إضافية", "طاقة مرنة", "لا عمرًا", "وزنًا حقيقيًا", "متّصل بذكاء", "على مقاس"]) {
     assert.ok(!text.includes(tell), `Arabic copy contains "${tell}"`);
   }
+  // "تمّ / تمّت" as a standalone word (not inside words such as نهتمّ).
+  const tamma = text.match(/(?<![\u0621-\u064A])تمّ?ت?(?![\u0621-\u064A\u064B-\u0652])/);
+  assert.equal(tamma, null, `Arabic copy uses "${tamma?.[0]}" as a passive`);
   // Brand voice: no superlatives or unverifiable claims.
   for (const claim of ["الأفضل", "عالمي المستوى", "رائدة", "الرائد", "لا مثيل", "الأول في", "100%"]) {
     assert.ok(!text.includes(claim), `Arabic copy contains "${claim}"`);

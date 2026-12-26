@@ -16,8 +16,8 @@ const logo = readFileSync(join(root, "public/brand/jodesx-logo-horizontal-dark.s
   '<svg style="height:44px;width:auto;display:block"',
 );
 
-const TITLE = "عمليات على مقاس عملك.";
-const EYEBROW = "فرق تشغيلية بالعربية والإنجليزية، من الأردن";
+const TITLE = "نُدير عنك عملياتك.";
+const EYEBROW = "فرق عمل بالعربية والإنجليزية، من الأردن";
 
 // Signal lanes mirrored for right-to-left reading: they converge on the left.
 const lanes = [150, 250, 410, 510]

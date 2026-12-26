@@ -15,7 +15,7 @@ export const arContent: SiteContent = {
   nav: {
     primary: [
       { label: "لماذا JoDesx", href: "/why-jodesx" },
-      { label: "طريقة عملنا", href: "/how-we-work" },
+      { label: "كيف نعمل", href: "/how-we-work" },
       { label: "من نحن", href: "/about" },
       { label: "الوظائف", href: "/careers" },
       { label: "تواصل معنا", href: "/contact" },
@@ -26,7 +26,7 @@ export const arContent: SiteContent = {
         title: "الشركة",
         links: [
           { label: "لماذا JoDesx", href: "/why-jodesx" },
-          { label: "طريقة عملنا", href: "/how-we-work" },
+          { label: "كيف نعمل", href: "/how-we-work" },
           { label: "عن JoDesx", href: "/about" },
           { label: "الوظائف", href: "/careers" },
           { label: "أرسل استفسارك", href: "/contact" },
