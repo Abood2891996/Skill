@@ -8,13 +8,14 @@ const logo = readFileSync(join(root, "public/brand/jodesx-logo-mono-white.svg"),
 const html = `<!doctype html><html lang="ar" dir="rtl"><head><style>
 @font-face{font-family:Plex;src:url(data:font/woff2;base64,${font(700)}) format("woff2");font-weight:700}
 body{margin:0}
-.c{width:1080px;height:1080px;background:#00682F;color:#fff;box-sizing:border-box;padding:64px 56px 52px;font:700 66px/1.42 Plex,sans-serif;
+.c{width:1080px;height:1080px;background:#00682F;color:#fff;box-sizing:border-box;padding:48px 56px 48px;font:700 62px/1.36 Plex,sans-serif;
  text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-p{margin:0}b{color:#FFD84A}.n{font-size:50px;line-height:1.5}.f{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:36px;direction:ltr}
+p{margin:0}b{color:#FFD84A}.n{font-size:44px;line-height:1.5}.k{background:#fff;color:#00682F;font-size:52px;line-height:1.4;padding:14px 48px 20px;border-radius:8px}.f{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:36px;direction:ltr}
 </style></head><body><div class="c">
 <p>السعودية:<br>مطلوب أصحاب مهن يدوية<br>يصوّرون شغلهم اليومي بالجوال</p>
 <p><b>5 دولار (حوالي 19 ريال)<br>عن كل ساعة فيديو مقبولة</b></p>
 <p class="n">ملاحظة: التقديم مجاني،<br>وبدون خبرة تصوير أو سيرة ذاتية.<br>للعاملين في أماكن تجارية بالسعودية.</p>
+<p class="k">اكتب رقمك بالتعليقات<br>أو قدّم من خلال الموقع</p>
 <div class="f">${logo}<span>www.jodesx.com</span></div>
 </div></body></html>`;
 (async () => {
