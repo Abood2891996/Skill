@@ -19,8 +19,16 @@ export const jobFrontMatter = z.object({
   languages: z.string().optional(),
   /** Two-letter country code of the work location (for search engines). Defaults to JO. */
   country: z.string().regex(/^[A-Z]{2}$/, { error: "country must be a two-letter code such as JO or SA" }).optional(),
-  /** "no" makes the CV optional for this role (e.g. hands-on work where CVs are uncommon). Defaults to "yes". */
-  cv: z.enum(["yes", "no"], { error: "cv must be yes or no" }).optional(),
+  /** For a role open in several places: two-letter codes separated by commas. The form then shows a country list with only these. */
+  countries: z
+    .string()
+    .transform((v) => v.split(",").map((c) => c.trim()))
+    .refine((list) => list.every((c) => /^[A-Z]{2}$/.test(c)) && new Set(list).size === list.length, {
+      error: "countries must be different two-letter codes separated by commas, such as US, CA, MX",
+    })
+    .optional(),
+  /** "no" makes the CV optional for this role (e.g. hands-on work where CVs are uncommon); "none" removes it from the form. Defaults to "yes". */
+  cv: z.enum(["yes", "no", "none"], { error: "cv must be yes, no or none" }).optional(),
   /** "no" makes the "Why are you a good fit?" answer optional for this role. Defaults to "yes". */
   motivation: z.enum(["yes", "no"], { error: "motivation must be yes or no" }).optional(),
   /** Optional wording for the application form's "Why are you a good fit?" field, for roles where a CV-style answer doesn't fit. */
@@ -33,5 +41,12 @@ export const jobFrontMatter = z.object({
 });
 
 export const COUNTRY_NAMES: Record<string, string> = { JO: "Jordan", SA: "Saudi Arabia", AE: "United Arab Emirates", QA: "Qatar" };
+
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+
+/** Country options for the application form, sorted by name. */
+export function countryOptions(codes: string[]): { code: string; name: string }[] {
+  return codes.map((code) => ({ code, name: regionNames.of(code) ?? code })).sort((a, b) => a.name.localeCompare(b.name, "en"));
+}
 
 export type JobFrontMatter = z.infer<typeof jobFrontMatter>;

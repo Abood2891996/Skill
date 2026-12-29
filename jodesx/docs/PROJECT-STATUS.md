@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 27 December 2026.
+Last updated: 29 December 2026.
 
 ## Phases
 
@@ -59,6 +59,10 @@ Call Center added as a fifth service (inbound, outbound, technical support, tele
 ## Security programme (18 Nov 2026)
 
 Documents in `docs/security/` (v1.0): client-facing Security Overview, Information Security Policy (employee acknowledgement), Confidentiality Agreement (**draft — lawyer review and Arabic version required**), checklists. Decisions by the owner: company-owned laptops only; screening = identity + non-conviction certificate; client notification within 24 hours of a confirmed incident. **Do not send the Security Overview to clients until the "before sending" items in `docs/security/IMPLEMENTATION-AR.md` are complete** (security@ alias, MFA everywhere, Bitwarden, encrypted managed laptops with tested remote wipe, signed NDAs, office measures).
+
+## Global video job (29 Dec 2026)
+
+`/careers/hands-on-work-video-contributor-international`: the hands-on video work, open in the 36 countries and territories on the partner's eligibility list. No CV; the form has a country list and the server refuses other countries. The page says the rate depends on the country, because only the Saudi rate is confirmed. Open point: get the other rates and say them on the page. New job-file options: `countries` and `cv: none` (see POSTING-JOBS.md).
 
 ## Redesign without photos (27 Dec 2026)
 

@@ -41,6 +41,8 @@ export const applicationSchema = z.object({
     .trim()
     .regex(/^\+?[\d\s().-]{7,25}$/, { error: "Enter a phone number including the country code, like +962 7 9123 4567." }),
   location: text(2, 100, "your city and country"),
+  /** Only for roles open in a fixed list of countries; the API checks it against the job file. */
+  country: z.string().regex(/^[A-Z]{2}$/, { error: "Choose the country where you would record." }).optional(),
   profileUrl: z
     .string()
     .trim()
