@@ -5,10 +5,8 @@ import type { Faq, ServiceSlug, TextBlock } from "./types";
  * --------------------------------------------------------------------- */
 export const home = {
   hero: {
-    title: "Operations, structured around your business.",
-    /** The hero headline before its rotating last word. */
-    titleLead: "Operations, structured around your",
-    lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper.",
+    title: "We run your daily operations.",
+    lead: "Supervised teams in Arabic and English for support, calls, sales, moderation, back office and AI data. Based in Jordan.",
     primaryCta: "Start an inquiry",
     secondaryCta: "See how we work",
   },
@@ -17,8 +15,8 @@ export const home = {
     body: "Each service is different in content and identical in discipline: scope agreed in writing, procedures documented, quality reviewed, results reported.",
   },
   closing: {
-    title: "Let's make your next operation work better.",
-    body: "Tell us what you need to run. The first conversation is about understanding your operation — not selling you a package.",
+    title: "Let’s make your next operation work better.",
+    body: "Tell us what you need to run. The first conversation is about understanding your operation, not selling you a package.",
   },
 };
 
@@ -55,8 +53,8 @@ export const challenges: Challenge[] = [
     label: "Customers are waiting too long for answers",
     service: "customer-support",
     diagnosis:
-      "Slow responses often come from tickets without a clear owner, or from questions that need an answer your knowledge base doesn't have.",
-    firstStep: "Classify last month's tickets by type to see which can be resolved at first contact.",
+      "Slow responses often come from tickets without a clear owner, or from questions that need an answer your knowledge base doesn’t have.",
+    firstStep: "Classify last month’s tickets by type to see which can be resolved at first contact.",
   },
   {
     id: "team-on-tickets",
@@ -96,14 +94,14 @@ export const challenges: Challenge[] = [
     service: "sales",
     diagnosis:
       "Founder-led sales works until it caps growth. What the founder knows can be written into a playbook, and a team trained on it can carry the pipeline while the founder closes the biggest deals.",
-    firstStep: "Turn the founder's best conversations into a written pitch, objection list and qualification criteria.",
+    firstStep: "Turn the founder’s best conversations into a written pitch, objection list and qualification criteria.",
   },
   {
     id: "admin-load",
     label: "Admin and data entry are crowding out real work",
     service: "back-office",
     diagnosis:
-      "Repeatable tasks are the easiest to transfer — once they are written down. The procedure is the hand-over.",
+      "Repeatable tasks are the easiest to transfer once they are written down. The procedure is the hand-over.",
     firstStep: "List recurring tasks with their frequency, then document the first one together.",
   },
   {
@@ -159,7 +157,7 @@ export const processSteps: ProcessStep[] = [
     activities: [
       "Discussion of goals, volumes and current pain points",
       "Review of existing tools, guidelines and procedures",
-      "Identification of what is ready to transfer and what isn't",
+      "Identification of what is ready to transfer and what isn’t",
     ],
     outcome: "A shared understanding of the work and its constraints.",
   },
@@ -225,7 +223,7 @@ export const processSteps: ProcessStep[] = [
  * --------------------------------------------------------------------- */
 export const qualityPhilosophy = {
   title: "Quality is a process, not a promise.",
-  body: "Every JoDesx engagement runs on the same quality loop. It doesn't depend on any one person having a good day.",
+  body: "Every JoDesx engagement runs on the same quality loop. It doesn’t depend on any one person having a good day.",
   loop: [
     { title: "Standard", body: "What good looks like is written down before work begins." },
     { title: "Sample", body: "Completed work is reviewed against that standard on a regular cadence." },
@@ -260,7 +258,7 @@ export const environments: { title: string; body: string; services: ServiceSlug[
   },
   {
     title: "Service and operations businesses",
-    body: "Companies whose customers call — and whose growth is limited by administrative load.",
+    body: "Companies whose customers call often, and whose growth is limited by administrative load.",
     services: ["call-center", "sales", "back-office", "customer-support"],
   },
   {
@@ -276,7 +274,7 @@ export const environments: { title: string; body: string; services: ServiceSlug[
 export const engagementModels: (TextBlock & { fit: string })[] = [
   {
     title: "Dedicated team",
-    body: "A consistent team assigned to your operation — working remotely or from our offices in Jordan, as you prefer — trained on your processes and reporting to your contacts.",
+    body: "A consistent team assigned to your operation, remote or in our offices in Jordan as you prefer. It is trained on your processes and reports to your contacts.",
     fit: "Best for ongoing work with steady volume.",
   },
   {
@@ -298,27 +296,27 @@ export const generalFaqs: Faq[] = [
   {
     question: "What exactly does JoDesx do?",
     answer:
-      "JoDesx organizes and runs operational teams — remote or on-site at our offices in Jordan — for six kinds of work: sales, call center, customer support, content moderation, back-office operations and AI data operations, in Arabic and English. We define the workflow with you, staff it, review quality and report on results.",
+      "JoDesx organizes and runs operational teams (remote or on-site at our offices in Jordan) for six kinds of work: sales, call center, customer support, content moderation, back-office operations and AI data operations, in Arabic and English. We define the workflow with you, staff it, review quality and report on results.",
   },
   {
     question: "Is JoDesx a staffing or recruitment agency?",
     answer:
-      "No. JoDesx takes responsibility for how the work is run — procedures, supervision, quality review and reporting — within the scope we agree.",
+      "No. JoDesx takes responsibility for how the work is run (procedures, supervision, quality review and reporting) within the scope we agree.",
   },
   {
     question: "Where is the team based?",
     answer:
-      "JoDesx is based in Jordan and works with businesses internationally. Teams work remotely or on-site at our offices in Jordan, whichever suits your operation. Jordan's time zone overlaps fully with European and Gulf business hours and with the start of the North American working day; coverage hours for your engagement are agreed during scoping.",
+      "JoDesx is based in Jordan and works with businesses internationally. Teams work remotely or on-site at our offices in Jordan, whichever suits your operation. Jordan’s time zone overlaps fully with European and Gulf business hours and with the start of the North American working day; coverage hours for your engagement are agreed during scoping.",
   },
   {
     question: "Who works on our account?",
     answer:
-      "Depending on the engagement, work is carried out by employees working remotely or from our offices in Jordan, or by contracted specialists — all organized and supervised by JoDesx. The team structure is described in the operating agreement, so you know how your work is staffed.",
+      "Depending on the engagement, work is carried out by employees working remotely or from our offices in Jordan, or by contracted specialists, all organized and supervised by JoDesx. The team structure is described in the operating agreement, so you know how your work is staffed.",
   },
   {
     question: "How do we start?",
     answer:
-      "With a conversation about your operation. If there's a fit, we define scope in writing and usually begin with a contained piece of work before expanding.",
+      "With a conversation about your operation. If there’s a fit, we define scope in writing and usually begin with a contained piece of work before expanding.",
   },
   {
     question: "How do you handle our data?",
@@ -333,13 +331,13 @@ export const generalFaqs: Faq[] = [
 export const about = {
   hero: {
     title: "A company built on the belief that operations should create clarity.",
-    lead: "JoDesx is a Jordan-based business operations company. We help international businesses extend their operational capacity through structured teams — remote or on-site in Jordan — human expertise and well-defined workflows.",
+    lead: "JoDesx is a Jordan-based business operations company. We help international businesses extend their operational capacity through structured teams (remote or on-site in Jordan), human expertise and well-defined workflows.",
   },
   why: {
     title: "Why JoDesx exists",
     paragraphs: [
-      "Growing companies reach a point where operational work — reviewing content, answering customers, processing data — starts to compete with the work that moves the business forward. Handing that work to a partner works best when the partner takes full ownership of how it runs.",
-      "JoDesx was set up to provide that ownership. We treat every engagement as an operation to be designed: what the work is, how it flows, who decides what, how quality is checked and how results are reported. The people matter enormously — and they do their best work inside a structure that makes good judgment repeatable.",
+      "Growing companies reach a point where operational work (reviewing content, answering customers, processing data) starts to compete with the work that moves the business forward. Handing that work to a partner works best when the partner takes full ownership of how it runs.",
+      "JoDesx was set up to provide that ownership. We treat every engagement as an operation to be designed: what the work is, how it flows, who decides what, how quality is checked and how results are reported. The people matter enormously, and they do their best work inside a structure that makes good judgment repeatable.",
     ],
   },
   philosophy: [
@@ -357,7 +355,7 @@ export const about = {
     },
     {
       title: "Say what is true",
-      body: "We tell clients what we can staff, what we can't, and where a process isn't ready to transfer yet.",
+      body: "We tell clients what we can staff, what we can’t, and where a process isn’t ready to transfer yet.",
     },
   ] satisfies TextBlock[],
   jordan: {

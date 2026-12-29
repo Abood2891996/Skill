@@ -11,7 +11,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
             <span className="type-title">{faq.question}</span>
             <span
               aria-hidden="true"
-              className="mt-0.5 grid size-8 flex-none place-items-center rounded-full border border-line-strong text-fg-muted transition-transform duration-300 ease-signal group-open:rotate-45 group-open:border-accent-text group-open:text-accent-text"
+              className="mt-0.5 grid size-7 flex-none place-items-center text-fg-muted transition-transform duration-300 ease-signal group-open:rotate-45 group-open:text-accent-text"
             >
               <Plus size={16} strokeWidth={2} />
             </span>

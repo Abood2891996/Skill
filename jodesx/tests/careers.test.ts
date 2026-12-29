@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument, parseFrontMatter, parseInline } from "../src/lib/careers/markdown.ts";
-import { jobFrontMatter } from "../src/lib/careers/job-schema.ts";
+import { countryOptions, jobFrontMatter } from "../src/lib/careers/job-schema.ts";
 import { applicationSchema, checkCvBasics, safeFileName, verifyCvSignature } from "../src/lib/validation/application.ts";
 import { resolveChannel } from "../src/lib/contact/delivery.ts";
 
@@ -92,6 +92,16 @@ test("optional job fields: country code and CV requirement", () => {
   assert.equal(jobFrontMatter.safeParse({ ...base, country: "Saudi" }).success, false);
   assert.equal(jobFrontMatter.safeParse({ ...base, cv: "maybe" }).success, false);
   assert.equal(jobFrontMatter.safeParse(base).success, true);
+});
+
+test("a role open in several countries lists valid codes, and its text names every one of them", () => {
+  const { data } = parseDocument(readFileSync(join(import.meta.dirname, "../src/content/jobs/hands-on-work-video-contributor-international.md"), "utf8"));
+  const job = jobFrontMatter.parse(data);
+  const body = readFileSync(join(import.meta.dirname, "../src/content/jobs/hands-on-work-video-contributor-international.md"), "utf8");
+  assert.equal(job.countries?.length, 36);
+  for (const { name } of countryOptions(job.countries!)) assert.ok(body.includes(name.replace("&", "and")), `${name} is missing from the text`);
+  assert.equal(jobFrontMatter.safeParse({ ...data, countries: "US, Canada" }).success, false);
+  assert.equal(jobFrontMatter.safeParse({ ...data, countries: "US, US" }).success, false);
 });
 
 test("translated postings point to an existing original with the same status", () => {

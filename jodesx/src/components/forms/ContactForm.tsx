@@ -207,10 +207,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
 
   if (status.kind === "success") {
     return (
-      <div ref={resultRef} tabIndex={-1} className="blueprint-detail rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10" role="status">
-        <span className="grid size-12 place-items-center rounded-full bg-navy-900 text-cyan-400">
-          <Check size={22} aria-hidden="true" />
-        </span>
+      <div ref={resultRef} tabIndex={-1} className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10" role="status">
         <h2 className="type-display-md mt-6">{t.received}</h2>
         <p className="mt-4 text-fg-muted">
           {fmt(t.thanks, { name: values.name.split(" ")[0] ?? "" })}
@@ -376,7 +373,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
                 key={o.value}
                 className={cn(
                   "flex cursor-pointer items-center justify-center rounded-[var(--radius-md)] border px-3 py-3 text-center text-[0.95rem] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]",
-                  checked ? "border-navy-900 bg-navy-900 text-soft-white" : "border-line-strong bg-paper hover:border-fg-subtle",
+                  checked ? "border-petrol-900 bg-petrol-900 text-soft-white" : "border-line-strong bg-paper hover:border-fg-subtle",
                 )}
               >
                 <input
@@ -411,7 +408,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
       </fieldset>
 
       {/* Honeypot — hidden from people and assistive tech; bots tend to fill it. */}
-      <div aria-hidden="true" className="absolute start-[-10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>
@@ -426,7 +423,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
             onBlur={() => blur("consent")}
             aria-invalid={Boolean(errorFor("consent"))}
             aria-describedby={errorFor("consent") ? "consent-error" : undefined}
-            className="mt-1 size-[18px] flex-none accent-[var(--violet-600)]"
+            className="mt-1 size-[18px] flex-none accent-[var(--petrol-600)]"
           />
           <span className="text-fg-muted">
             {t.consent[0]}{" "}

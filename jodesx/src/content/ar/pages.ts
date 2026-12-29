@@ -10,8 +10,6 @@ import type { Faq, ServiceSlug, TextBlock } from "../types";
 export const home = {
   hero: {
     title: "نُدير عنك عملياتك.",
-    /** بداية العنوان قبل الكلمة المتغيّرة في آخره (copy.home.kinetic). */
-    titleLead: "نُدير عنك",
     lead: "متخصّصون أصحاب خبرة يعملون بالعربية والإنجليزية، لتصبح عملياتك أكثر تنظيمًا ودقة.",
     primaryCta: "أرسل استفسارك",
     secondaryCta: "كيف نعمل",

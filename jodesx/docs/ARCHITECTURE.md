@@ -32,12 +32,12 @@ src/
     brand/          Logo + generated logo geometry
     navigation/     SiteHeader (desktop dropdown), MobileMenu
     layout/         SiteFooter
-    hero/           SignalField (hero visual)
-    interactive/    OperationsBlueprint, ChallengeSelector
-    services/       ServiceGlyph, ServiceGrid, ServicePageTemplate
+    examples/       WorkedExample (hero and service pages)
+    interactive/    TeamBuilder, ChallengeSelector
+    services/       ServiceList, WorkflowSteps, ServicePageTemplate
     sections/       PageHero, ClosingCta, EngagementRail, QualityLoop
     forms/          ContactForm, field primitives
-    motion/         InViewPlayer, RouteTransition
+    motion/         RouteTransition
     ui/             Section, ButtonLink, TextLink, FaqList, Breadcrumbs, JsonLd
   content/          ALL copy and structured content (typed); Arabic twins in content/ar/
   hooks/            useDismiss, usePrefersReducedMotion
@@ -46,7 +46,7 @@ src/
     contact/        delivery adapters, rate limiter
     seo/            metadata factory, JSON-LD builders, OG renderer
     utils/          cn()
-  styles/           tokens.css, globals.css, navigation.css, signal.css, rtl.css (Arabic typography + mirrored decoration)
+  styles/           tokens.css, globals.css, navigation.css, example.css, rtl.css (Arabic typography)
 public/brand/       Logo assets (generated)
 scripts/            build-brand.mjs, export-brand-png.cjs
 tests/              Unit tests (node:test)
@@ -56,8 +56,8 @@ docs/               This documentation
 
 ## 3. Design system
 
-- **Tokens** (`styles/tokens.css`): palette, fluid type scale, spacing, radius hierarchy (controls 6 → panels 16 → stages 28), motion curves/durations. Exposed to Tailwind through `@theme inline` in `globals.css` (e.g. `bg-navy-900`, `ease-signal`).
-- **Surfaces**: every section declares `.surface-dark` or `.surface-light`, which set contextual variables (`--fg`, `--fg-muted`, `--line`, `--accent`, `--signal`, `--focus`…). Components read only these variables, so the same component renders correctly on either surface — e.g. `ServiceGlyph` and `FaqList` are used on both.
+- **Tokens** (`styles/tokens.css`): palette, fluid type scale, spacing, radius hierarchy (3 to 8px), motion curves/durations. Exposed to Tailwind through `@theme inline` in `globals.css` (e.g. `bg-navy-900`, `ease-signal`).
+- **Surfaces**: every section declares `.surface-dark` or `.surface-light`, which set contextual variables (`--fg`, `--fg-muted`, `--line`, `--accent`, `--signal`, `--focus`…). Components read only these variables, so the same component renders correctly on either surface — e.g. buttons and links are used on both.
 - **Typographic roles**: `.type-display-xl|lg|md`, `.type-title`, `.type-lead`, `.type-small` (components layer).
 - **Controls**: `.btn` + `.btn-primary|secondary|sm`, `.link-signal`, `.panel`, `.form-control`, `.field-error`.
 
@@ -73,11 +73,13 @@ All pages are **statically prerendered** (`○` in the build output). `/api/cont
 
 ## 6. Signature components
 
-### SignalField (hero)
-Pure SVG + CSS. Lane paths and their lengths are computed in TypeScript so gate-indicator flash delays are derived from geometry (`arrival(distance, length)`), keeping pulses and lights in sync without JS timers. Labels are HTML overlays (crisp at any scale). Wrapped in `InViewPlayer`, which pauses CSS animations off-screen via `data-playing`.
+### WorkedExample (hero)
 
-### OperationsBlueprint
-Client component. WAI-ARIA tabs (roving tabindex; Arrow/Home/End keys) select a service; stage buttons (`aria-pressed`) select a step; the detail panel is an `aria-live="polite"` region. A walkthrough auto-advances every 3.2s **only while visible**, stops permanently once the visitor picks a stage, has a visible Pause control (WCAG 2.2.2) and is disabled under reduced motion. Per-stage connectors (not one absolute track) keep the diagram correct in both the horizontal (≥768px) and vertical layouts. `lockService` mode embeds a single service's workflow on its page.
+Tabs over the six services; each panel shows what arrives, what we do and the reviewer's note. All panels are in the page and share one grid cell, so the height never jumps; the inactive ones are `inert`. The only motion is the highlighter drawing across the marked phrase when a tab is chosen (off for reduced motion).
+
+### WorkflowSteps
+
+Server-rendered list of a service's five stages with the checkpoint highlighted. No JavaScript.
 
 ### ChallengeSelector
 Native radio inputs (keyboard support for free) mapped to a recommendation with diagnosis, first step and a CTA linking to `/contact?service=…&challenge=…`, which the form reads to pre-fill. On single-column layouts the result is scrolled into view.

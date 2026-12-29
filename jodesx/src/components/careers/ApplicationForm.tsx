@@ -2,7 +2,7 @@
 
 import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { useEffect, useRef, useState, type DragEvent, type FormEvent } from "react";
-import { AlertCircle, Check, FileText, LoaderCircle, Upload, X } from "lucide-react";
+import { AlertCircle, FileText, LoaderCircle, Upload, X } from "lucide-react";
 import { Field, Select, TextArea, TextInput } from "@/components/forms/fields";
 import {
   applicationFieldErrors,
@@ -26,6 +26,7 @@ const EMPTY = {
   email: "",
   phone: "",
   location: "",
+  country: "",
   profileUrl: "",
   languages: "",
   availability: "",
@@ -47,6 +48,11 @@ const STRINGS = {
     phoneHint: "Include the country code.",
     location: "City and country",
     locationPlaceholder: "e.g. Amman, Jordan",
+    city: "City",
+    country: "Country where you would record",
+    chooseCountry: "Choose a country",
+    countryError: "Choose the country where you would record.",
+    cityError: "Enter your city.",
     experience: "Your experience",
     cv: "CV",
     optional: "(optional)",
@@ -88,6 +94,11 @@ const STRINGS = {
     phoneHint: "مع مفتاح الدولة، مثل ‎+966",
     location: "المدينة والدولة",
     locationPlaceholder: "مثال: الرياض، السعودية",
+    city: "المدينة",
+    country: "الدولة التي ستصوّر فيها",
+    chooseCountry: "اختر الدولة",
+    countryError: "اختر الدولة التي ستصوّر فيها.",
+    cityError: "اكتب مدينتك.",
     experience: "خبرتك",
     cv: "السيرة الذاتية",
     optional: "(اختياري)",
@@ -142,6 +153,10 @@ interface ApplicationFormProps {
   contactEmail: string;
   /** When false, the CV is optional. */
   cvRequired?: boolean;
+  /** Hands-on roles that ask for no CV or profile link at all. */
+  hideCv?: boolean;
+  /** Roles open in a fixed list of countries: shows a country list. */
+  countries?: { code: string; name: string }[];
   /** When false, "Why are you a good fit?" is optional. */
   messageRequired?: boolean;
   /** Interface language. */
@@ -151,7 +166,7 @@ interface ApplicationFormProps {
   messageHint?: string;
 }
 
-export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = true, messageRequired = true, locale = "en", messageLabel, messageHint }: ApplicationFormProps) {
+export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = true, hideCv = false, countries, messageRequired = true, locale = "en", messageLabel, messageHint }: ApplicationFormProps) {
   const base = STRINGS[locale];
   // Hands-on roles without a CV (cv: no) ask about the applicant's work rather than their experience.
   const handsOnAr = locale === "ar" && !cvRequired;
@@ -159,6 +174,9 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
     ...base,
     ...(handsOnAr
       ? { experience: "عملك", consent: ["أوافق على أن تستخدم JoDesx بياناتي لتقييم طلبي، كما هو موضّح في", "سياسة الخصوصية"] }
+      : {}),
+    ...(hideCv && locale === "en"
+      ? { experience: "Your work", consent: ["I agree that JoDesx may use my details to assess my application, as described in the", "privacy policy"] }
       : {}),
     message: messageLabel ?? base.message,
     messageHint: messageHint ?? base.messageHint,
@@ -195,6 +213,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
     email: v.email,
     phone: v.phone,
     location: v.location,
+    country: countries ? v.country || undefined : undefined,
     profileUrl: v.profileUrl || undefined,
     languages: v.languages,
     availability: v.availability,
@@ -208,7 +227,12 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
     const found = parsed.success ? {} : applicationFieldErrors(parsed.error);
     const cvError = !cvRequired && !file ? null : checkCvBasics(file);
     if (cvError) found.cv = cvError;
-    return localize(found);
+    const out = localize(found);
+    if (countries) {
+      if (!v.country) out.country = t.countryError;
+      if (out.location) out.location = t.cityError;
+    }
+    return out;
   };
 
   const update = <K extends keyof Values>(key: K, value: Values[K]) => {
@@ -244,9 +268,10 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
     const found = validate(values, cv);
     setTouched(Object.fromEntries([...Object.keys(EMPTY), "cv"].map((k) => [k, true])));
     setErrors(found);
-    const first = Object.keys(found)[0];
-    if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    if (Object.keys(found).length > 0) {
+      // Focus the first problem in the order the fields appear on the page.
+      const fields = Array.from(formRef.current?.elements ?? []) as HTMLInputElement[];
+      fields.find((el) => el.name in found)?.focus();
       return;
     }
 
@@ -287,10 +312,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
 
   if (status.kind === "success") {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="blueprint-detail rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10">
-        <span className="grid size-12 place-items-center rounded-full bg-navy-900 text-cyan-400">
-          <Check size={22} aria-hidden="true" />
-        </span>
+      <div ref={resultRef} tabIndex={-1} role="status" className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10">
         <h3 className="type-display-md mt-6">{t.received}</h3>
         <p className="mt-4 text-fg-muted">
           {t.thanks(values.fullName.split(" ")[0] ?? "")} <strong className="text-fg">{roleTitle}</strong> {t.sentTo}
@@ -328,9 +350,25 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
           <Field id="phone" label={t.phone} required error={errorFor("phone")} hint={t.phoneHint}>
             {(a) => <TextInput {...a} dir="ltr" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={(e) => update("phone", e.target.value)} onBlur={() => blur("phone")} />}
           </Field>
-          <Field id="location" label={t.location} required error={errorFor("location")}>
+          {countries ? (
+            <Field id="country" label={t.country} required error={errorFor("country")}>
+              {(a) => (
+                <Select {...a} name="country" value={values.country} onChange={(e) => update("country", e.target.value)} onBlur={() => blur("country")}>
+                  <option value="" disabled>
+                    {t.chooseCountry}
+                  </option>
+                  {countries.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          ) : null}
+          <Field id="location" label={countries ? t.city : t.location} required error={errorFor("location")}>
             {(a) => (
-              <TextInput {...a} name="location" autoComplete="address-level2" placeholder={t.locationPlaceholder} value={values.location} onChange={(e) => update("location", e.target.value)} onBlur={() => blur("location")} />
+              <TextInput {...a} name="location" autoComplete="address-level2" placeholder={countries ? undefined : t.locationPlaceholder} value={values.location} onChange={(e) => update("location", e.target.value)} onBlur={() => blur("location")} />
             )}
           </Field>
         </div>
@@ -339,6 +377,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
       <fieldset className="grid gap-5">
         <legend className="type-title mb-5">{t.experience}</legend>
 
+        {hideCv ? null : (
         <div className="grid gap-2">
           <span className="font-medium" id="cv-label">
             {t.cv} {cvRequired ? <span aria-hidden="true">*</span> : <span className="font-normal text-fg-subtle">{t.optional}</span>}
@@ -368,7 +407,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
             />
             {cv ? (
               <div className="flex items-center gap-4">
-                <span className="grid size-11 flex-none place-items-center rounded-[var(--radius-md)] bg-navy-900 text-cyan-400">
+                <span className="grid size-11 flex-none place-items-center rounded-[var(--radius-md)] bg-petrol-900 text-paper">
                   <FileText size={20} aria-hidden="true" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -411,6 +450,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
             </p>
           )}
         </div>
+        )}
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="languages" label={t.languages} required error={errorFor("languages")} hint={t.languagesHint}>
@@ -432,11 +472,13 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
           </Field>
         </div>
 
+        {hideCv ? null : (
         <Field id="profileUrl" label={t.profile} optional optionalText={t.optional} error={errorFor("profileUrl")}>
           {(a) => (
             <TextInput {...a} dir="ltr" name="profileUrl" type="url" inputMode="url" placeholder="https://" value={values.profileUrl} onChange={(e) => update("profileUrl", e.target.value)} onBlur={() => blur("profileUrl")} />
           )}
         </Field>
+        )}
 
         <Field
           id="message"
@@ -452,7 +494,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
         </Field>
       </fieldset>
 
-      <div aria-hidden="true" className="absolute start-[-10000px] top-auto h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
         <label htmlFor="app-website">Website</label>
         <input id="app-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>
@@ -467,7 +509,7 @@ export function ApplicationForm({ job, roleTitle, contactEmail, cvRequired = tru
             onBlur={() => blur("consent")}
             aria-invalid={Boolean(errorFor("consent"))}
             aria-describedby={errorFor("consent") ? "consent-error" : undefined}
-            className="mt-1 size-[18px] flex-none accent-[var(--violet-600)]"
+            className="mt-1 size-[18px] flex-none accent-[var(--petrol-600)]"
           />
           <span className="text-fg-muted">
             {t.consent[0]}{" "}

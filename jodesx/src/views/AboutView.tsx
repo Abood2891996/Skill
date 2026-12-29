@@ -34,9 +34,9 @@ export function AboutView({ locale }: { locale: Locale }) {
 
       <Section surface="paper" labelledBy="philosophy-title">
         <SectionHeader id="philosophy-title" title={p.philosophy.title} lead={p.philosophy.lead} size="md" />
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line md:grid-cols-2">
+        <ul className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-2">
           {about.philosophy.map((item) => (
-            <li key={item.title} className="bg-surface-raised p-7 sm:p-9">
+            <li key={item.title} className="border-t border-line-strong pt-4">
               <h3 className="type-title">{item.title}</h3>
               <p className="mt-3 text-fg-muted">{item.body}</p>
             </li>
@@ -60,9 +60,7 @@ export function AboutView({ locale }: { locale: Locale }) {
 
       <Section surface="light" labelledBy="name-title">
         <div className="grid items-center gap-10 md:grid-cols-[auto_1fr]">
-          <div className="surface-dark grid size-40 place-items-center rounded-[var(--radius-xl)]">
-            <LogoSymbol size={88} />
-          </div>
+          <LogoSymbol tone="light" size={112} />
           <div className="max-w-2xl">
             <h2 id="name-title" className="type-display-md">
               {p.mark.title}
@@ -86,7 +84,7 @@ export function AboutView({ locale }: { locale: Locale }) {
 function TimeZoneBand({ caption, labels }: { caption: string; labels: string[] }) {
   // Hours expressed in Jordan local time (UTC+3), standard working day 09:00–18:00.
   const rows = [
-    { from: 9, to: 18, tone: "bg-cyan-400" },
+    { from: 9, to: 18, tone: "bg-marker" },
     { from: 11, to: 20, tone: "bg-mist-300" },
     { from: 8, to: 17, tone: "bg-mist-300" },
     { from: 17, to: 26, tone: "bg-mist-300" },
@@ -94,15 +92,15 @@ function TimeZoneBand({ caption, labels }: { caption: string; labels: string[] }
   const start = 6;
   const span = 22; // 06:00 → 04:00 next day
   return (
-    <figure className="panel p-6 sm:p-8">
+    <figure>
       <figcaption className="text-sm text-fg-muted">{caption}</figcaption>
       <ul className="mt-6 grid gap-5">
         {rows.map((r, i) => (
           <li key={labels[i]}>
             <p className="text-sm font-medium">{labels[i]}</p>
-            <div className="relative mt-2 h-2 rounded-full bg-line" dir="ltr">
+            <div className="relative mt-2 h-3 rounded-[2px] bg-line" dir="ltr">
               <span
-                className={`absolute inset-y-0 rounded-full ${r.tone}`}
+                className={`absolute inset-y-0 rounded-[2px] ${r.tone}`}
                 style={{ left: `${((r.from - start) / span) * 100}%`, width: `${((r.to - r.from) / span) * 100}%` }}
               />
             </div>

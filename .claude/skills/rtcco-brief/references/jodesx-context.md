@@ -20,7 +20,7 @@ Use the facts relevant to the task. If a fact here conflicts with the codebase o
 
 ## Brand
 - Colours: Midnight Navy `#0B1220`, Signal Cyan `#35D6E8`, Digital Violet `#786BFF`, Slate Blue `#172438`, Soft White `#F4F7FB`.
-- Font: Instrument Sans (condensed width for headlines). Visual system: “The JoDesx Signal” (lanes, gates, a violet square unit).
+- Font: Instrument Sans, IBM Plex Sans Arabic. Website look since 27 Dec 2026: petrol `#0B3A42`, white, marker yellow `#FFD84A` (means “checked”); worked examples instead of photos; no glows, gradients, icon tiles or card grids.
 - Voice: precise, calm, specific, sentence case, no hype. Details: `jodesx/docs/BRAND-GUIDELINES.md`, `jodesx/docs/CONTENT-STRATEGY.md`.
 
 ## Live setup

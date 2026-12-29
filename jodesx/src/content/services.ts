@@ -25,7 +25,7 @@ const contentModeration: Service = {
   capabilities: [
     {
       title: "Live content moderation",
-      body: "Monitoring of live and near-real-time content — chats, comments and streams — where the time to act is measured in minutes.",
+      body: "Monitoring of live and near-real-time content (chats, comments and streams) where the time to act is measured in minutes.",
     },
     {
       title: "Community moderation",
@@ -37,7 +37,7 @@ const contentModeration: Service = {
     },
     {
       title: "Policy enforcement support",
-      body: "Applying the actions your policy specifies — remove, restrict, label or warn — and recording the reason for each one.",
+      body: "Applying the actions your policy specifies (remove, restrict, label or warn) and recording the reason for each one.",
     },
     {
       title: "Trust and safety operations",
@@ -56,7 +56,7 @@ const contentModeration: Service = {
       label: "Content intake",
       summary: "Items enter a prioritized queue.",
       detail:
-        "Content arrives from your tools — report queues, pre-publication holds or live streams — and is ordered by the priority rules agreed during setup, so time-sensitive items are seen first.",
+        "Content arrives from your tools (report queues, pre-publication holds or live streams) and is ordered by the priority rules agreed during setup, so time-sensitive items are seen first.",
       checkpoint: "Queue priority matches the agreed rules.",
     },
     {
@@ -64,7 +64,7 @@ const contentModeration: Service = {
       label: "Review",
       summary: "A trained moderator examines the item.",
       detail:
-        "The moderator reviews the content and its context — account history, surrounding conversation, prior actions — before forming a decision.",
+        "The moderator reviews the content and its context (account history, surrounding conversation, prior actions) before forming a decision.",
       checkpoint: "Full context considered before deciding.",
     },
     {
@@ -72,12 +72,12 @@ const contentModeration: Service = {
       label: "Policy assessment",
       summary: "The decision is mapped to your guideline.",
       detail:
-        "Each decision references the specific policy clause it applies. Where the guideline does not clearly cover the case, the item is not guessed at — it is escalated.",
+        "Each decision references the specific policy clause it applies. Where the guideline does not clearly cover the case, we do not guess: the item is escalated.",
       checkpoint: "Every action cites a policy reference.",
       branch: {
         label: "Escalation if needed",
         detail:
-          "Edge cases, sensitive material and potential legal issues go to your designated escalation contacts, with the content, context and the moderator's notes attached.",
+          "Edge cases, sensitive material and potential legal issues go to your designated escalation contacts, with the content, context and the moderator’s notes attached.",
       },
     },
     {
@@ -132,12 +132,12 @@ const contentModeration: Service = {
     {
       question: "Whose guidelines do moderators follow?",
       answer:
-        "Yours. Moderators are trained on your platform's policies. If your guidelines are still informal, we can help you structure them into clear reviewer guidance before operations begin — the final decisions on policy stay with you.",
+        "Yours. Moderators are trained on your platform’s policies. If your guidelines are still informal, we can help you structure them into clear reviewer guidance before operations begin. The final decisions on policy stay with you.",
     },
     {
       question: "What happens with cases the guideline does not cover?",
       answer:
-        "They are escalated, not guessed. Escalation paths, contacts and expected response times are defined during setup, and each escalated item carries the moderator's notes and context.",
+        "They are escalated, not guessed. Escalation paths, contacts and expected response times are defined during setup, and each escalated item carries the moderator’s notes and context.",
     },
     {
       question: "Which languages can your moderators review?",
@@ -157,7 +157,7 @@ const contentModeration: Service = {
   ],
   cta: {
     title: "Describe your review queues.",
-    body: "Tell us what you moderate, how much arrives and where decisions currently slow down. We'll come back with a proposed structure.",
+    body: "Tell us what you moderate, how much arrives and where decisions currently slow down. We’ll come back with a proposed structure.",
   },
 };
 
@@ -213,7 +213,7 @@ const customerSupport: Service = {
     title: "Channels",
     items: ["Email", "Live chat", "Help desk tickets", "In-app messaging", "Social messaging inboxes"],
   },
-  workflowIntro: "A ticket's path is defined before the first reply is sent — including where it leaves our hands.",
+  workflowIntro: "A ticket’s path is defined before the first reply is sent, including where it leaves our hands.",
   workflow: [
     {
       id: "inquiry",
@@ -233,7 +233,7 @@ const customerSupport: Service = {
       branch: {
         label: "Handover to your team",
         detail:
-          "Requests outside the agreed scope — refunds above a threshold, technical faults, legal questions — are handed to your team with a summary, so the customer never has to repeat themselves.",
+          "Requests outside the agreed scope (refunds above a threshold, technical faults, legal questions) are handed to your team with a summary, so the customer never has to repeat themselves.",
       },
     },
     {
@@ -249,7 +249,7 @@ const customerSupport: Service = {
       label: "Quality review",
       summary: "Conversations are sampled and scored.",
       detail:
-        "A sample of conversations is scored against an agreed rubric — accuracy, completeness, tone and policy adherence — and feedback goes back to the agent.",
+        "A sample of conversations is scored against an agreed rubric (accuracy, completeness, tone and policy adherence) and feedback goes back to the agent.",
       checkpoint: "Sample scored against the rubric.",
     },
     {
@@ -257,7 +257,7 @@ const customerSupport: Service = {
       label: "Resolution",
       summary: "Solved, confirmed and reported.",
       detail:
-        "The ticket is closed when the customer's issue is resolved, not just answered. Volumes, response times and recurring issues are summarized in regular reporting.",
+        "The ticket is closed when the customer’s issue is resolved, not just answered. Volumes, response times and recurring issues are summarized in regular reporting.",
       checkpoint: "Resolved status confirmed.",
     },
   ],
@@ -277,7 +277,7 @@ const customerSupport: Service = {
     },
     {
       title: "Clean handovers",
-      body: "When a conversation needs your team, it arrives with a summary and the customer's history — not a forwarded thread.",
+      body: "When a conversation needs your team, it arrives with a summary and the customer’s history, not a forwarded thread.",
     },
   ],
   useCases: [
@@ -306,7 +306,7 @@ const customerSupport: Service = {
     {
       question: "Which languages can you support?",
       answer:
-        "Arabic and English, across email, chat and tickets. Other languages can be discussed during scoping — we only commit to languages we can staff properly.",
+        "Arabic and English, across email, chat and tickets. Other languages can be discussed during scoping, and we only commit to languages we can staff properly.",
     },
     {
       question: "What can agents do without asking us?",
@@ -316,7 +316,7 @@ const customerSupport: Service = {
   ],
   cta: {
     title: "Tell us how your support runs today.",
-    body: "Share your channels, typical volumes and the questions that take up the most time. We'll propose how a JoDesx team would fit in.",
+    body: "Share your channels, typical volumes and the questions that take up the most time. We’ll propose how a JoDesx team would fit in.",
   },
 };
 
@@ -325,7 +325,7 @@ const callCenter: Service = {
   name: "Call Center",
   href: "/services/call-center",
   tagline: "Every call answered, every conversation handled with care.",
-  summary: "Inbound and outbound call teams in Arabic and English — customer care, technical support, telesales, lead qualification and appointment setting.",
+  summary: "Inbound and outbound call teams in Arabic and English: customer care, technical support, telesales, lead qualification and appointment setting.",
   meta: {
     title: "Call Center Outsourcing in Jordan",
     description:
@@ -333,7 +333,7 @@ const callCenter: Service = {
   },
   hero: {
     title: "Call center teams that sound like part of your company.",
-    lead: "JoDesx runs inbound and outbound call teams in Arabic and English — answering your customers, supporting your users and selling on your behalf, with scripts, quality reviews and reporting agreed with you.",
+    lead: "JoDesx runs inbound and outbound call teams in Arabic and English. They answer your customers, support your users and sell on your behalf, with scripts, quality reviews and reporting agreed with you.",
   },
   problems: [
     "Calls go unanswered or wait too long in the queue.",
@@ -345,7 +345,7 @@ const callCenter: Service = {
   capabilities: [
     {
       title: "Inbound customer care",
-      body: "Answering your support and inquiry lines — orders, accounts, bookings and general questions — within the permissions you define.",
+      body: "Answering your support and inquiry lines (orders, accounts, bookings and general questions) within the permissions you define.",
     },
     {
       title: "Technical support",
@@ -372,7 +372,7 @@ const callCenter: Service = {
     title: "Call types",
     items: ["Inbound support lines", "Technical support", "Outbound follow-ups", "Telesales", "Lead qualification", "Appointment setting", "Surveys", "Callbacks and voicemail"],
   },
-  workflowIntro: "Every call follows a defined path — from the moment it rings to the note that closes it.",
+  workflowIntro: "Every call follows a defined path, from the moment it rings to the note that closes it.",
   workflow: [
     {
       id: "connect",
@@ -387,7 +387,7 @@ const callCenter: Service = {
       label: "Identify and understand",
       summary: "Caller verified, need understood.",
       detail:
-        "The agent verifies the caller as your procedure requires, listens to the full request and confirms it back before acting — in Arabic or English.",
+        "The agent verifies the caller as your procedure requires, listens to the full request and confirms it back before acting, in Arabic or English.",
       checkpoint: "Verification steps completed.",
     },
     {
@@ -395,12 +395,12 @@ const callCenter: Service = {
       label: "Resolve or act",
       summary: "Handled to your script and policies.",
       detail:
-        "Agents follow your scripts, knowledge base and permissions — resolving the issue, completing the follow-up or presenting the offer.",
+        "Agents follow your scripts, knowledge base and permissions to resolve the issue, complete the follow-up or present the offer.",
       checkpoint: "Outcome matches script and policy.",
       branch: {
         label: "Warm transfer to your team",
         detail:
-          "Calls outside the agreed scope — complex technical faults, complaints needing a decision, special requests — are transferred to your team with a summary, so the caller does not repeat themselves.",
+          "Calls outside the agreed scope (complex technical faults, complaints needing a decision, special requests) are transferred to your team with a summary, so the caller does not repeat themselves.",
       },
     },
     {
@@ -408,7 +408,7 @@ const callCenter: Service = {
       label: "Quality review",
       summary: "Calls sampled and scored.",
       detail:
-        "Where your policy and applicable law allow call recording, a sample of calls is scored against an agreed rubric — accuracy, tone, compliance and resolution — and feedback goes back to the agent.",
+        "Where your policy and applicable law allow call recording, a sample of calls is scored against an agreed rubric (accuracy, tone, compliance and resolution) and feedback goes back to the agent.",
       checkpoint: "Sample scored against the rubric.",
     },
     {
@@ -428,7 +428,7 @@ const callCenter: Service = {
     },
     {
       title: "Listening, not just answering",
-      body: "Agents confirm the caller's need before acting. Fewer repeat calls come from getting it right the first time.",
+      body: "Agents confirm the caller’s need before acting. Fewer repeat calls come from getting it right the first time.",
     },
     {
       title: "Compliance built into outbound work",
@@ -479,7 +479,7 @@ const callCenter: Service = {
   ],
   cta: {
     title: "Tell us about your call volumes.",
-    body: "Share your call types, languages, hours and typical volumes. We'll propose a team structure and how calls would flow.",
+    body: "Share your call types, languages, hours and typical volumes. We’ll propose a team structure and how calls would flow.",
   },
 };
 
@@ -496,7 +496,7 @@ const backOffice: Service = {
   },
   hero: {
     title: "Back-office work, done accurately and on schedule.",
-    lead: "JoDesx takes on structured, repeatable operational tasks — from data entry to order processing — and runs them to documented procedures with verification built in.",
+    lead: "JoDesx takes on structured, repeatable operational tasks (from data entry to order processing) and runs them to documented procedures with verification built in.",
   },
   problems: [
     "Skilled people spend hours on data entry and admin.",
@@ -510,7 +510,7 @@ const backOffice: Service = {
     { title: "Data entry", body: "Accurate entry of records from forms, documents and systems into the places your business relies on." },
     { title: "Data processing", body: "Cleaning, formatting, de-duplicating and transforming data so it is usable for reporting and operations." },
     { title: "Documentation workflows", body: "Creating, updating and filing documents to a consistent structure, with version history you can follow." },
-    { title: "Records organization", body: "Bringing scattered records into an agreed structure — and keeping them there." },
+    { title: "Records organization", body: "Bringing scattered records into an agreed structure and keeping them there." },
     { title: "Order processing support", body: "Order entry, status updates, exception follow-ups and the admin around fulfilment." },
     { title: "Operational coordination", body: "Status tracking, vendor follow-ups and recurring checklists that would otherwise fall between roles." },
   ],
@@ -521,7 +521,7 @@ const backOffice: Service = {
       label: "Task intake",
       summary: "Work arrives through an agreed channel.",
       detail:
-        "Tasks come in through a defined route — shared inbox, task board, file drop or your own system — with a clear owner and expected turnaround for each type.",
+        "Tasks come in through a defined route (shared inbox, task board, file drop or your own system) with a clear owner and expected turnaround for each type.",
       checkpoint: "Task matches a documented procedure.",
     },
     {
@@ -529,7 +529,7 @@ const backOffice: Service = {
       label: "Data processing",
       summary: "The procedure is followed step by step.",
       detail:
-        "The task is completed according to its standard operating procedure. Anything that doesn't fit the procedure is flagged as an exception rather than improvised.",
+        "The task is completed according to its standard operating procedure. Anything that doesn’t fit the procedure is flagged as an exception rather than improvised.",
       checkpoint: "Exceptions flagged, not guessed.",
       branch: {
         label: "Exception reported",
@@ -542,7 +542,7 @@ const backOffice: Service = {
       label: "Verification",
       summary: "Output is checked against the source.",
       detail:
-        "Entered or processed data is checked against its source. Verification depth is matched to the risk of the task — higher for financial data, lighter for routine filing.",
+        "Entered or processed data is checked against its source. Verification depth is matched to the risk of the task: higher for financial data, lighter for routine filing.",
       checkpoint: "Output matches source records.",
     },
     {
@@ -566,7 +566,7 @@ const backOffice: Service = {
   quality: [
     { title: "Procedures are written down", body: "Every recurring task has a standard operating procedure that a new team member could follow." },
     { title: "Checks sized to the risk", body: "Verification effort goes where an error would cost the most, rather than being spread evenly." },
-    { title: "Exceptions are surfaced", body: "When something doesn't fit, the team asks. Silent workarounds are how records drift." },
+    { title: "Exceptions are surfaced", body: "When something doesn’t fit, the team asks. Silent workarounds are how records drift." },
     { title: "Least access needed", body: "Team members are given access only to the systems and data each task requires." },
   ],
   useCases: [
@@ -574,7 +574,7 @@ const backOffice: Service = {
     { title: "Logistics and supply chain", body: "Shipment records, documentation and status updates." },
     { title: "Professional services firms", body: "Document preparation, client records and scheduling." },
     { title: "Property management", body: "Tenant records, maintenance requests and document filing." },
-    { title: "Finance operations support", body: "Invoice data entry and reconciliation preparation — administrative work, not financial advice." },
+    { title: "Finance operations support", body: "Invoice data entry and reconciliation preparation. This is administrative work, not financial advice." },
   ],
   engagement: [
     { title: "Dedicated operations team", body: "A team that owns a defined set of recurring processes." },
@@ -583,9 +583,9 @@ const backOffice: Service = {
   ],
   faqs: [
     {
-      question: "What if our processes aren't documented?",
+      question: "What if our processes aren’t documented?",
       answer:
-        "That's common. Part of the setup phase is documenting each process with you, step by step, before the team takes it over. You keep the documentation.",
+        "That’s common. Part of the setup phase is documenting each process with you, step by step, before the team takes it over. You keep the documentation.",
     },
     {
       question: "How do you protect access to our systems?",
@@ -595,12 +595,12 @@ const backOffice: Service = {
     {
       question: "Can we start with one process?",
       answer:
-        "Yes, and it's often the best way to begin. One well-defined process shows how the team works before more is handed over.",
+        "Yes, and it’s often the best way to begin. One well-defined process shows how the team works before more is handed over.",
     },
   ],
   cta: {
-    title: "Which tasks are taking your team's time?",
-    body: "List the recurring work you'd like to hand over. We'll help you work out what is ready to transfer and what needs documenting first.",
+    title: "Which tasks are taking your team’s time?",
+    body: "List the recurring work you’d like to hand over. We’ll help you work out what is ready to transfer and what needs documenting first.",
   },
 };
 
@@ -617,13 +617,13 @@ const aiDataOperations: Service = {
   },
   hero: {
     title: "Careful human work behind better training data.",
-    lead: "JoDesx teams annotate, label, evaluate and review data for AI projects — following your guidelines, with validation and quality review built into every batch.",
+    lead: "JoDesx teams annotate, label, evaluate and review data for AI projects, following your guidelines, with validation and quality review built into every batch.",
   },
   problems: [
     "Labeling quality varies too much to trust the dataset.",
     "Your ML engineers spend their time on annotation instead of modeling.",
     "Guidelines change faster than the annotation team adapts.",
-    "Model outputs need human evaluation at a volume you can't staff.",
+    "Model outputs need human evaluation at a volume you can’t staff.",
   ],
   capabilitiesTitle: "What the work includes",
   capabilities: [
@@ -632,7 +632,7 @@ const aiDataOperations: Service = {
     { title: "Text evaluation", body: "Rating and comparing written outputs for accuracy, relevance, tone and guideline adherence." },
     { title: "Data quality review", body: "Auditing existing datasets for label errors, inconsistencies and gaps." },
     { title: "Training data preparation", body: "Cleaning, formatting and structuring data so it is ready for your pipeline." },
-    { title: "Human-in-the-loop review", body: "Human checkpoints inside automated pipelines — reviewing low-confidence items, exceptions and samples." },
+    { title: "Human-in-the-loop review", body: "Human checkpoints inside automated pipelines, reviewing low-confidence items, exceptions and samples." },
   ],
   workflowIntro: "Each batch passes through validation before it leaves us, so you receive data you can use, not data you need to check.",
   workflow: [
@@ -649,7 +649,7 @@ const aiDataOperations: Service = {
       label: "Annotation",
       summary: "Annotators apply your schema.",
       detail:
-        "Trained annotators label or evaluate each item according to the guidelines. Items the guidelines don't resolve are flagged for clarification rather than labeled inconsistently.",
+        "Trained annotators label or evaluate each item according to the guidelines. Items the guidelines don’t resolve are flagged for clarification rather than labeled inconsistently.",
       checkpoint: "Ambiguous items flagged.",
       branch: {
         label: "Guideline clarification",
@@ -698,19 +698,19 @@ const aiDataOperations: Service = {
   engagement: [
     { title: "Pilot batch", body: "A defined sample to calibrate guidelines and measure quality before scaling." },
     { title: "Ongoing annotation team", body: "A trained team for continuous labeling or evaluation work." },
-    { title: "Dataset audit project", body: "A one-off review of an existing dataset's quality." },
+    { title: "Dataset audit project", body: "A one-off review of an existing dataset’s quality." },
   ],
   note: "JoDesx does not build or train AI models. We provide the human operations that AI teams rely on.",
   faqs: [
     {
       question: "Do you use your own annotation platform?",
       answer:
-        "No. The team works in the tools your project uses — your own platform or the labeling tool you have chosen. That keeps your data in your environment.",
+        "No. The team works in the tools your project uses: your own platform or the labeling tool you have chosen. That keeps your data in your environment.",
     },
     {
       question: "Which data types can you work with?",
       answer:
-        "Text-based work in Arabic and English — classification, evaluation, extraction and categorization — is the core. Other data types can be discussed during scoping, and we will be clear about what the team is ready for.",
+        "Text-based work in Arabic and English (classification, evaluation, extraction and categorization) is the core. Other data types can be discussed during scoping, and we will be clear about what the team is ready for.",
     },
     {
       question: "How do you start a new annotation project?",
@@ -720,7 +720,7 @@ const aiDataOperations: Service = {
   ],
   cta: {
     title: "Share your annotation brief.",
-    body: "Describe the data, the task and the quality you need. We'll suggest how to structure a pilot.",
+    body: "Describe the data, the task and the quality you need. We’ll suggest how to structure a pilot.",
   },
 };
 
@@ -804,7 +804,7 @@ const sales: Service = {
       branch: {
         label: "Handover to your closers",
         detail:
-          "Where your team closes, qualified opportunities are handed over with call notes, the buyer's needs and the agreed next step, so the first meeting starts where the last conversation ended.",
+          "Where your team closes, qualified opportunities are handed over with call notes, the buyer’s needs and the agreed next step, so the first meeting starts where the last conversation ended.",
       },
     },
     {
@@ -844,7 +844,7 @@ const sales: Service = {
     },
   ],
   useCases: [
-    { title: "Startups", body: "Moving sales off the founder's desk and building a repeatable pipeline." },
+    { title: "Startups", body: "Moving sales off the founder’s desk and building a repeatable pipeline." },
     { title: "SaaS and software", body: "Outbound prospecting, demo booking, trials and renewals." },
     { title: "B2B services", body: "Agencies, consultancies and service firms that need steady new conversations." },
     { title: "Consumer brands and e-commerce", body: "Inbound lead conversion, call-backs and repeat-purchase campaigns." },
@@ -891,7 +891,7 @@ const sales: Service = {
   ],
   cta: {
     title: "Tell us what you sell.",
-    body: "Share your product, your target customers and where your pipeline stalls today. We'll propose how a sales team would run it.",
+    body: "Share your product, your target customers and where your pipeline stalls today. We’ll propose how a sales team would run it.",
   },
 };
 

@@ -1,0 +1,1 @@
+Source: https://github.com/anthropics/knowledge-work-plugins @ cda82fc, path operations/skills/status-report. Installed 27 Dec 2026 at the owner's request, after review.

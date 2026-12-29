@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import { LanguageSwitch, PreferArabic } from "@/components/careers/LanguageSwitch";
-import { COUNTRY_NAMES } from "@/lib/careers/job-schema";
+import { COUNTRY_NAMES, countryOptions } from "@/lib/careers/job-schema";
 import { blocksToText, JobBody } from "@/components/careers/JobBody";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -54,6 +54,9 @@ const T = {
     applyIntro: "It takes about five minutes. Every application is read by a person on our team.",
     closedIntro: "Thank you for your interest. Take a look at our other open roles, or send an open application.",
     steps: ["Application review", "Skills assessment", "Interview", "Offer and training"],
+    // Hands-on roles without a CV follow a shorter path.
+    handsOnIntro: "It takes about two minutes. Every application is read by a person on our team.",
+    handsOnSteps: ["Application review", "Short call", "Simple agreement", "Start recording"],
     seeRoles: "See open roles",
     openApp: "Send an open application",
     facts: { team: "Team", type: "Type", workplace: "Workplace", location: "Location", languages: "Languages", posted: "Posted" },
@@ -72,6 +75,8 @@ const T = {
     applyIntro: "يأخذ التقديم دقائق قليلة، ويقرأ كل طلب شخص من فريقنا.",
     closedIntro: "شكرًا لاهتمامك. اطّلع على الوظائف الأخرى المتاحة.",
     steps: ["مراجعة الطلب", "مكالمة قصيرة", "اتفاقية بسيطة", "ابدأ العمل"],
+    handsOnIntro: "يأخذ التقديم دقائق قليلة، ويقرأ كل طلب شخص من فريقنا.",
+    handsOnSteps: ["مراجعة الطلب", "مكالمة قصيرة", "اتفاقية بسيطة", "ابدأ العمل"],
     seeRoles: "الوظائف المتاحة",
     openApp: "تقديم عام",
     facts: { team: "القسم", type: "نوع العقد", workplace: "مكان العمل", location: "الموقع", languages: "اللغات", posted: "تاريخ النشر" },
@@ -109,6 +114,8 @@ function jobPostingJsonLd(job: Job) {
     hiringOrganization: { "@type": "Organization", name: site.name, sameAs: site.url, logo: absoluteUrl("/brand/jodesx-social-avatar.png") },
     ...(job.workplace === "Remote"
       ? { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: COUNTRY_NAMES[country] ?? country } }
+      : job.countries
+        ? { jobLocation: job.countries.map((c) => ({ "@type": "Place", address: { "@type": "PostalAddress", addressCountry: c } })) }
       : { jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: job.location, addressCountry: country } } }),
   };
 }
@@ -136,23 +143,23 @@ export default async function JobPage({ params }: Props) {
     { label: t.facts.posted, value: lang === "ar" ? new Date(`${job.posted}T00:00:00Z`).toLocaleDateString("ar", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC", numberingSystem: "latn" }) : formatPosted(job.posted) },
   ];
   const open = job.status === "open";
+  const handsOn = primary.cv === "no" || primary.cv === "none";
 
   return (
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={lang === "ar" ? `lang-ar ${plexArabicLazy.variable}` : undefined}>
       {other && lang === "en" && other.lang === "ar" ? <PreferArabic href={`/careers/${other.slug}`} /> : null}
       <section className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-16 sm:pb-20">
-        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative">
           <Breadcrumbs items={crumbs} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <p className="font-semibold text-cyan-300">{v(job.team)}</p>
+            <p className="text-fg-muted">{v(job.team)}</p>
             {other ? <LanguageSwitch href={`/careers/${other.slug}`} lang={other.lang ?? "en"} label={other.lang === "ar" ? "العربية" : "English"} /> : null}
           </div>
           <h1 className="type-display-xl mt-3 max-w-4xl">{job.title}</h1>
           <p className="type-lead mt-6 max-w-2xl">{job.summary}</p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.details}>
             {[v(job.type), `${v(job.workplace)} · ${job.location}`, ...(job.languages ? [job.languages] : [])].map((m) => (
-              <li key={m} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-muted">
+              <li key={m} className="rounded-[var(--radius-sm)] border border-line-strong px-3 py-1.5 text-sm text-fg-muted">
                 {m}
               </li>
             ))}
@@ -201,11 +208,11 @@ export default async function JobPage({ params }: Props) {
               {open ? t.apply : t.closedTitle}
             </h2>
             <p className="mt-4 text-fg-muted">
-              {open ? t.applyIntro : t.closedIntro}
+              {open ? (handsOn ? t.handsOnIntro : t.applyIntro) : t.closedIntro}
             </p>
             {open && (
               <ol className="mt-8 grid gap-3 text-sm text-fg-muted">
-                {t.steps.map((s, i) => (
+                {(handsOn ? t.handsOnSteps : t.steps).map((s, i) => (
                   <li key={s} className="flex items-center gap-3">
                     <span aria-hidden="true" className="grid size-6 place-items-center rounded-[6px] border border-line-strong text-xs font-semibold">
                       {i + 1}
@@ -216,13 +223,15 @@ export default async function JobPage({ params }: Props) {
               </ol>
             )}
           </div>
-          <div className="rounded-[var(--radius-xl)] border border-line bg-paper p-6 shadow-[0_30px_60px_-40px_rgb(11_18_32/0.35)] sm:p-10">
+          <div className="rounded-[var(--radius-xl)] border border-line bg-paper p-6 sm:p-10">
             {open ? (
               <ApplicationForm
                 job={primary.slug}
                 roleTitle={job.title}
                 contactEmail={site.contactEmail}
-                cvRequired={primary.cv !== "no"}
+                cvRequired={!handsOn}
+                hideCv={primary.cv === "none"}
+                countries={primary.countries ? countryOptions(primary.countries) : undefined}
                 messageRequired={primary.motivation !== "no"}
                 locale={lang}
                 messageLabel={job.formMessageLabel}

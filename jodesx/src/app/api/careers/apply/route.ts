@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import { clientKey, json, sameOrigin } from "@/lib/http/request";
+import { countryOptions } from "@/lib/careers/job-schema";
 import { getJob } from "@/lib/careers/jobs";
 import { createReference, deliverMessage } from "@/lib/contact/delivery";
 import { createRateLimiter } from "@/lib/contact/rate-limit";
@@ -86,6 +87,7 @@ export async function POST(req: NextRequest) {
     email: str("email"),
     phone: str("phone"),
     location: str("location"),
+    country: str("country") || undefined,
     profileUrl: str("profileUrl"),
     languages: str("languages"),
     availability: str("availability"),
@@ -96,16 +98,22 @@ export async function POST(req: NextRequest) {
 
   const cv = form.get("cv");
   const cvFile = cv instanceof File && cv.size > 0 ? cv : null;
-  const cvOptional = jobRules?.cv === "no";
+  const cvOptional = jobRules?.cv === "no" || jobRules?.cv === "none";
   const cvError = cvOptional && !cvFile ? null : checkCvBasics(cvFile);
 
-  if (!parsed.success || cvError) {
+  // Roles open in a fixed list of countries: only accept those.
+  const countries = jobRules?.countries;
+  const country = countries ? countryOptions(countries).find((c) => c.code === str("country")) : undefined;
+  const countryError = countries && !country ? "Choose the country where you would record." : null;
+
+  if (!parsed.success || cvError || countryError) {
     const fields = parsed.success ? {} : applicationFieldErrors(parsed.error);
     if (cvError) fields.cv = cvError;
+    if (countryError) fields.country = countryError;
     return json(422, { ok: false, code: "validation", message: "Some fields need attention.", fields });
   }
 
-  const app = parsed.data;
+  const app = country ? { ...parsed.data, location: `${parsed.data.location}, ${country.name}` } : parsed.data;
   if (app.startedAt && Date.now() - app.startedAt < MIN_FILL_TIME_MS) {
     return json(400, { ok: false, code: "too_fast", message: "That was sent faster than expected. Please review and send again." });
   }

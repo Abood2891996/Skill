@@ -87,22 +87,21 @@ Do not: recolour the J and D the same cyan; close the channel between J and D; r
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| Midnight Navy | `#0B1220` | Primary dark field, text on light |
-| Navy 950 | `#070C16` | Deepest field (footer, emphasised dark sections) |
-| Slate Blue | `#172438` | Raised surfaces on dark |
-| Soft White | `#F4F7FB` | Primary light field, text on dark |
-| Paper | `#FFFFFF` | Raised surfaces on light |
-| Signal Cyan | `#35D6E8` | Primary action on dark, signal pulses, active states |
-| Cyan 700 | `#0B7483` | Cyan for **text** on light backgrounds (meets WCAG AA) |
-| Digital Violet | `#786BFF` | The signal unit; secondary accent on dark |
-| Violet 600 | `#5B4FE0` | Violet on light backgrounds; focus ring on light |
-| Mist 300 / 400 | `#B4BFD0` / `#8C9AB0` | Secondary / tertiary text on dark |
-| Ink muted | `#4A5970` | Secondary text on light |
+| Petrol 900 | `#0B3A42` | The one dark field: heroes, main button on light |
+| Petrol 950 | `#06262C` | Footer |
+| Petrol 600 | `#0B6572` | Accent text and focus ring on light (meets WCAG AA) |
+| Marker | `#FFD84A` | The reviewer's highlighter: marks what was checked. Also the main button on petrol and the closing band |
+| Paper | `#FFFFFF` | Main background |
+| Soft White | `#EDF3F3` | Alternate sections |
+| Ink | `#0D1F23` | Text on light and on the marker |
+| Ink muted | `#45595D` | Secondary text on light |
 
 **Rules**
-- Navy and Soft White do the work; cyan and violet are signals, used sparingly. Never fill large areas with cyan or violet.
-- Gradients appear only as a single hairline (cyan → violet) on hover, and as a faint radial glow behind the Signal output.
-- Interactive states: hover lightens the accent ~14%; focus is always a 2px outline (cyan on dark, violet on light) with 3px offset; error `#C2334A` on light / `#FF8A94` on dark; success `#13795B` / `#4FD6A6`.
+- Website palette since 27 Dec 2026 (redesign). The logo keeps its own cyan and violet; no other element on the site uses them. On petrol and in the footer the logo is one ink (white).
+- Marker always means “checked” or “act here”. Never use it as a bullet or for decoration.
+- No gradients, glows, background grids, pulsing dots, icon tiles, eyebrow labels, or decorative 01/02 numbers. Number only real steps.
+- Prefer hairline-ruled lists to boxes. A box is for something you can use (a form, the worked example, the team outline).
+- Interactive states: focus is a 2px outline (marker on petrol, petrol on light) with 3px offset; error `#B3263E` on light.
 - Every text pairing used on the site passes WCAG 2.2 AA (verified with axe-core).
 
 Tokens: `src/styles/tokens.css`. Surface-aware variables (`--fg`, `--accent`, `--line`…) switch automatically inside `.surface-dark` and `.surface-light`.
@@ -119,20 +118,9 @@ Scale (fluid, `clamp`): Display XL 42→86px · Display L 34→62px · Display M
 
 Avoid: all-caps labels, accenting a single word in a headline, monospace for labels.
 
-## 5. The JoDesx Signal
+## 5. The worked example (signature)
 
-The visual system that expresses "operational connectivity". Vocabulary:
-
-| Element | Meaning | Where |
-| --- | --- | --- |
-| **Lane** — a thin horizontal line | A stream of work | Hero, service glyphs, closing CTA |
-| **Gate** — an outlined, rounded column or square | A checkpoint (review, quality) | Hero, glyphs, Blueprint nodes |
-| **Pulse** — a short cyan segment travelling a lane | Work moving through the system | Hero animation |
-| **Indicator** — a small square that lights | A checkpoint passed | Hero gates, Blueprint |
-| **Unit** — a solid violet square | The operation / an outcome; echoes the logo | Logo, hero output, kickers, bullets |
-| **Rail** — a line with square nodes that fills | A sequence progressing | Engagement rail, contact "what happens next" |
-
-Rules: lanes are orthogonal with soft radius turns — never random networks, particles, circuit traces or brains. Motion only travels *forward* (left → right, top → bottom). One expressive moment per view.
+The site shows the work instead of a picture of it: one message, what the team does with it, and the reviewer's note with one phrase highlighted. One example per service lives in `src/content/examples.ts` and `src/content/ar/examples.ts`. They are written by us, labelled as examples on the page, and never describe a real client, customer or result. Keep exactly one `[[marked]]` phrase per note.
 
 ## 6. Motion
 

@@ -1,8 +1,7 @@
 /* ==========================================================================
    Arabic site (/ar): <html lang="ar" dir="rtl">.
    Layout direction mostly comes from logical properties and Tailwind's
-   start/end utilities; this file holds Arabic typography and the few
-   decorative pieces drawn with physical left/right coordinates.
+   start/end utilities; this file holds Arabic typography.
    ========================================================================== */
 
 /* ---------- Typography ---------- */
@@ -38,10 +37,6 @@ html[lang="ar"] .job-prose h2 {
 html[lang="ar"] .type-lead {
   line-height: 1.85;
 }
-html[lang="ar"] .kinetic-word {
-  padding-bottom: 0.22em;
-  margin-bottom: -0.22em;
-}
 html[lang="ar"] .btn {
   line-height: 1.5;
 }
@@ -52,54 +47,4 @@ html[lang="ar"] .btn {
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
   font-size: 0.95rem;
-}
-
-/* ---------- Mirrored decoration ---------- */
-[dir="rtl"] .closing-lanes {
-  transform: scaleX(-1);
-}
-
-[dir="rtl"] .service-panel-line {
-  left: auto;
-  right: 0;
-  transform-origin: right;
-  background: linear-gradient(270deg, var(--cyan-400), var(--violet-400));
-}
-
-/* Operations Blueprint: the connector runs from each node towards the next one. */
-[dir="rtl"] .blueprint-connector {
-  left: auto;
-  right: 23.5px;
-}
-
-/* Engagement rail: the travelling light starts on the reading side. */
-[dir="rtl"] .engagement-rail .rail-light {
-  left: auto;
-  right: 4px;
-}
-
-@media (min-width: 768px) {
-  [dir="rtl"] .blueprint-connector {
-    right: calc(50% + 2.25rem);
-  }
-  [dir="rtl"] .blueprint-connector-fill {
-    transform-origin: right center;
-  }
-  [dir="rtl"] .engagement-rail .rail-progress {
-    transform-origin: right center;
-  }
-  [dir="rtl"] .engagement-rail .rail-light {
-    right: 0;
-  }
-  [dir="rtl"] .engagement-rail[data-seen="true"] .rail-light {
-    animation-name: rail-light-h-rtl;
-  }
-}
-
-@keyframes rail-light-h-rtl {
-  0% { right: -96px; opacity: 0; }
-  6% { opacity: 1; }
-  56% { opacity: 1; }
-  62% { right: 100%; opacity: 0; }
-  100% { right: 100%; opacity: 0; }
 }

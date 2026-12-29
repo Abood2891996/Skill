@@ -22,7 +22,8 @@ Job postings are simple text files in `src/content/jobs/`. Each file is one job.
 | `summary` | 1–2 sentences shown on the job board | 20–220 characters |
 | `languages` | Optional language requirements | Any text |
 | `country` | Optional: two-letter code of the work location, used by Google job search (default `JO`) | e.g. `JO`, `SA`, `AE` |
-| `cv` | Optional: `no` makes the CV optional for this role (default `yes`) | `yes` or `no` |
+| `countries` | Optional, for a role open in several places: the form shows a country list with only these, and other countries are refused | e.g. `US, CA, MX` |
+| `cv` | Optional: `no` makes the CV optional, `none` removes it from the form (default `yes`) | `yes`, `no` or `none` |
 | `motivation` | Optional: `no` makes "Why are you a good fit?" optional (default `yes`) | `yes` or `no` |
 | `lang` | Optional: language of the posting (default `en`) | `en` or `ar` |
 | `translationOf` | Only on a translated posting: the file name (without `.md`) of the original | e.g. `quality-reviewer` |
