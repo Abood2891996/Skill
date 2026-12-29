@@ -32,20 +32,21 @@ Working in Saudi Arabia? There is a separate posting for you on our careers page
 
 ## Work we accept
 
-Real manual work at a **commercial or industrial workplace**, for example:
+Real manual work in a **professional setting**, for example:
 
-- **Vehicles:** mechanical repair, auto electrical, tyres, bodywork, detailing
-- **Maintenance:** electrical, plumbing, air-conditioning, appliance and electronics repair
-- **Construction:** building, tiling, painting, plastering, aluminium and glass
-- **Wood and metal:** carpentry, furniture, upholstery, welding, machining
-- **Food:** commercial kitchens, bakeries, cafés, butcher shops
-- **Shops and warehouses:** stocking, picking and packing, sorting goods, flower arranging
-- **Services:** barbering, beauty, tailoring, laundry, commercial cleaning, landscaping
-- **Crafts and farming:** printing and signage, jewellery, pottery, commercial farms and nurseries
+- **Vehicles:** servicing, repair and cleaning at a garage or service yard
+- **Construction and maintenance:** building, renovation, tiling, building maintenance
+- **Plumbing, air-conditioning and electrical:** installing, repairing and servicing
+- **Wood and metal:** carpentry, cabinetmaking, workshop and fabrication work
+- **Food:** restaurants, commercial kitchens, bakeries, cafés, food production
+- **Shops, warehouses and factories:** stocking, moving and packing goods, production work
+- **Services:** hair salons and barbershops, hotels, commercial cleaning, industrial laundry, event setup
+- **Animals and land:** farms, nurseries, landscaping, pet grooming, animal care
+- **Labs and recycling:** laboratory testing, sorting and processing recyclables
 
-Don't see your trade? Apply anyway and tell us what you do.
+Not sure whether your work fits? Apply anyway and tell us what you do.
 
-**Not accepted:** recordings inside homes, office or computer work, repetitive assembly-line tasks, anything staged, and **recording while driving**.
+**Not accepted:** **house painting and decorating**, **sewing-machine work**, office or computer work, anything staged, and **recording while driving**. Homes are not accepted either, except for professional building, plumbing, air-conditioning or electrical jobs.
 
 ## How you are paid
 
