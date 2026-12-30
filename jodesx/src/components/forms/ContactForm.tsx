@@ -103,6 +103,8 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [copied, setCopied] = useState(false);
   const [startedAt] = useState(() => Date.now());
+  /** The optional questions start open only when "Build your team" already answered one. */
+  const [moreOpen] = useState(values.teamSize !== EMPTY.teamSize);
   const resultRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -207,7 +209,10 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
 
   if (status.kind === "success") {
     return (
-      <div ref={resultRef} tabIndex={-1} className="rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10" role="status">
+      <div ref={resultRef} tabIndex={-1} className="blueprint-detail rounded-[var(--radius-lg)] border border-line bg-surface-raised p-8 outline-none sm:p-10" role="status">
+        <span className="grid size-12 place-items-center rounded-full bg-navy-900 text-cyan-400">
+          <Check size={22} aria-hidden="true" />
+        </span>
         <h2 className="type-display-md mt-6">{t.received}</h2>
         <p className="mt-4 text-fg-muted">
           {fmt(t.thanks, { name: values.name.split(" ")[0] ?? "" })}
@@ -335,32 +340,35 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
             />
           )}
         </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <Field id="teamSize" label={t.teamSize} optional optionalText={t.optional}>
-            {(a) => (
-              <Select {...a} name="teamSize" value={values.teamSize} onChange={(e) => update("teamSize", e.target.value)}>
-                <option value="">{t.selectIfKnown}</option>
-                {teamSizeOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {optionLabel(t.options.teamSizes, o)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </Field>
-          <Field id="timeline" label={t.timeline} optional optionalText={t.optional}>
-            {(a) => (
-              <Select {...a} name="timeline" value={values.timeline} onChange={(e) => update("timeline", e.target.value)}>
-                <option value="">{t.selectIfKnown}</option>
-                {timelineOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {optionLabel(t.options.timelines, o)}
-                  </option>
-                ))}
-              </Select>
-            )}
-          </Field>
-        </div>
+        <details className="form-more" open={moreOpen}>
+          <summary>{t.moreDetails}</summary>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+            <Field id="teamSize" label={t.teamSize} optional optionalText={t.optional}>
+              {(a) => (
+                <Select {...a} name="teamSize" value={values.teamSize} onChange={(e) => update("teamSize", e.target.value)}>
+                  <option value="">{t.selectIfKnown}</option>
+                  {teamSizeOptions.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {optionLabel(t.options.teamSizes, o)}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+            <Field id="timeline" label={t.timeline} optional optionalText={t.optional}>
+              {(a) => (
+                <Select {...a} name="timeline" value={values.timeline} onChange={(e) => update("timeline", e.target.value)}>
+                  <option value="">{t.selectIfKnown}</option>
+                  {timelineOptions.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {optionLabel(t.options.timelines, o)}
+                    </option>
+                  ))}
+                </Select>
+              )}
+            </Field>
+          </div>
+        </details>
       </fieldset>
 
       <fieldset className="grid gap-5">
@@ -373,7 +381,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
                 key={o.value}
                 className={cn(
                   "flex cursor-pointer items-center justify-center rounded-[var(--radius-md)] border px-3 py-3 text-center text-[0.95rem] font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]",
-                  checked ? "border-petrol-900 bg-petrol-900 text-soft-white" : "border-line-strong bg-paper hover:border-fg-subtle",
+                  checked ? "border-navy-900 bg-navy-900 text-soft-white" : "border-line-strong bg-paper hover:border-fg-subtle",
                 )}
               >
                 <input
@@ -408,7 +416,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
       </fieldset>
 
       {/* Honeypot — hidden from people and assistive tech; bots tend to fill it. */}
-      <div aria-hidden="true" className="absolute size-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
+      <div aria-hidden="true" className="sr-only">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => update("website", e.target.value)} />
       </div>
@@ -423,7 +431,7 @@ export function ContactForm({ contactEmail, challenges }: { contactEmail: string
             onBlur={() => blur("consent")}
             aria-invalid={Boolean(errorFor("consent"))}
             aria-describedby={errorFor("consent") ? "consent-error" : undefined}
-            className="mt-1 size-[18px] flex-none accent-[var(--petrol-600)]"
+            className="mt-1 size-[18px] flex-none accent-[var(--violet-600)]"
           />
           <span className="text-fg-muted">
             {t.consent[0]}{" "}

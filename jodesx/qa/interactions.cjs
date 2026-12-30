@@ -53,7 +53,7 @@ const ok = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`); if
   {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
-    const tablist = page.getByRole("tablist");
+    const tablist = page.getByRole("tablist", { name: "See how work moves" });
     await tablist.scrollIntoViewIfNeeded();
     const detail = page.locator(".blueprint-detail h3").first();
     ok((await detail.textContent()) === "Incoming inquiry", "blueprint starts on Customer Support stage 1");
@@ -73,10 +73,52 @@ const ok = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`); if
     await page.close();
   }
 
-  // ---------- Challenge selector ----------
+  // ---------- Hero examples ----------
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await page.goto(BASE + "/ar", { waitUntil: "networkidle" });
+    const hero = page.locator(".hero-work");
+    const tab = hero.locator('[role="tab"][aria-selected="true"]');
+    const word = page.locator('.kinetic-word__item[data-state="in"]');
+    const height = (await hero.boundingBox()).height;
+    ok((await word.textContent()) === "عملياتك.", "hero opens with the general word");
+    await page.waitForFunction(() => document.querySelectorAll('.hero-work [role="tab"]')[1].ariaSelected === "true", null, { timeout: 12000 });
+    ok((await word.textContent()) === "مكالماتك.", "examples advance on their own and the headline follows");
+    await tab.focus();
+    await page.keyboard.press("ArrowLeft");
+    ok((await tab.textContent()) === "المبيعات" && (await word.textContent()) === "مبيعاتك.", "arrow keys follow the reading direction");
+    ok((await hero.getAttribute("data-auto")) === "false", "choosing an example stops the rotation");
+    ok((await hero.locator('[role="tabpanel"]:not([inert])').count()) === 1, "only the open example is reachable");
+    ok(Math.abs((await hero.boundingBox()).height - height) < 1, "the card keeps its height between examples");
+    await hero.getByRole("button").last().click();
+    ok((await hero.getAttribute("data-auto")) === "true", "the play button starts it again");
+    await page.close();
+  }
+
+  // ---------- Phone inquiry bar ----------
   {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const bar = page.locator(".mobile-cta");
+    ok((await bar.getAttribute("data-shown")) === "false" && !(await bar.isVisible()), "inquiry bar hidden over the hero");
+    await page.evaluate(() => window.scrollTo({ top: 2400, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    ok(await bar.isVisible(), "inquiry bar appears after the hero");
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    ok(!(await bar.isVisible()), "inquiry bar steps aside at the footer");
+    await page.goto(BASE + "/contact", { waitUntil: "networkidle" });
+    ok((await page.locator(".mobile-cta").count()) === 0, "no inquiry bar on the contact page");
+    ok(!(await page.locator("#teamSize").isVisible()), "optional questions are folded");
+    await page.goto(BASE + "/contact?service=sales&team=6-15", { waitUntil: "networkidle" });
+    ok((await page.locator("#teamSize").inputValue()) === "6-15" && (await page.locator("#teamSize").isVisible()), "they open when Build your team filled them in");
+    await page.close();
+  }
+
+  // ---------- Challenge selector ----------
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.goto(BASE + "/services", { waitUntil: "networkidle" });
     await page.getByText("Admin and data entry are crowding out real work").click();
     await page.waitForTimeout(700);
     const card = page.locator("article", { hasText: "Recommended service" });
@@ -159,6 +201,8 @@ const ok = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"}  ${msg}`); if
     const page = await ctx.newPage();
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     ok((await page.getByRole("button", { name: /walkthrough/ }).count()) === 0, "no autoplay control under reduced motion");
+    ok((await page.locator(".hero-work").getAttribute("data-auto")) === "false", "hero examples do not rotate under reduced motion");
+    await page.goto(BASE + "/why-jodesx", { waitUntil: "networkidle" });
     const anim = await page.locator(".signal-pulse").first().evaluate((el) => getComputedStyle(el).animationName);
     ok(anim === "none", "signal pulses are static under reduced motion");
     await ctx.close();

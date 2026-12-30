@@ -47,6 +47,12 @@ const values = <T extends readonly { value: string }[]>(opts: T) =>
 /** Minimum time (ms) between form render and submit; faster submissions are treated as automated. */
 export const MIN_FILL_TIME_MS = 3000;
 
+/**
+ * One-line fields become part of a plain-text email, one per line. Line breaks and other
+ * control characters are turned into spaces, so a sender cannot add lines of their own.
+ */
+export const oneLine = (v: string) => v.replace(/[\u0000-\u001f\u007f\u0085\u2028\u2029]+/g, " ");
+
 const trimmed = (min: number, max: number, label: string) =>
   z
     .string({ error: `Enter ${label}.` })
@@ -60,14 +66,14 @@ function capitalize(s: string): string {
 
 export const contactSchema = z
   .object({
-    name: trimmed(2, 100, "your name"),
+    name: z.preprocess((v) => (typeof v === "string" ? oneLine(v) : v), trimmed(2, 100, "your name")),
     email: z
       .string({ error: "Enter your work email." })
       .trim()
       .toLowerCase()
       .max(254, { error: "Email address is too long." })
       .pipe(z.email({ error: "Enter a valid email address, like name@company.com." })),
-    company: trimmed(2, 120, "your company name"),
+    company: z.preprocess((v) => (typeof v === "string" ? oneLine(v) : v), trimmed(2, 120, "your company name")),
     service: z.enum(values(serviceOptions), { error: "Choose the service you're interested in." }),
     requirements: trimmed(20, 4000, "a short description of what you need"),
     teamSize: z.enum(values(teamSizeOptions)).optional(),

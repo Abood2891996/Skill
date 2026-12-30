@@ -36,7 +36,7 @@ src/components/     brand · navigation · layout · hero · interactive · serv
 src/content/        ALL copy and structured content (typed) + jobs/*.md
 src/hooks/          useDismiss, usePrefersReducedMotion
 src/lib/            validation · contact (delivery, rate limit) · careers · seo · utils
-src/styles/         tokens.css · globals.css · navigation.css · example.css · rtl.css
+src/styles/         tokens.css · globals.css · navigation.css · signal.css · hero-work.css
 public/brand/       generated logo assets
 scripts/            build-brand.mjs · export-brand-png.cjs · build-guide.cjs
 tests/              node:test unit tests
@@ -85,7 +85,7 @@ npm run dev                    # http://localhost:3000</pre>
       <tr><td style="width:24%"><code>bundle.ts</code></td><td>Collects all content of one language (<code>getContent(locale)</code>). The Arabic bundle <code>ar/index.ts</code> must have the same shape (TypeScript checks it).</td></tr>
       <tr><td><code>copy.ts</code> / <code>ar/copy.ts</code></td><td>Page headings, leads, calls to action and page metadata (titles and descriptions).</td></tr>
       <tr><td><code>types.ts</code></td><td><code>ServiceSlug</code> union, <code>Service</code>, <code>BlueprintStage</code>, <code>Faq</code>, <code>TextBlock</code>. Adding a slug makes TypeScript flag every place that must handle it.</td></tr>
-      <tr><td><code>services.ts</code></td><td>Six <code>Service</code> objects: hero, problems, capabilities, workflow (shown by WorkflowSteps), quality, use cases, engagement, FAQs, CTA, SEO meta. Exports <code>services</code>, <code>getService()</code>.</td></tr>
+      <tr><td><code>services.ts</code></td><td>Six <code>Service</code> objects: hero, problems, capabilities, workflow (feeds the Operations Blueprint), quality, use cases, engagement, FAQs, CTA, SEO meta. Exports <code>services</code>, <code>getService()</code>.</td></tr>
       <tr><td><code>pages.ts</code></td><td>Home, About, process steps, engagement flow, challenge selector entries, quality loop, environments, engagement models, comparison rows, general FAQs.</td></tr>
       <tr><td><code>why.ts</code></td><td>Why JoDesx: hero, core/more reasons, comparison table, commitments.</td></tr>
       <tr><td><code>careers.ts</code></td><td>Careers copy, reasons to join (with icon keys), traits, hiring steps, FAQs.</td></tr>
@@ -102,8 +102,9 @@ npm run dev                    # http://localhost:3000</pre>
       <tr><td><code>sections/PageHero</code></td><td>Dark intro band for inner pages: breadcrumbs, H1, lead, optional aside and buttons.</td></tr>
       <tr><td><code>sections/ClosingCta</code></td><td>Final call to action on every page.</td></tr>
       <tr><td><code>services/ServicePageTemplate</code></td><td>Renders an entire service page from a <code>Service</code> object.</td></tr>
-      <tr><td><code>examples/WorkedExample</code></td><td>Hero and service pages: tabs over real-looking examples from <code>content/examples.ts</code>, with the reviewer’s highlighted phrase.</td></tr>
-      <tr><td><code>services/WorkflowSteps</code></td><td>Server-rendered list of the five stages of a service, checkpoint highlighted.</td></tr>
+      <tr><td><code>hero/HeroWork</code></td><td>Home hero: one worked example per service (<code>content/examples.ts</code>) as ARIA tabs; the headline word follows the open tab. The CSS bar under the tab is the timer.</td></tr>
+      <tr><td><code>navigation/MobileCta</code></td><td>Phone-only inquiry button after the first screen; steps aside at the closing call to action.</td></tr>
+      <tr><td><code>interactive/OperationsBlueprint</code></td><td>ARIA tabs + stage buttons + auto walkthrough (pauses when off-screen, stops on interaction, off under reduced motion).</td></tr>
       <tr><td><code>interactive/ChallengeSelector</code></td><td>Native radios → recommendation → <code>/contact?service=…&amp;challenge=…</code>.</td></tr>
       <tr><td><code>navigation/SiteHeader</code>, <code>MobileMenu</code></td><td>Disclosure dropdown; focus-trapped mobile menu rendered <em>outside</em> <code>&lt;header&gt;</code> (the header's translate would otherwise become the containing block of the fixed panel).</td></tr>
       <tr><td><code>forms/ContactForm</code>, <code>careers/ApplicationForm</code></td><td>Client forms sharing Zod schemas with the API routes; <code>forms/fields.tsx</code> holds accessible field primitives.</td></tr>
@@ -115,11 +116,11 @@ npm run dev                    # http://localhost:3000</pre>
 <section id="b4">
   <h2><span class="num">B4</span> Design system</h2>
   <ul>
-    <li><strong>Tokens</strong> — <code>src/styles/tokens.css</code>: palette (Petrol <code>#0B3A42</code>, Marker <code>#FFD84A</code>, white), fluid type scale, spacing, radius hierarchy, motion curves. Exposed to Tailwind in <code>globals.css</code> via <code>@theme inline</code> (e.g. <code>bg-navy-900</code>, <code>text-cyan-300</code>, <code>ease-signal</code>).</li>
+    <li><strong>Tokens</strong> — <code>src/styles/tokens.css</code>: palette (Midnight Navy <code>#0B1220</code>, Signal Cyan <code>#35D6E8</code>, Digital Violet <code>#786BFF</code>, Slate Blue <code>#172438</code>, Soft White <code>#F4F7FB</code>, plus shades), fluid type scale, spacing, radius hierarchy, motion curves. Exposed to Tailwind in <code>globals.css</code> via <code>@theme inline</code> (e.g. <code>bg-navy-900</code>, <code>text-cyan-300</code>, <code>ease-signal</code>).</li>
     <li><strong>Surfaces</strong> — <code>.surface-dark</code> / <code>.surface-light</code> set contextual variables (<code>--fg</code>, <code>--fg-muted</code>, <code>--line</code>, <code>--accent</code>, <code>--signal</code>, <code>--focus</code>…). Components use <code>text-fg</code>, <code>border-line</code>, <code>text-accent-text</code> etc., so they work on any surface. <strong>Prefer contextual classes over raw colours.</strong></li>
     <li><strong>Type roles</strong> — <code>.type-display-xl|lg|md</code> (condensed width axis), <code>.type-title</code>, <code>.type-lead</code>, <code>.type-small</code>.</li>
     <li><strong>Controls</strong> — <code>.btn .btn-primary|secondary .btn-sm</code>, <code>.link-signal</code>, <code>.panel</code>, <code>.form-control</code>, <code>.field-error</code>.</li>
-    <li><strong>Motion</strong> — one authored moment: the highlighter in <code>example.css</code>. No reveals, glows or loops.</li>
+    <li><strong>Signal motion</strong> — <code>signal.css</code>. Every animation has a reduced-motion still frame.</li>
     <li><strong>Brand rules</strong> — see <code>docs/BRAND-GUIDELINES.md</code>. Sentence case; no all-caps eyebrows; numbered markers only for real sequences.</li>
   </ul>
   <div class="callout tip"><p><strong>Change the brand colours:</strong> edit hex values in <code>tokens.css</code> only. <strong>Change the font:</strong> replace the file in <code>src/app/fonts/</code> and the <code>localFont</code> call in <code>src/lib/fonts.ts</code> (Arabic: <code>src/lib/fonts-arabic.ts</code>, IBM Plex Sans Arabic); keep the <code>--font-instrument</code> variable name or update <code>globals.css</code>. The OG images load the <code>.woff</code> files in the same folder.</p></div>
@@ -172,13 +173,13 @@ export default function PartnersPage() {
   <ol class="steps">
     <li><code>src/content/types.ts</code> — add the slug to <code>ServiceSlug</code>, e.g. <code>| "sales-support"</code> (Call Center was added this way). Run <code>npm run typecheck</code>: TypeScript now lists every place that must be updated.</li>
     <li><code>src/content/services.ts</code> — create the <code>Service</code> object (copy an existing one) and add it to the <code>services</code> array. Navigation, grid, Blueprint tabs, comparison table columns and related links pick it up automatically.</li>
-    <li><code>src/content/examples.ts</code> and <code>ar/examples.ts</code> — add a worked example (a test requires one per service).</li>
+    <li><code>src/components/services/ServiceGlyph.tsx</code> — add a glyph to <code>GLYPHS</code> (48-unit grid; lanes, gates, a <code>.glyph-unit</code> square).</li>
     <li><code>src/content/pages.ts</code> — add a value for the new slug in every <code>comparisonRows</code> row (required by type); optionally add <code>challenges</code> and <code>environments</code> entries.</li>
     <li><code>src/lib/validation/contact.ts</code> — add it to <code>serviceOptions</code> (form dropdown + email label).</li>
     <li>Create <code>src/app/(en)/services/sales-support/page.tsx</code> and <code>opengraph-image.tsx</code>, and <code>src/app/(ar)/ar/services/sales-support/page.tsx</code>, by copying an existing service folder and changing the slug.</li>
     <li>Arabic: add the service to <code>src/content/ar/services.ts</code>, the comparison rows in <code>src/content/ar/pages.ts</code>, and its name in <code>contact.options.services</code> of <code>src/i18n/ui/ar.ts</code>.</li>
     <li>Optional: add a job team in <code>src/lib/careers/job-schema.ts</code> (<code>jobTeams</code>).</li>
-    <li>Run <code>npm run check</code> and the browser suite.</li>
+    <li>Run <code>npm run check</code> and the browser suite; check the Blueprint layout (it is designed for five stages per service).</li>
   </ol>
 </section>
 
@@ -280,7 +281,7 @@ export default function PartnersPage() {
     <li><strong><code>NEXT_PUBLIC_*</code> variables</strong> are inlined at build: change → redeploy.</li>
     <li><strong>Restarting a local production server</strong> after a rebuild: stop the old <code>next-server</code> process first, or it serves stale chunks (500s).</li>
     <li><strong>Arabic text</strong> — never add <code>letter-spacing</code> to Arabic (it pulls joined letters apart; <code>styles/rtl.css</code> resets it), and give Arabic display type more line height than Latin.</li>
-    <li><strong>Direction</strong> — use logical utilities (<code>ms-</code>, <code>pe-</code>, <code>start-</code>, <code>text-start</code>, <code>border-s</code>) instead of left/right, and <code>rtl:-scale-x-100</code> on arrows.</li>
+    <li><strong>Direction</strong> — use logical utilities (<code>ms-</code>, <code>pe-</code>, <code>start-</code>, <code>text-start</code>, <code>border-s</code>) instead of left/right, and <code>rtl:-scale-x-100</code> on arrows. Drawings made with physical coordinates (canvas, SVG diagrams) are mirrored in code.</li>
     <li><strong>Switching language</strong> reloads the page: each language has its own root layout.</li>
     <li><strong>Vercel body limit</strong> — 4.5 MB per request; the CV cap (4 MB) stays below it.</li>
   </ul>
@@ -303,7 +304,7 @@ export default function PartnersPage() {
     <li><strong>Helpers</strong> (<code>src/i18n/</code>): <code>localizePath</code> adds <code>/ar</code> to internal links, <code>counterpartPath</code> gives the same page in the other language, <code>fmt</code> fills <code>{placeholders}</code>, <code>plural</code> picks Arabic plural forms (zero, one, two, few, many).</li>
     <li><strong>Interface words</strong> (buttons, labels, form errors): <code>src/i18n/ui/en.ts</code> and <code>ar.ts</code>, delivered to client components by <code>LocaleProvider</code> (<code>useLocale</code>, <code>useUi</code>). Links inside components use <code>ui/LocaleLink</code>, which adds <code>/ar</code> automatically.</li>
     <li><strong>Pages</strong> are written once in <code>src/views/</code> and rendered by a thin route file in each language group.</li>
-    <li><strong>Right-to-left</strong>: <code>&lt;html dir="rtl"&gt;</code> plus logical utilities flip the layout; <code>styles/rtl.css</code> holds Arabic typography.</li>
+    <li><strong>Right-to-left</strong>: <code>&lt;html dir="rtl"&gt;</code> plus logical utilities flip the layout; <code>styles/rtl.css</code> holds Arabic typography and the decorative pieces drawn with left/right (closing lanes, Blueprint connector, engagement rail). The hero canvas, the Why JoDesx diagram and the reduced-motion hero are mirrored in their components.</li>
     <li><strong>Tests:</strong> <code>tests/i18n.test.ts</code> checks the link helpers and Arabic plurals, that the Arabic dictionary covers every English key, and that the Arabic copy has no translationese (قام بـ، الخاص بك، يتم), superlatives or extra languages.</li>
   </ul>
 </section>
@@ -318,7 +319,7 @@ export default function PartnersPage() {
       <tr><td><code>DEPLOYMENT.md</code></td><td>Hosting, environment variables, webhook payload</td></tr>
       <tr><td><code>POSTING-JOBS.md</code></td><td>Job posting guide</td></tr>
       <tr><td><code>security/</code></td><td>Security Overview for clients, Information Security Policy, Confidentiality Agreement (draft), checklists; rebuild with <code>node scripts/build-security-docs.cjs</code></td></tr>
-      <tr><td><code>BRAND-GUIDELINES.md</code></td><td>Logo construction, colours, typography, the worked example</td></tr>
+      <tr><td><code>BRAND-GUIDELINES.md</code></td><td>Logo construction, colours, typography, the Signal system</td></tr>
       <tr><td><code>CONTENT-STRATEGY.md</code></td><td>Messaging, tone, credibility rules, SEO intent</td></tr>
       <tr><td><code>COMPETITOR-RESEARCH.md</code>, <code>SKILLS-AUDIT.md</code></td><td>Research record and tools used</td></tr>
     </tbody>

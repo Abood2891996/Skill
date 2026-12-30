@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ServiceGlyph } from "@/components/services/ServiceGlyph";
 import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { useUi } from "@/i18n/LocaleProvider";
 import type { HeaderNav } from "./SiteHeader";
+import { cn } from "@/lib/utils/cn";
 
 interface MobileMenuProps {
   open: boolean;
@@ -65,19 +67,23 @@ export function MobileMenu({ open, onClose, pathname, nav }: MobileMenuProps) {
       id="mobile-menu"
       ref={ref}
       hidden={!open}
-      className="mobile-menu surface-light surface-paper fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto lg:hidden"
+      className="mobile-menu surface-dark fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto border-t border-line bg-navy-900 lg:hidden"
     >
       <nav aria-label={header.mobileNav} className="container-site flex min-h-full flex-col py-8">
-        <p className="mb-2 text-sm text-fg-muted">{common.services}</p>
-        <ul className="grid">
+        <p className="kicker mb-4">{common.services}</p>
+        <ul className="grid gap-2">
           {services.map((s) => (
             <li key={s.slug}>
               <Link
                 href={s.href}
                 aria-current={pathname === s.href ? "page" : undefined}
-                className="flex min-h-12 items-center text-[1.1rem] font-semibold aria-[current=page]:text-accent-text"
+                className={cn(
+                  "flex items-center gap-4 rounded-[var(--radius-md)] border border-line p-4",
+                  pathname === s.href && "border-accent-text",
+                )}
               >
-                {s.name}
+                <ServiceGlyph slug={s.slug} size={32} className="flex-none" />
+                <span className="font-semibold">{s.name}</span>
               </Link>
             </li>
           ))}
@@ -88,13 +94,13 @@ export function MobileMenu({ open, onClose, pathname, nav }: MobileMenuProps) {
           </li>
         </ul>
 
-        <ul className="mt-6 grid border-t border-line pt-4">
+        <ul className="mt-10 grid border-t border-line">
           {primaryNav.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="border-b border-line">
               <Link
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
-                className="flex min-h-12 items-center text-[1.1rem] font-semibold aria-[current=page]:text-accent-text"
+                className="type-title flex py-5 aria-[current=page]:text-accent-text"
               >
                 {item.label}
               </Link>

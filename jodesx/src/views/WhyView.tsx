@@ -1,8 +1,10 @@
+import { Check } from "lucide-react";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Section, SectionHeader } from "@/components/ui/Section";
+import { WhyVisual } from "@/components/why/WhyVisual";
 import { getContent } from "@/content/bundle";
 import { getUi, type Locale } from "@/i18n";
 import { crumbsJsonLd } from "./shared";
@@ -19,7 +21,7 @@ export function WhyView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHero crumbs={crumbs} crumbLabel={ui.common.breadcrumb} title={whyHero.title} lead={whyHero.lead}>
+      <PageHero crumbs={crumbs} crumbLabel={ui.common.breadcrumb} title={whyHero.title} lead={whyHero.lead} aside={<WhyVisual locale={locale} />}>
         <ButtonLink href="/contact">{p.primaryCta}</ButtonLink>
         <ButtonLink href="#includes" variant="secondary">
           {p.secondaryCta}
@@ -29,27 +31,38 @@ export function WhyView({ locale }: { locale: Locale }) {
       {/* Core reasons */}
       <Section surface="light" labelledBy="core-title">
         <SectionHeader id="core-title" title={p.core.title} lead={p.core.lead} size="md" />
-        <ul className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          {coreReasons.map((r) => (
-            <li key={r.id}>
-              <h3 className="type-display-md">{r.title}</h3>
-              <p className="mt-3 max-w-[60ch] text-fg-muted">
-                {r.body} <span className="font-semibold text-fg">{r.outcome}</span>
+        <ol className="mt-12 grid gap-5 md:grid-cols-2">
+          {coreReasons.map((r, i) => (
+            <li key={r.id} className="reason-card group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-paper p-7 sm:p-9">
+              <span aria-hidden="true" className="reason-index">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="type-display-md relative max-w-md pe-20 text-[1.75rem] sm:pe-24 sm:text-[2rem]">{r.title}</h3>
+              <p className="relative mt-4 max-w-lg text-fg-muted">{r.body}</p>
+              <p className="relative mt-auto flex items-center gap-3 pt-7 font-semibold text-fg">
+                <span aria-hidden="true" className="size-2.5 flex-none bg-violet-600" />
+                <span>
+                  <span className="sr-only">{ui.common.whatThisMeans}</span>
+                  {r.outcome}
+                </span>
               </p>
             </li>
           ))}
-        </ul>
+        </ol>
       </Section>
 
       {/* More reasons */}
       <Section surface="paper" labelledBy="more-title">
         <SectionHeader id="more-title" title={p.more} size="md" />
-        <ul className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {moreReasons.map((r) => (
-            <li key={r.id} className="border-t border-line-strong pt-4">
+            <li key={r.id} className="flex flex-col bg-surface-raised p-7">
               <h3 className="type-title">{r.title}</h3>
               <p className="mt-3 text-fg-muted">{r.body}</p>
-              <p className="mt-2 font-semibold">{r.outcome}</p>
+              <p className="mt-auto flex items-start gap-2.5 pt-6 text-sm font-semibold text-accent-text">
+                <Check size={16} className="mt-0.5 flex-none" aria-hidden="true" />
+                {r.outcome}
+              </p>
             </li>
           ))}
         </ul>
@@ -58,16 +71,24 @@ export function WhyView({ locale }: { locale: Locale }) {
       {/* What every engagement includes */}
       <Section surface="dark" id="includes" labelledBy="includes-title">
         <SectionHeader id="includes-title" title={p.includes.title} lead={p.includes.lead} size="md" />
-        <div className="mt-10 border-y border-line-strong">
+        <div className="mt-12 overflow-hidden rounded-[var(--radius-lg)] border border-line">
           <table className="w-full border-collapse text-start">
             <caption className="sr-only">{p.includes.caption}</caption>
             <tbody>
               {inclusions.map((row) => (
                 <tr key={row.label} className="border-t border-line first:border-t-0">
-                  <th scope="row" className="w-[34%] py-4 pe-5 align-top text-start font-semibold sm:w-[28%]">
-                    {row.label}
+                  <th scope="row" className="w-[34%] p-5 align-top font-semibold sm:w-[28%]">
+                    <span className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-2 size-2 flex-none bg-violet-400" />
+                      {row.label}
+                    </span>
                   </th>
-                  <td className="py-4 align-top text-fg-muted">{row.detail}</td>
+                  <td className="p-5 align-top text-fg-muted">
+                    <span className="flex gap-2.5">
+                      <Check size={16} className="mt-1 flex-none text-cyan-400" aria-hidden="true" />
+                      {row.detail}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -79,9 +100,12 @@ export function WhyView({ locale }: { locale: Locale }) {
       <Section surface="light" labelledBy="commit-title">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <SectionHeader id="commit-title" title={p.commitments.title} lead={p.commitments.lead} size="md" />
-          <ul className="border-t border-line-strong">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {commitments.map((item) => (
-              <li key={item} className="border-b border-line py-4 text-[1.125rem] font-medium">
+              <li key={item} className="flex items-start gap-3 rounded-[var(--radius-md)] border border-line bg-paper p-5 font-medium">
+                <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-full bg-navy-900 text-cyan-400">
+                  <Check size={14} strokeWidth={2.5} />
+                </span>
                 {item}
               </li>
             ))}

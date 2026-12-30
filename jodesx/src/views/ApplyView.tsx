@@ -19,7 +19,8 @@ export function ApplyView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <div className="surface-dark pt-[calc(var(--header-h)+2.5rem)] pb-14">
+      <div className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-14">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative">
           <Breadcrumbs items={crumbs} label={ui.common.breadcrumb} />
           <h1 className="type-display-xl mt-10 max-w-4xl">{p.title}</h1>
@@ -28,7 +29,7 @@ export function ApplyView({ locale }: { locale: Locale }) {
       </div>
       <section className="surface-light section-pad !pt-14 sm:!pt-20" aria-label={p.formAria}>
         <div className="container-site">
-          <div className="mx-auto max-w-3xl rounded-[var(--radius-xl)] border border-line bg-paper p-6 sm:p-10">
+          <div className="mx-auto max-w-3xl rounded-[var(--radius-xl)] border border-line bg-paper p-6 shadow-[0_30px_60px_-40px_rgb(11_18_32/0.35)] sm:p-10">
             <ApplicationForm job={GENERAL_APPLICATION} roleTitle={p.roleTitle} contactEmail={site.contactEmail} locale={locale} />
           </div>
         </div>

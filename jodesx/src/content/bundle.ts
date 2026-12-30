@@ -12,10 +12,10 @@ import { arContent } from "./ar";
 /** Everything a page needs to render in one language. The Arabic bundle (./ar) has the same shape. */
 export const enContent = {
   copy,
-  examples,
   services,
   nav: { primary: primaryNav, footer: footerNav },
   home: pages.home,
+  examples,
   challenges: pages.challenges,
   engagementFlow: pages.engagementFlow as readonly { id: string; label: string; body: string }[],
   processSteps: pages.processSteps,

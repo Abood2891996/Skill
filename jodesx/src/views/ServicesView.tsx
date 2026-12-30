@@ -1,12 +1,14 @@
+import { ChevronDown } from "lucide-react";
 import { ChallengeSelector } from "@/components/interactive/ChallengeSelector";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { PageHero } from "@/components/sections/PageHero";
-import { ServiceList } from "@/components/services/ServiceList";
+import { ServiceGlyph } from "@/components/services/ServiceGlyph";
+import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { findService, getContent } from "@/content/bundle";
-import { getUi, type Locale } from "@/i18n";
+import { fmt, getUi, type Locale } from "@/i18n";
 import { crumbsJsonLd, serviceLinks } from "./shared";
 
 export function ServicesView({ locale }: { locale: Locale }) {
@@ -26,7 +28,7 @@ export function ServicesView({ locale }: { locale: Locale }) {
       <Section surface="light" labelledBy="overview-title">
         <SectionHeader id="overview-title" title={p.overview} size="md" />
         <div className="mt-10">
-          <ServiceList services={services} />
+          <ServiceGrid services={services} locale={locale} />
         </div>
       </Section>
 
@@ -34,15 +36,18 @@ export function ServicesView({ locale }: { locale: Locale }) {
         <SectionHeader id="compare-title" title={p.compare.title} lead={p.compare.lead} size="md" />
 
         {/* Table for wider screens */}
-        <div className="mt-10 hidden xl:block">
+        <div className="mt-12 hidden overflow-hidden rounded-[var(--radius-lg)] border border-line xl:block">
           <table className="w-full table-fixed border-collapse text-start">
             <caption className="sr-only">{p.compare.caption}</caption>
             <thead>
-              <tr>
-                <td className="w-[13%]" />
+              <tr className="bg-navy-900 text-soft-white">
+                <td className="w-[13%] p-5" />
                 {services.map((s) => (
-                  <th key={s.slug} scope="col" className="px-4 pb-4 align-bottom text-start">
-                    <LocaleLink href={s.href} className="block font-semibold underline-offset-4 hover:underline">
+                  <th key={s.slug} scope="col" className="px-4 py-5 align-top">
+                    <span className="surface-dark block bg-transparent">
+                      <ServiceGlyph slug={s.slug} size={32} />
+                    </span>
+                    <LocaleLink href={s.href} className="mt-3 block font-semibold hover:text-cyan-300">
                       {s.name}
                     </LocaleLink>
                   </th>
@@ -51,8 +56,8 @@ export function ServicesView({ locale }: { locale: Locale }) {
             </thead>
             <tbody>
               {comparisonRows.map((row) => (
-                <tr key={row.label} className="border-t border-line">
-                  <th scope="row" className="py-5 pe-4 align-top text-start text-[0.95rem] font-semibold">
+                <tr key={row.label} className="border-t border-line bg-paper">
+                  <th scope="row" className="p-5 align-top text-sm font-semibold">
                     {row.label}
                   </th>
                   {services.map((s) => (
@@ -66,22 +71,27 @@ export function ServicesView({ locale }: { locale: Locale }) {
           </table>
         </div>
 
-        {/* Stacked comparison for small screens */}
-        <div className="mt-10 grid gap-x-10 gap-y-12 md:grid-cols-2 xl:hidden">
-          {services.map((s) => (
-            <article key={s.slug} className="border-t-2 border-petrol-900 pt-5">
-                <h3 className="type-title">
-                  <LocaleLink href={s.href}>{s.name}</LocaleLink>
-                </h3>
-              <dl className="mt-5 grid gap-4">
+        {/* Small screens: one service open at a time */}
+        <div className="mt-8 border-t border-line xl:hidden">
+          {services.map((s, i) => (
+            <details key={s.slug} name="compare" open={i === 0} className="faq-item group border-b border-line">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                <ServiceGlyph slug={s.slug} size={32} className="flex-none" />
+                <h3 className="type-title flex-1">{s.name}</h3>
+                <ChevronDown size={20} aria-hidden="true" className="flex-none text-fg-subtle transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <dl className="grid gap-x-10 gap-y-4 pb-7 pt-2 md:grid-cols-2">
                 {comparisonRows.map((row) => (
                   <div key={row.label}>
-                    <dt className="text-sm font-semibold">{row.label}</dt>
+                    <dt className="font-semibold">{row.label}</dt>
                     <dd className="mt-0.5 text-fg-muted">{row.values[s.slug]}</dd>
                   </div>
                 ))}
               </dl>
-            </article>
+              <LocaleLink href={s.href} className="link-signal mb-7">
+                {fmt(ui.team.about, { name: s.name })}
+              </LocaleLink>
+            </details>
           ))}
         </div>
       </Section>
@@ -93,41 +103,41 @@ export function ServicesView({ locale }: { locale: Locale }) {
         </div>
       </Section>
 
-      <Section surface="paper" labelledBy="engage-title">
-        <SectionHeader id="engage-title" title={p.engage} size="md" />
-        <ul className="mt-10 grid gap-x-10 gap-y-9 md:grid-cols-3">
-          {engagementModels.map((m) => (
-            <li key={m.title} className="border-t border-line-strong pt-4">
-              <h3 className="type-title">{m.title}</h3>
-              <p className="mt-3 text-fg-muted">{m.body}</p>
-              <p className="mt-3 font-semibold">{m.fit}</p>
+      <Section surface="paper" labelledBy="env-title">
+        <SectionHeader id="env-title" title={c.copy.home.environments.title} />
+        <ul className="mt-12 border-t border-line">
+          {c.environments.map((env) => (
+            <li key={env.title} className="reveal grid gap-3 border-b border-line py-6 md:grid-cols-[1.1fr_1.2fr_1.4fr] md:items-center md:gap-8">
+              <h3 className="type-title">{env.title}</h3>
+              <p className="text-fg-muted">{env.body}</p>
+              <ul className="flex flex-wrap gap-2 md:justify-end" aria-label={c.copy.home.environments.servicesAria}>
+                {env.services.map((slug) => {
+                  const s = findService(c, slug);
+                  return (
+                    <li key={slug}>
+                      <LocaleLink
+                        href={s.href}
+                        className="inline-flex rounded-[var(--radius-sm)] border border-line px-2.5 py-2 text-sm text-fg-muted transition-colors sm:py-1 hover:border-fg-subtle hover:text-fg"
+                      >
+                        {s.name}
+                      </LocaleLink>
+                    </li>
+                  );
+                })}
+              </ul>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section surface="light" labelledBy="env-title">
-        <SectionHeader id="env-title" title={c.copy.home.environments.title} size="md" />
-        <ul className="mt-10 border-t border-line-strong">
-          {c.environments.map((env) => (
-            <li key={env.title} className="grid gap-x-10 gap-y-1.5 border-b border-line py-5 lg:grid-cols-[1fr_1.35fr]">
-              <h3 className="font-semibold">{env.title}</h3>
-              <div>
-                <p className="text-fg-muted">{env.body}</p>
-                <p className="mt-1">
-                  {env.services.map((slug, i) => {
-                    const s = findService(c, slug);
-                    return (
-                      <span key={slug}>
-                        {i > 0 && (locale === "ar" ? "، " : ", ")}
-                        <LocaleLink href={s.href} className="underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-                          {s.name}
-                        </LocaleLink>
-                      </span>
-                    );
-                  })}
-                </p>
-              </div>
+      <Section surface="light" labelledBy="engage-title">
+        <SectionHeader id="engage-title" title={p.engage} size="md" />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {engagementModels.map((m) => (
+            <li key={m.title} className="panel p-7">
+              <h3 className="type-title">{m.title}</h3>
+              <p className="mt-3 text-fg-muted">{m.body}</p>
+              <p className="mt-5 text-sm font-medium text-accent-text">{m.fit}</p>
             </li>
           ))}
         </ul>

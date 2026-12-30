@@ -62,6 +62,8 @@ test("application schema accepts a valid application and rejects bad links", () 
   assert.ok(applicationSchema.safeParse({ ...validApp, profileUrl: "https://linkedin.com/in/x" }).success);
   assert.ok(!applicationSchema.safeParse({ ...validApp, profileUrl: "javascript:alert(1)" }).success);
   assert.ok(!applicationSchema.safeParse({ ...validApp, job: "../etc/passwd" }).success);
+  const split = applicationSchema.safeParse({ ...validApp, fullName: "Sara\nCV: attached" });
+  assert.equal(split.success && split.data.fullName, "Sara CV: attached");
   assert.ok(!applicationSchema.safeParse({ ...validApp, message: "too short" }).success);
 });
 

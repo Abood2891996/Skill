@@ -37,6 +37,15 @@ test("rejects a filled honeypot", () => {
   assert.ok(!contactSchema.safeParse({ ...valid, website: "http://spam" }).success);
 });
 
+test("line breaks in one-line fields cannot add lines to the email", () => {
+  const r = contactSchema.safeParse({ ...valid, name: "Sara\r\nWork email: other@example.com", company: "Example\u2028Ltd" });
+  assert.ok(r.success);
+  assert.equal(r.data.name, "Sara Work email: other@example.com");
+  assert.equal(r.data.company, "Example Ltd");
+  assert.equal(formatInquiryText(r.data, "JDX-TEST").match(/^Work email: /gm)?.length, 1);
+  assert.ok(!contactSchema.safeParse({ ...valid, name: "\n\n\n" }).success);
+});
+
 test("flags personal email domains for the soft hint", () => {
   assert.equal(isPersonalEmail("a@gmail.com"), true);
   assert.equal(isPersonalEmail("a@company.io"), false);

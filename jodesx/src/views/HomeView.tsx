@@ -1,7 +1,10 @@
-import { WorkedExample } from "@/components/examples/WorkedExample";
+import { HeroWork } from "@/components/hero/HeroWork";
+import { OperationsBlueprint } from "@/components/interactive/OperationsBlueprint";
 import { TeamBuilder } from "@/components/interactive/TeamBuilder";
+import { SignalThread } from "@/components/motion/ScrollSignal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
-import { ServiceList } from "@/components/services/ServiceList";
+import { EngagementRail } from "@/components/sections/EngagementRail";
+import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FaqList } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -10,109 +13,92 @@ import { TextLink } from "@/components/ui/TextLink";
 import { getContent } from "@/content/bundle";
 import { getUi, type Locale } from "@/i18n";
 import { faqJsonLd } from "@/lib/seo/structured-data";
-import { serviceLinks } from "./shared";
+import { blueprintServices, serviceLinks } from "./shared";
 
 export function HomeView({ locale }: { locale: Locale }) {
   const c = getContent(locale);
   const ui = getUi(locale);
   const p = c.copy.home;
-  const how = c.copy.howPage;
-  const { home, engagementModels, generalFaqs, coreReasons } = c;
+  const { home, generalFaqs, coreReasons } = c;
 
   return (
-    <>
-      {/* The work itself is the hero: one message, what we do with it, what the reviewer marks. */}
-      <section aria-labelledby="hero-title" className="surface-dark pt-[calc(var(--header-h)+3rem)] pb-16 sm:pb-20 lg:pt-[calc(var(--header-h)+4.5rem)] lg:pb-24">
-        <div className="container-site grid items-center gap-x-14 gap-y-12 lg:grid-cols-[1fr_1.18fr]">
-          <div>
-            <h1 id="hero-title" className="type-display-xl">
-              {home.hero.title}
-            </h1>
-            <p className="type-lead mt-6 max-w-[34ch]">{home.hero.lead}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">{home.hero.primaryCta}</ButtonLink>
-              <ButtonLink href="/how-we-work" variant="secondary">
-                {home.hero.secondaryCta}
-              </ButtonLink>
-            </div>
+    <SignalThread>
+      {/* ---------- Hero ---------- */}
+      <section aria-labelledby="hero-title" className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+2rem)] pb-14 sm:pb-20 lg:pt-[calc(var(--header-h)+3rem)]">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
+        <HeroWork id="hero-title" lead={home.hero.titleLead} words={p.kinetic} examples={c.examples}>
+          <p className="type-lead mt-6 max-w-xl">{home.hero.lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/contact">{home.hero.primaryCta}</ButtonLink>
+            <ButtonLink href="/how-we-work" variant="secondary">
+              {home.hero.secondaryCta}
+            </ButtonLink>
           </div>
-          <WorkedExample examples={c.examples} className="min-w-0" />
-        </div>
+        </HeroWork>
       </section>
 
-      <Section surface="paper" labelledBy="services-title">
-        <SectionHeader id="services-title" title={home.intro.title} lead={home.intro.body} />
-        <div className="mt-12">
-          <ServiceList services={c.services} />
+      {/* ---------- Services ---------- */}
+      <Section surface="light" labelledBy="services-title">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <SectionHeader id="services-title" title={home.intro.title} />
+          <p className="type-lead max-w-lg lg:justify-self-end">{home.intro.body}</p>
+        </div>
+        <div className="mt-10 lg:mt-12">
+          <ServiceGrid services={c.services} locale={locale} compact />
         </div>
       </Section>
 
-      {/* Who does what */}
-      <Section surface="light" labelledBy="roles-title">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeader id="roles-title" title={how.roles.title} lead={how.roles.lead} />
-          <TextLink href="/how-we-work">{p.flow.link}</TextLink>
+      {/* ---------- Operations Blueprint ---------- */}
+      <Section surface="dark" labelledBy="blueprint-title" className="overflow-hidden">
+        <SectionHeader id="blueprint-title" title={p.blueprint.title} lead={p.blueprint.lead} />
+        <div className="mt-10 lg:mt-12">
+          <OperationsBlueprint services={blueprintServices(c)} labelledBy="blueprint-title" />
         </div>
-        <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          {[how.ours, how.yours].map((side) => (
-            <div key={side.title}>
-              <h3 className="type-title border-b-2 border-petrol-900 pb-3">{side.title}</h3>
-              <ul>
-                {side.items.map((item) => (
-                  <li key={item} className="border-b border-line py-3.5">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      </Section>
+
+      {/* ---------- Why JoDesx ---------- */}
+      <Section surface="light" labelledBy="why-title">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <SectionHeader id="why-title" title={p.why.title} lead={p.why.lead} />
+          <TextLink href="/why-jodesx">{p.why.cta}</TextLink>
+        </div>
+        <ul className="mt-10 grid gap-x-14 md:grid-cols-2 lg:mt-12">
+          {coreReasons.map((r) => (
+            <li key={r.id} className="reveal border-t border-fg/15 py-7 lg:py-9">
+              <h3 className="type-title sm:text-[1.5rem]">{r.title}</h3>
+              <p className="mt-2 max-w-xl text-fg-muted">{r.body}</p>
+              <p className="mt-3 font-semibold text-accent-text">
+                <span className="sr-only">{ui.common.whatThisMeans}</span>
+                {r.outcome}
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      {/* Why */}
-      <Section surface="paper" labelledBy="why-title">
-        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeader id="why-title" title={p.why.title} lead={p.why.lead} />
-            <div className="mt-7">
-              <TextLink href="/why-jodesx">{p.why.cta}</TextLink>
-            </div>
-          </div>
-          <ul className="grid gap-11">
-            {coreReasons.map((r) => (
-              <li key={r.id}>
-                <h3 className="type-display-md">{r.title}</h3>
-                <p className="mt-3 max-w-[60ch] text-fg-muted">
-                  {r.body} <span className="font-semibold text-fg">{r.outcome}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      <Section surface="light" id="build-your-team" labelledBy="team-title">
+      {/* ---------- Build your team ---------- */}
+      <Section surface="paper" id="build-your-team" labelledBy="team-title">
         <SectionHeader id="team-title" title={p.team.title} lead={p.team.lead} />
         <div className="mt-12">
           <TeamBuilder services={serviceLinks(c)} />
         </div>
       </Section>
 
-      <Section surface="paper" labelledBy="models-title">
-        <SectionHeader id="models-title" title={p.models.title} lead={p.models.lead} />
-        <dl className="mt-10 border-t border-line-strong">
-          {engagementModels.map((m) => (
-            <div key={m.title} className="grid gap-x-10 gap-y-2 border-b border-line py-7 lg:grid-cols-[1fr_1.35fr]">
-              <dt className="type-title">{m.title}</dt>
-              <dd className="max-w-[62ch] text-fg-muted">
-                {m.body} <span className="font-semibold text-fg">{m.fit}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+      {/* ---------- Engagement flow ---------- */}
+      <Section surface="deep" labelledBy="flow-title">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeader id="flow-title" title={p.flow.title} />
+          <TextLink href="/how-we-work">{p.flow.link}</TextLink>
+        </div>
+        <div className="mt-14">
+          <EngagementRail steps={c.engagementFlow} />
+        </div>
+      </Section>
 
-        <div id="faq" className="mt-24 grid scroll-mt-28 gap-x-10 gap-y-8 lg:grid-cols-[1fr_1.35fr]">
-          <h2 className="type-display-md max-w-sm">{p.faq.title}</h2>
+      {/* ---------- FAQ ---------- */}
+      <Section surface="light" id="faq" labelledBy="faq-title">
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+          <SectionHeader id="faq-title" title={p.faq.title} size="md" />
           <FaqList faqs={generalFaqs} />
         </div>
       </Section>
@@ -125,6 +111,6 @@ export function HomeView({ locale }: { locale: Locale }) {
       />
 
       <JsonLd data={faqJsonLd(generalFaqs)} />
-    </>
+    </SignalThread>
   );
 }

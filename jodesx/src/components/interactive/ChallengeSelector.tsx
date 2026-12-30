@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { ServiceGlyph } from "@/components/services/ServiceGlyph";
 import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import type { Challenge } from "@/content/pages";
 import type { ServiceSlug } from "@/content/types";
@@ -23,7 +24,7 @@ export function ChallengeSelector({ challenges, services }: { challenges: Challe
 
   const choose = (id: string) => {
     setSelectedId(id);
-    // On single-column layouts the result sits below the list; it.
+    // On single-column layouts the result sits below the list; reveal it.
     if (window.matchMedia("(max-width: 1023px)").matches) {
       requestAnimationFrame(() =>
         resultRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" }),
@@ -45,7 +46,7 @@ export function ChallengeSelector({ challenges, services }: { challenges: Challe
                 key={c.id}
                 className={cn(
                   "challenge-option group flex cursor-pointer items-center gap-4 rounded-[var(--radius-md)] border px-4 py-3.5 transition-[border-color,background-color] duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]",
-                  checked ? "border-petrol-900 bg-petrol-900 text-soft-white" : "border-line bg-paper hover:border-line-strong",
+                  checked ? "border-navy-900 bg-navy-900 text-soft-white" : "border-line bg-paper hover:border-line-strong",
                 )}
               >
                 <input
@@ -60,10 +61,10 @@ export function ChallengeSelector({ challenges, services }: { challenges: Challe
                   aria-hidden="true"
                   className={cn(
                     "grid size-4 flex-none place-items-center border transition-colors",
-                    checked ? "border-marker" : "border-line-strong group-hover:border-fg-subtle",
+                    checked ? "border-cyan-400" : "border-line-strong group-hover:border-fg-subtle",
                   )}
                 >
-                  <span className={cn("size-2 transition-transform duration-200", checked ? "scale-100 bg-marker" : "scale-0")} />
+                  <span className={cn("size-2 transition-transform duration-200", checked ? "scale-100 bg-cyan-400" : "scale-0")} />
                 </span>
                 <span className="font-medium leading-snug">{c.label}</span>
               </label>
@@ -74,14 +75,18 @@ export function ChallengeSelector({ challenges, services }: { challenges: Challe
 
       <div ref={resultRef} aria-live="polite" className="scroll-mt-24 lg:sticky lg:top-28 lg:self-start">
         {selected && service ? (
-          <article key={selected.id} className="surface-dark rounded-[var(--radius-lg)] p-6 sm:p-8">
-            <div>
+          <article key={selected.id} className="blueprint-detail surface-dark rounded-[var(--radius-lg)] p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <ServiceGlyph slug={service.slug} size={44} />
+              <div>
                 <p className="text-sm text-fg-subtle">{t.recommended}</p>
                 <h3 className="type-title">{service.name}</h3>
               </div>
+            </div>
             <p className="mt-6 text-fg-muted">{selected.diagnosis}</p>
             <div className="mt-6 border-t border-line pt-5">
-              <p className="font-semibold">
+              <p className="flex items-center gap-2 text-sm font-semibold text-cyan-300">
+                <span className="size-2 bg-cyan-400" aria-hidden="true" />
                 {t.firstStep}
               </p>
               <p className="mt-1.5 text-fg">{selected.firstStep}</p>
@@ -98,6 +103,7 @@ export function ChallengeSelector({ challenges, services }: { challenges: Challe
         ) : (
           <div className="grid min-h-72 place-items-center rounded-[var(--radius-lg)] border border-dashed border-line-strong p-8 text-center">
             <div className="max-w-xs">
+              <span aria-hidden="true" className="mx-auto mb-5 block size-3 bg-violet-600" />
               <p className="text-fg-muted">{t.empty}</p>
             </div>
           </div>

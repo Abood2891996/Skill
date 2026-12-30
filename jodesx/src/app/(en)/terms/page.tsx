@@ -63,7 +63,8 @@ const sections: LegalSection[] = [
       <>
         <p>
           The website gives general information about our services and how we work. It is not an offer that can be accepted, and it is not a
-          guarantee of any particular result. Workflows and examples shown on the website are simplified illustrations.
+          guarantee of any particular result. Workflows and examples shown on the website — including the Operations Blueprint — are simplified
+          illustrations.
         </p>
         <p>
           Any service we provide is subject to a separate written agreement that sets out its scope, responsibilities, fees and terms. If that

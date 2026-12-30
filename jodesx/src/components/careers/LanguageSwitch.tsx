@@ -16,7 +16,7 @@ function remember(lang: "en" | "ar") {
 /** Link to the other-language version of a page; remembers the visitor's choice. */
 export function LanguageSwitch({ href, lang, label }: { href: string; lang: "en" | "ar"; label: string }) {
   return (
-    <Link href={href} hrefLang={lang} lang={lang} onClick={() => remember(lang)} className="rounded-[var(--radius-md)] border border-line-strong px-3.5 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg">
+    <Link href={href} hrefLang={lang} lang={lang} onClick={() => remember(lang)} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg">
       {label}
     </Link>
   );

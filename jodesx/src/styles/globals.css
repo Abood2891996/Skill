@@ -1,22 +1,23 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./navigation.css";
-@import "./example.css";
+@import "./signal.css";
+@import "./hero-work.css";
 @import "./rtl.css";
 
 /* ==========================================================================
    Tailwind theme bridge — exposes the JoDesx tokens as utilities
-   (bg-petrol-900, text-mist-300, rounded-panel, ease-signal, …)
+   (bg-navy-900, text-mist-300, rounded-panel, ease-signal, …)
    ========================================================================== */
 @theme inline {
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 
-  --color-petrol-950: var(--petrol-950);
-  --color-petrol-900: var(--petrol-900);
-  --color-petrol-800: var(--petrol-800);
-  --color-petrol-700: var(--petrol-700);
-  --color-petrol-600: var(--petrol-600);
-  --color-petrol-500: var(--petrol-500);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-slate-700: var(--slate-700);
+  --color-slate-600: var(--slate-600);
+  --color-slate-500: var(--slate-500);
   --color-mist-400: var(--mist-400);
   --color-mist-300: var(--mist-300);
   --color-mist-200: var(--mist-200);
@@ -24,8 +25,12 @@
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
-  --color-marker: var(--marker);
-  --color-marker-soft: var(--marker-soft);
+  --color-cyan-300: var(--cyan-300);
+  --color-cyan-400: var(--cyan-400);
+  --color-cyan-700: var(--cyan-700);
+  --color-violet-300: var(--violet-300);
+  --color-violet-400: var(--violet-400);
+  --color-violet-600: var(--violet-600);
 
   /* Contextual (surface-aware) colours */
   --color-fg: var(--fg);
@@ -37,6 +42,7 @@
   --color-surface-raised: var(--surface-raised);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
+  --color-signal: var(--signal);
 
   --radius-chip: var(--radius-sm);
   --radius-control: var(--radius-md);
@@ -58,6 +64,12 @@
     text-rendering: optimizeLegibility;
     scroll-padding-top: 6rem;
   }
+  /* Keeps a focused control clear of the phone inquiry bar (.mobile-cta). */
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-bottom: 5.5rem;
+    }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     html {
@@ -70,16 +82,16 @@
     font-size: var(--text-body);
     line-height: 1.65;
     font-variation-settings: "wdth" 100;
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--navy-900);
+    color: var(--fg);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   ::selection {
-    background: var(--marker);
-    color: var(--ink);
+    background: color-mix(in oklab, var(--cyan-400) 35%, transparent);
+    color: inherit;
   }
 
   :focus-visible {
@@ -112,46 +124,46 @@
 @layer base {
   :root,
   .surface-dark {
-    --fg: var(--paper);
-    --fg-muted: var(--mist-200);
-    --fg-subtle: var(--mist-300);
-    --line: rgb(255 255 255 / 0.16);
-    --line-strong: rgb(255 255 255 / 0.34);
-    --surface: var(--petrol-900);
-    --surface-raised: var(--petrol-800);
-    --accent: var(--marker);
-    --accent-hover: var(--marker-soft);
-    --accent-text: var(--marker);
-    --accent-contrast: var(--ink);
-    --focus: var(--marker);
-    --success: #8fe0bd;
-    --danger: #ffb3b3;
+    --fg: var(--soft-white);
+    --fg-muted: var(--mist-300);
+    --fg-subtle: var(--mist-400);
+    --line: rgb(244 247 251 / 0.09);
+    --line-strong: rgb(244 247 251 / 0.18);
+    --surface: var(--navy-900);
+    --surface-raised: var(--slate-700);
+    --accent: var(--cyan-400);
+    --accent-text: var(--cyan-300);
+    --accent-contrast: var(--navy-900);
+    --signal: var(--violet-400);
+    --focus: var(--cyan-400);
+    --success: #4fd6a6;
+    --danger: #ff8a94;
   }
 
   .surface-dark {
-    background-color: var(--petrol-900);
+    background-color: var(--navy-900);
     color: var(--fg);
   }
 
   .surface-deep {
-    background-color: var(--petrol-950);
+    background-color: var(--navy-950);
   }
 
   .surface-light {
     --fg: var(--ink);
     --fg-muted: var(--ink-muted);
-    --fg-subtle: #586b6f;
-    --line: rgb(13 31 35 / 0.14);
-    --line-strong: rgb(13 31 35 / 0.32);
+    --fg-subtle: #64738a;
+    --line: rgb(11 18 32 / 0.1);
+    --line-strong: rgb(11 18 32 / 0.2);
     --surface: var(--soft-white);
     --surface-raised: var(--paper);
-    --accent: var(--petrol-900);
-    --accent-hover: var(--petrol-700);
-    --accent-text: var(--petrol-600);
-    --accent-contrast: var(--paper);
-    --focus: var(--petrol-600);
+    --accent: var(--navy-900);
+    --accent-text: var(--cyan-700);
+    --accent-contrast: var(--soft-white);
+    --signal: var(--violet-600);
+    --focus: var(--violet-600);
     --success: #13795b;
-    --danger: #b3263e;
+    --danger: #c2334a;
     background-color: var(--soft-white);
     color: var(--fg);
   }
@@ -180,25 +192,25 @@
   .type-display-xl,
   .type-display-lg,
   .type-display-md {
-    font-variation-settings: "wdth" 88;
+    font-variation-settings: "wdth" 80;
     font-weight: 600;
-    letter-spacing: -0.018em;
+    letter-spacing: -0.02em;
   }
 
   .type-display-xl {
     font-size: var(--text-display-xl);
-    line-height: 1.04;
-    letter-spacing: -0.022em;
+    line-height: 0.98;
+    letter-spacing: -0.028em;
   }
 
   .type-display-lg {
     font-size: var(--text-display-lg);
-    line-height: 1.1;
+    line-height: 1.03;
   }
 
   .type-display-md {
     font-size: var(--text-display-md);
-    line-height: 1.16;
+    line-height: 1.08;
   }
 
   .type-title {
@@ -218,6 +230,25 @@
   .type-small {
     font-size: var(--text-small);
     line-height: 1.55;
+  }
+
+  /* Section kicker: a signal unit + sentence-case label. Used only where it
+     names the section's role in the page narrative. */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--fg-muted);
+  }
+
+  .kicker::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--signal);
+    flex: none;
   }
 
   .prose-measure {
@@ -241,13 +272,14 @@
       background-color var(--dur-fast) var(--ease-out-soft),
       color var(--dur-fast) var(--ease-out-soft),
       border-color var(--dur-fast) var(--ease-out-soft),
-      transform var(--dur-fast) var(--ease-out-soft);
+      transform var(--dur-fast) var(--ease-out-soft),
+      box-shadow var(--dur-base) var(--ease-out-soft);
     -webkit-tap-highlight-color: transparent;
     white-space: nowrap;
   }
 
   .btn:active {
-    transform: scale(0.98);
+    transform: translateY(1px) scale(0.99);
   }
 
   .btn-primary {
@@ -255,8 +287,18 @@
     color: var(--accent-contrast);
   }
 
+  .surface-dark .btn-primary,
+  :root .btn-primary {
+    box-shadow: 0 0 0 0 rgb(53 214 232 / 0);
+  }
+
   .btn-primary:hover {
-    background: var(--accent-hover);
+    background: color-mix(in oklab, var(--accent) 86%, white);
+    box-shadow: 0 8px 28px -10px color-mix(in oklab, var(--accent) 70%, transparent);
+  }
+
+  .surface-light .btn-primary:hover {
+    background: var(--slate-700);
   }
 
   .btn-secondary {
@@ -315,7 +357,16 @@
   }
 
   .surface-dark .panel {
-    background: var(--petrol-800);
+    background: color-mix(in oklab, var(--slate-700) 55%, transparent);
+  }
+
+  /* Background grid used behind signal diagrams. */
+  .grid-field {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
   }
 
   .sr-only-focusable:not(:focus):not(:focus-within) {
@@ -362,35 +413,108 @@
    Section-level decoration (Signal backgrounds) and form / prose styles
    ========================================================================== */
 @layer components {
-  /* A service row in the services list: the whole row is the link. */
-  .service-row {
-    transition: background-color var(--dur-fast) var(--ease-out-soft);
+  /* Faint construction grid that fades out toward the edges of dark heroes. */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgb(244 247 251 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(244 247 251 / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, black 20%, transparent 75%);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .service-row:hover {
-      background-color: var(--soft-white);
-    }
-    .service-row:hover .service-row-name {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 6px;
-    }
+  /* Closing CTA: horizontal signal lanes converging to the right. */
+  .closing-lanes {
+    background:
+      linear-gradient(90deg, transparent 55%, rgb(244 247 251 / 0.1) 80%, rgb(53 214 232 / 0.4) 100%) 0 22% / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent 62%, rgb(244 247 251 / 0.08) 85%, rgb(244 247 251 / 0.16) 100%) 0 34% / 100% 1px no-repeat,
+      linear-gradient(90deg, transparent 70%, rgb(244 247 251 / 0.06) 88%, rgb(120 107 255 / 0.4) 100%) 0 46% / 100% 1px no-repeat,
+      radial-gradient(ellipse 40% 60% at 100% 35%, rgb(120 107 255 / 0.12), transparent 70%);
+  }
+
+  /* Service panel: a signal line draws across the top on hover/focus. */
+  .service-panel {
+    transition: background-color var(--dur-base) var(--ease-out-soft);
+  }
+
+  .service-panel:hover,
+  .service-panel:focus-visible {
+    background-color: color-mix(in oklab, var(--surface-raised) 92%, var(--cyan-400));
+  }
+
+  .service-panel-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--cyan-400), var(--violet-400));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-slow) var(--ease-signal);
+  }
+
+  .service-panel:hover .service-panel-line,
+  .service-panel:focus-visible .service-panel-line {
+    transform: scaleX(1);
+  }
+
+  .service-panel-arrow {
+    transition: color var(--dur-base) var(--ease-out-soft);
+  }
+  .service-panel:hover .service-panel-arrow {
+    color: var(--accent-text);
+  }
+
+  /* Phones: the inquiry button stays within thumb reach. */
+  .mobile-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.625rem var(--gutter) calc(0.625rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line-strong);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform var(--dur-base) var(--ease-signal),
+      visibility 0s var(--dur-base);
+  }
+  .mobile-cta[data-shown="true"] {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Contact form: optional questions, folded. */
+  .form-more > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    list-style: none;
+  }
+  .form-more > summary::-webkit-details-marker {
+    display: none;
   }
 
   /* Form controls */
   .form-control {
-    border-color: rgb(13 31 35 / 0.22);
+    border-color: rgb(11 18 32 / 0.22);
   }
 
   .form-control:hover {
-    border-color: rgb(13 31 35 / 0.4);
+    border-color: rgb(11 18 32 / 0.4);
   }
 
   .form-control:focus {
     outline: none;
-    border-color: var(--petrol-600);
-    box-shadow: 0 0 0 3px rgb(11 101 114 / 0.18);
+    border-color: var(--violet-600);
+    box-shadow: 0 0 0 3px rgb(91 79 224 / 0.18);
   }
 
   .form-control[aria-invalid="true"] {
@@ -461,9 +585,39 @@
    Why JoDesx & Careers
    ========================================================================== */
 @layer components {
+  /* Large outlined index behind each core reason card (decorative). */
+  .reason-index {
+    position: absolute;
+    inset-inline-end: 1.25rem;
+    top: 0.25rem;
+    font-size: clamp(4.5rem, 3rem + 5vw, 7rem);
+    line-height: 1;
+    font-weight: 600;
+    font-variation-settings: "wdth" 75;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    pointer-events: none;
+    transition: -webkit-text-stroke-color var(--dur-slow) var(--ease-out-soft);
+  }
+
+  .reason-card {
+    transition:
+      border-color var(--dur-base) var(--ease-out-soft),
+      box-shadow var(--dur-slow) var(--ease-out-soft);
+  }
+
+  .reason-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 24px 48px -32px rgb(11 18 32 / 0.35);
+  }
+
+  .reason-card:hover .reason-index {
+    -webkit-text-stroke-color: var(--violet-600);
+  }
+
   /* File drop zone */
   .dropzone {
-    border: 1.5px dashed rgb(13 31 35 / 0.25);
+    border: 1.5px dashed rgb(11 18 32 / 0.25);
     transition:
       border-color var(--dur-fast) var(--ease-out-soft),
       background-color var(--dur-fast) var(--ease-out-soft);
@@ -471,8 +625,8 @@
 
   .dropzone:hover,
   .dropzone[data-dragging="true"] {
-    border-color: var(--petrol-600);
-    background-color: rgb(11 101 114 / 0.04);
+    border-color: var(--violet-600);
+    background-color: rgb(91 79 224 / 0.04);
   }
 
   .dropzone:has(input:focus-visible) {
@@ -524,7 +678,7 @@
     top: 0.65em;
     width: 0.4rem;
     height: 0.4rem;
-    background: var(--petrol-600);
+    background: var(--violet-600);
   }
 
   .job-prose strong {
@@ -571,7 +725,7 @@
     display: block;
     margin: 0.75rem 0;
     padding: 0.85rem 1.1rem;
-    border-right: 3px solid var(--petrol-600);
+    border-right: 3px solid var(--violet-600);
     border-radius: var(--radius-sm);
     background: var(--paper);
     color: var(--fg);
@@ -625,10 +779,62 @@
   padding: 0;
 }
 
+/* ---------- Modern touches (Dec 2026) ---------- */
+
+/* Pointer-following light on cards (see components/ux/Spotlight). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, #786bff 16%, transparent), transparent 60%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Scroll-driven reveal: CSS only, where supported, never for reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0.001; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Live dot in the footer. */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #35d6e8;
+  box-shadow: 0 0 0 0 rgb(53 214 232 / 0.6);
+  animation: live-pulse 2.4s ease-out infinite;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(53 214 232 / 0.55); }
+  70% { box-shadow: 0 0 0 7px rgb(53 214 232 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(53 214 232 / 0); }
+}
+
 /* Command menu (⌘K). */
 .command-menu {
   margin: 12vh auto 0;
-  width: min(640px, 100% - 2rem);
+  width: min(640px, calc(100vw - 2rem));
   max-height: none;
   padding: 0;
   border: 0;
@@ -637,7 +843,8 @@
   overflow: visible;
 }
 .command-menu::backdrop {
-  background: rgb(13 31 35 / 0.55);
+  background: rgb(11 18 32 / 0.55);
+  backdrop-filter: blur(6px);
 }
 .command-menu[open] .command-menu__panel {
   animation: cmd-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -645,8 +852,8 @@
 .command-menu__panel {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: var(--petrol-900);
-  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.5);
+  background: color-mix(in oklab, #0b1220 92%, #786bff);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(120 107 255 / 0.15);
   overflow: hidden;
 }
 .command-menu__item {
@@ -659,7 +866,7 @@
   cursor: pointer;
 }
 .command-menu__item[aria-selected="true"] {
-  background: var(--petrol-700);
+  background: color-mix(in oklab, #786bff 22%, transparent);
 }
 .command-menu__kbd {
   font: 600 0.72rem/1 ui-sans-serif, system-ui, sans-serif;
@@ -669,21 +876,30 @@
   color: var(--fg-subtle);
   white-space: nowrap;
 }
+.command-menu__trigger .command-menu__kbd {
+  min-width: 3.4rem;
+  text-align: center;
+}
 .command-menu__trigger {
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 0.6rem 0 0.8rem;
   border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
   color: var(--fg-muted);
-  transition: color var(--dur-fast) ease;
+  font-size: 0.9rem;
+  transition: color 200ms ease, border-color 200ms ease;
 }
 .command-menu__trigger:hover {
   color: var(--fg);
+  border-color: var(--fg-subtle);
 }
 @keyframes cmd-in {
   from { opacity: 0; transform: translateY(-8px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .command-menu[open] .command-menu__panel { animation: none; }
+  .live-dot, .command-menu[open] .command-menu__panel { animation: none; }
+  .spotlight::after { transition: none; }
 }

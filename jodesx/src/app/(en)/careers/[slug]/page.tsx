@@ -149,17 +149,18 @@ export default async function JobPage({ params }: Props) {
     <div lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={lang === "ar" ? `lang-ar ${plexArabicLazy.variable}` : undefined}>
       {other && lang === "en" && other.lang === "ar" ? <PreferArabic href={`/careers/${other.slug}`} /> : null}
       <section className="surface-dark relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-16 sm:pb-20">
+        <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="container-site relative">
           <Breadcrumbs items={crumbs} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-fg-muted">{v(job.team)}</p>
+            <p className="font-semibold text-cyan-300">{v(job.team)}</p>
             {other ? <LanguageSwitch href={`/careers/${other.slug}`} lang={other.lang ?? "en"} label={other.lang === "ar" ? "العربية" : "English"} /> : null}
           </div>
           <h1 className="type-display-xl mt-3 max-w-4xl">{job.title}</h1>
           <p className="type-lead mt-6 max-w-2xl">{job.summary}</p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.details}>
             {[v(job.type), `${v(job.workplace)} · ${job.location}`, ...(job.languages ? [job.languages] : [])].map((m) => (
-              <li key={m} className="rounded-[var(--radius-sm)] border border-line-strong px-3 py-1.5 text-sm text-fg-muted">
+              <li key={m} className="rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg-muted">
                 {m}
               </li>
             ))}
@@ -223,7 +224,7 @@ export default async function JobPage({ params }: Props) {
               </ol>
             )}
           </div>
-          <div className="rounded-[var(--radius-xl)] border border-line bg-paper p-6 sm:p-10">
+          <div className="rounded-[var(--radius-xl)] border border-line bg-paper p-6 shadow-[0_30px_60px_-40px_rgb(11_18_32/0.35)] sm:p-10">
             {open ? (
               <ApplicationForm
                 job={primary.slug}

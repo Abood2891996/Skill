@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { LocaleLink as Link } from "@/components/ui/LocaleLink";
 import { fmt, plural } from "@/i18n/config";
 import { useLocale, useUi } from "@/i18n/LocaleProvider";
@@ -35,6 +36,7 @@ export function JobBoard({ jobs }: { jobs: JobSummary[] }) {
   if (jobs.length === 0) {
     return (
       <div className="rounded-[var(--radius-lg)] border border-dashed border-line-strong p-10 text-center">
+        <span aria-hidden="true" className="mx-auto mb-5 block size-3 bg-violet-600" />
         <p className="type-title">{t.noneTitle}</p>
         <p className="mx-auto mt-2 max-w-md text-fg-muted">{t.noneBody}</p>
         <Link href="/careers/apply" className="btn btn-primary mt-6">
@@ -54,26 +56,34 @@ export function JobBoard({ jobs }: { jobs: JobSummary[] }) {
       <p className="mt-8 text-sm text-fg-subtle" aria-live="polite">
         {plural(locale, t.count, visible.length)}
         {team !== ALL ? fmt(t.inTeam, { team }) : ""}
-        {type !== ALL ? `, ${type}` : ""}
+        {type !== ALL ? ` · ${type}` : ""}
       </p>
 
-      <ul className="mt-4 border-t border-line-strong">
+      <ul className="mt-4 grid gap-3">
         {visible.map((job) => (
-          <li key={job.slug} className="border-b border-line" lang={job.lang && job.lang !== locale ? job.lang : undefined} dir={job.lang && job.lang !== locale ? (job.lang === "ar" ? "rtl" : "ltr") : undefined}>
+          <li key={job.slug} lang={job.lang && job.lang !== locale ? job.lang : undefined} dir={job.lang && job.lang !== locale ? (job.lang === "ar" ? "rtl" : "ltr") : undefined}>
             <Link
               href={`/careers/${job.slug}`}
-              className="service-row grid gap-4 py-7 md:-mx-6 md:grid-cols-[1fr_auto] md:items-end md:px-6"
+              className="job-row group grid gap-4 rounded-[var(--radius-lg)] border border-line bg-paper p-6 transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_20px_40px_-28px_rgb(11_18_32/0.35)] sm:p-7 md:grid-cols-[1fr_auto] md:items-center"
             >
               <div>
-                <p className="text-sm text-fg-muted">{job.team}</p>
-                <h3 className="service-row-name type-title mt-1 text-[1.35rem]">{job.title}</h3>
+                <p className="text-sm font-semibold text-accent-text">{job.team}</p>
+                <h3 className="type-title mt-1.5 text-[1.35rem]">{job.title}</h3>
                 <p className="mt-2 max-w-2xl text-fg-muted">{job.summary}</p>
-                <p className="mt-3">
-                  <span className="sr-only">{t.roleDetails}: </span>
-                  {[job.type, job.workplace, job.location, fmt(t.posted, { date: job.postedLabel }), ...(job.lang && job.lang !== locale && t.englishOnly ? [t.englishOnly] : [])].join(locale === "ar" ? "، " : ", ")}
-                </p>
+                <ul className="mt-4 flex flex-wrap gap-2 text-sm" aria-label={t.roleDetails}>
+                  {[job.type, `${job.workplace} · ${job.location}`, fmt(t.posted, { date: job.postedLabel }), ...(job.lang && job.lang !== locale && t.englishOnly ? [t.englishOnly] : [])].map((m) => (
+                    <li key={m} className="rounded-[var(--radius-sm)] border border-line px-2.5 py-1 text-fg-muted">
+                      {m}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <span className="font-semibold text-fg underline underline-offset-4">{t.view}</span>
+              <span className="inline-flex items-center gap-2 font-semibold text-fg md:justify-self-end">
+                {t.view}
+                <span className="grid size-10 place-items-center rounded-full border border-line transition-all duration-300 ease-signal group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-soft-white">
+                  <ArrowRight size={18} aria-hidden="true" className="rtl:-scale-x-100" />
+                </span>
+              </span>
             </Link>
           </li>
         ))}
@@ -120,8 +130,8 @@ function FilterGroup({
           <label
             key={o}
             className={cn(
-              "cursor-pointer rounded-[var(--radius-md)] border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]",
-              checked ? "border-petrol-900 bg-petrol-900 text-soft-white" : "border-line-strong bg-paper text-fg-muted hover:border-fg-subtle hover:text-fg",
+              "cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--focus)]",
+              checked ? "border-navy-900 bg-navy-900 text-soft-white" : "border-line-strong bg-paper text-fg-muted hover:border-fg-subtle hover:text-fg",
             )}
           >
             <input type="radio" name={`filter-${legend}`} value={o} checked={checked} onChange={() => onChange(o)} className="sr-only" />

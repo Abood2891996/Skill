@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { oneLine } from "./contact.ts";
 
 z.config({ jitless: true });
 
@@ -27,9 +28,12 @@ const text = (min: number, max: number, label: string) =>
     .min(min, { error: min <= 2 ? `Enter ${label}.` : `Please write at least ${min} characters for ${label}.` })
     .max(max, { error: `Please keep ${label} under ${max} characters.` });
 
+/** A one-line answer: line breaks become spaces (see oneLine in ./contact). */
+const line = (min: number, max: number, label: string) => z.preprocess((v) => (typeof v === "string" ? oneLine(v) : v), text(min, max, label));
+
 export const applicationSchema = z.object({
   job: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { error: "Unknown role." }),
-  fullName: text(2, 100, "your full name"),
+  fullName: line(2, 100, "your full name"),
   email: z
     .string({ error: "Enter your email address." })
     .trim()
@@ -40,7 +44,7 @@ export const applicationSchema = z.object({
     .string({ error: "Enter your phone number." })
     .trim()
     .regex(/^\+?[\d\s().-]{7,25}$/, { error: "Enter a phone number including the country code, like +962 7 9123 4567." }),
-  location: text(2, 100, "your city and country"),
+  location: line(2, 100, "your city and country"),
   /** Only for roles open in a fixed list of countries; the API checks it against the job file. */
   country: z.string().regex(/^[A-Z]{2}$/, { error: "Choose the country where you would record." }).optional(),
   profileUrl: z
@@ -50,7 +54,7 @@ export const applicationSchema = z.object({
     .optional()
     .transform((v) => (v ? v : undefined))
     .pipe(z.url({ protocol: /^https?$/, error: "Enter a full link starting with https://" }).optional()),
-  languages: text(2, 200, "the languages you speak"),
+  languages: line(2, 200, "the languages you speak"),
   availability: z.enum(availabilityOptions.map((o) => o.value) as [string, ...string[]], {
     error: "Choose when you could start.",
   }),

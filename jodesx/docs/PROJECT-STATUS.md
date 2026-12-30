@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 29 December 2026.
+Last updated: 30 December 2026.
 
 ## Phases
 
@@ -60,19 +60,9 @@ Call Center added as a fifth service (inbound, outbound, technical support, tele
 
 Documents in `docs/security/` (v1.0): client-facing Security Overview, Information Security Policy (employee acknowledgement), Confidentiality Agreement (**draft — lawyer review and Arabic version required**), checklists. Decisions by the owner: company-owned laptops only; screening = identity + non-conviction certificate; client notification within 24 hours of a confirmed incident. **Do not send the Security Overview to clients until the "before sending" items in `docs/security/IMPLEMENTATION-AR.md` are complete** (security@ alias, MFA everywhere, Bitwarden, encrypted managed laptops with tested remote wipe, signed NDAs, office measures).
 
-## Global video job (published 29 Dec 2026)
+## Global video job (29 Dec 2026)
 
 `/careers/hands-on-work-video-contributor-international`: the hands-on video work, open in the 36 countries and territories in its `countries` list. No CV; the form has a country list and the server refuses other countries. The page says the rate depends on the country, because only the Saudi rate is confirmed. Open point: get the other rates and say them on the page. New job-file options: `countries` and `cv: none` (see POSTING-JOBS.md).
-
-## Redesign without photos (27 Dec 2026)
-
-Goal from the owner: more professional, and nothing that looks AI-made. No photos are available.
-
-- Petrol, white and a marker yellow replace the dark navy with cyan and violet glow. The logo is unchanged.
-- The hero shows the work: a message, our reply and the reviewer's highlighted note, one example per service, labelled as examples.
-- Removed: animated hero diagram, rotating headline word, scroll line, glows, background grids, pulsing dots, icon tiles, eyebrow labels, decorative numbers, and most boxes. The homepage is about 40% shorter; the quality loop moved to How we work and the industries list to Services.
-- English headline is now “We run your daily operations.”, matching the approved Arabic one. Long dashes were taken out of the English copy.
-- 15 reviewed skills installed; CLAUDE.md tells Claude to ask before using them.
 
 ## Arabic website (26 Dec 2026)
 
@@ -93,6 +83,15 @@ A full Arabic version of the site is live at **https://www.jodesx.com/ar** (publ
 - SPF is temporarily `v=spf1 include:zoho.<region> include:spf0001.neo.space ~all`. **Around 26 Nov 2026:** remove the Neo part, delete the Neo records in Vercel DNS (`neo1._domainkey`, `neo-verification`, Neo MX records if still present) and cancel the Neo subscription.
 - Lesson: when connecting a mail provider, choose manual setup and add only mail records (MX, SPF, DKIM, verification) — never `A`/`CNAME` website records.
 - Still to confirm: privacy@ and dmarc@ aliases exist in Zoho (privacy@ is published in the privacy policy; dmarc@ receives DMARC reports).
+
+## Interface and security pass (30 Dec 2026, preview, waiting for the owner's approval)
+- Kept the navy and cyan identity. Hero: the abstract dot diagram is replaced by one worked example per service (received, handled, reviewer's note), clearly labelled as written by us; the headline word follows the open example.
+- Home page is shorter: 8 sections instead of 12. Challenge selector and engagement models were already on `/services`; business environments moved there; the quality loop moved to `/how-we-work`.
+- Phones: inquiry button within thumb reach, no margin line over the text, larger choices in Build your team, services comparison opens one service at a time, optional contact questions folded.
+- Header labels no longer wrap to two lines between 1024 and 1280 px.
+- Checked: 36 unit tests, 78 browser checks, axe 0 and no overflow on all 35 pages at 360 and 1440 px, layout shift 0.
+- Security: line breaks and control characters in one-line form fields become spaces, so nobody can add fake lines to the notification email (tested). The hidden spam-trap field no longer stretches right-to-left job pages sideways. `minimatch` dev-tool advisory cleared (`npm audit`: 0).
+- Still open: Vercel Firewall rate-limit rule (DEPLOYMENT.md §6); repository visibility (owner decision).
 
 ## Sales added as a sixth service (15 Dec 2026)
 - New page `/services/sales`: lead research, outbound prospecting, inbound lead response, closing, account growth and market entry, in Arabic and English, for companies of any size and any product. Workflow (Playbook → Prospecting → Qualification → Close → Pipeline review), quality rules, use cases, engagement models and six FAQs. Share image generated automatically.

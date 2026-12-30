@@ -30,6 +30,7 @@ export function Section({ surface = "light", id, labelledBy, className, innerCla
 
 interface SectionHeaderProps {
   id: string;
+  kicker?: string;
   title: string;
   lead?: ReactNode;
   className?: string;
@@ -37,9 +38,10 @@ interface SectionHeaderProps {
   as?: "h1" | "h2";
 }
 
-export function SectionHeader({ id, title, lead, className, size = "lg", as: Tag = "h2" }: SectionHeaderProps) {
+export function SectionHeader({ id, kicker, title, lead, className, size = "lg", as: Tag = "h2" }: SectionHeaderProps) {
   return (
-    <header className={cn("max-w-3xl", className)}>
+    <header className={cn("reveal max-w-3xl", className)}>
+      {kicker ? <p className="kicker mb-5">{kicker}</p> : null}
       <Tag id={id} className={size === "lg" ? "type-display-lg" : "type-display-md"}>
         {title}
       </Tag>

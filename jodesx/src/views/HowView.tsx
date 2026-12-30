@@ -30,7 +30,7 @@ export function HowView({ locale }: { locale: Locale }) {
           {c.processSteps.map((step) => (
             <li key={step.number} className="process-step relative grid gap-6 border-t border-line py-12 first:border-t-0 first:pt-0 md:grid-cols-[9rem_1fr_1fr] md:gap-10 md:py-16">
               <div className="flex items-baseline gap-4 md:block">
-                <span aria-hidden="true" className="type-display-md block tabular-nums">
+                <span aria-hidden="true" className="type-display-lg block text-violet-600">
                   {step.number}
                 </span>
               </div>
@@ -45,11 +45,13 @@ export function HowView({ locale }: { locale: Locale }) {
                 <ul className="grid gap-3">
                   {step.activities.map((a) => (
                     <li key={a} className="flex gap-3 text-fg-muted">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none bg-navy-900" />
                       {a}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 font-medium">
+                <p className="mt-6 flex gap-3 rounded-[var(--radius-md)] bg-surface-raised p-4 text-sm font-medium">
+                  <span aria-hidden="true" className="mt-1.5 size-2 flex-none bg-violet-600" />
                   <span>
                     <span className="text-fg-subtle">{p.outcome}</span>
                     {step.outcome}
@@ -61,43 +63,45 @@ export function HowView({ locale }: { locale: Locale }) {
         </ol>
       </Section>
 
-      <Section surface="paper" labelledBy="lifecycle-title">
+      <Section surface="deep" labelledBy="lifecycle-title">
         <SectionHeader id="lifecycle-title" title={p.lifecycle.title} lead={p.lifecycle.lead} size="md" />
         <div className="mt-12">
           <EngagementRail steps={c.engagementFlow} />
         </div>
       </Section>
 
-      <Section surface="light" labelledBy="roles-title">
-        <SectionHeader id="roles-title" title={p.roles.title} lead={p.roles.lead} size="md" />
-        <div className="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          <div>
-            <h3 className="type-title border-b-2 border-petrol-900 pb-3">{p.ours.title}</h3>
-            <ul>
-              {p.ours.items.map((r) => (
-                <li key={r} className="border-b border-line py-3.5">
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="type-title border-b-2 border-petrol-900 pb-3">{p.yours.title}</h3>
-            <ul>
-              {p.yours.items.map((r) => (
-                <li key={r} className="border-b border-line py-3.5">
-                  {r}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Section surface="light" labelledBy="quality-title">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
+          <SectionHeader id="quality-title" title={c.qualityPhilosophy.title} lead={c.qualityPhilosophy.body} size="md" />
+          <QualityLoop steps={c.qualityPhilosophy.loop} />
         </div>
       </Section>
 
-      <Section surface="paper" labelledBy="quality-title">
-        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
-          <SectionHeader id="quality-title" title={c.qualityPhilosophy.title} lead={c.qualityPhilosophy.body} size="md" />
-          <QualityLoop steps={c.qualityPhilosophy.loop} />
+      <Section surface="paper" labelledBy="roles-title">
+        <SectionHeader id="roles-title" title={p.roles.title} lead={p.roles.lead} size="md" />
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="surface-dark rounded-[var(--radius-lg)] p-7 sm:p-9">
+            <h3 className="type-title">{p.ours.title}</h3>
+            <ul className="mt-6 grid gap-3.5">
+              {p.ours.items.map((r) => (
+                <li key={r} className="flex gap-3 text-fg-muted">
+                  <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none bg-cyan-400" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="panel p-7 sm:p-9">
+            <h3 className="type-title">{p.yours.title}</h3>
+            <ul className="mt-6 grid gap-3.5">
+              {p.yours.items.map((r) => (
+                <li key={r} className="flex gap-3 text-fg-muted">
+                  <span aria-hidden="true" className="mt-2.5 size-1.5 flex-none bg-violet-600" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 

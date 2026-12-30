@@ -148,7 +148,7 @@ export function CommandMenu({ data }: { data: CommandData }) {
               lastGroup = item.group;
               return (
                 <li key={`${item.group}-${item.label}`} role="presentation">
-                  {header ? <p className="px-3 pt-3 pb-1 text-xs font-semibold text-fg-subtle">{header}</p> : null}
+                  {header ? <p className="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle">{header}</p> : null}
                   <div
                     id={`${listId}-${i}`}
                     role="option"
@@ -182,16 +182,21 @@ export function CommandMenu({ data }: { data: CommandData }) {
 /** Header button that opens the command menu. */
 export function CommandMenuButton() {
   const { header } = useUi();
+  const [mac, setMac] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setMac(/Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent)), 0);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
     <button
       type="button"
       onClick={() => window.dispatchEvent(new Event("jodesx:command-menu"))}
-      className="command-menu__trigger hidden md:grid"
-      aria-label={header.search}
-      title={header.search}
+      className="command-menu__trigger hidden md:inline-flex"
       aria-keyshortcuts="Control+K Meta+K"
     >
-      <Search size={19} aria-hidden="true" />
+      <Search size={16} aria-hidden="true" />
+      <span>{header.search}</span>
+      <kbd aria-hidden="true" className="command-menu__kbd">{mac ? "⌘K" : "Ctrl K"}</kbd>
     </button>
   );
 }

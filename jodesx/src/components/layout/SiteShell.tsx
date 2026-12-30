@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { MobileCta } from "@/components/navigation/MobileCta";
 import { SiteHeader } from "@/components/navigation/SiteHeader";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CommandMenu } from "@/components/ux/CommandMenu";
+import { Spotlight } from "@/components/ux/Spotlight";
 import { getContent } from "@/content/bundle";
 import { site } from "@/content/site";
 import { getUi, localeInfo, type Locale } from "@/i18n";
@@ -29,8 +31,8 @@ export function rootMetadata(locale: Locale): Metadata {
 }
 
 export const rootViewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#0B1220",
+  colorScheme: "dark light",
 };
 
 /**
@@ -59,7 +61,9 @@ export function SiteShell({ locale, fontClass = "", children }: { locale: Locale
             {children}
           </main>
           <SiteFooter locale={locale} />
+          <MobileCta />
           <CommandMenu data={commandData} />
+          <Spotlight />
         </LocaleProvider>
         <JsonLd data={[organizationJsonLd(c.copy.meta.siteDescription), websiteJsonLd(locale)]} />
       </body>

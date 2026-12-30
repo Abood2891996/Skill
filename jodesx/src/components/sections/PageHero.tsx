@@ -12,10 +12,11 @@ interface PageHeroProps {
   className?: string;
 }
 
-/** Petrol introductory band for inner pages, with breadcrumb and optional visual. */
+/** Dark introductory band for inner pages, with breadcrumb and optional visual. */
 export function PageHero({ title, lead, crumbs, crumbLabel, aside, children, className }: PageHeroProps) {
   return (
-    <section className={cn("surface-dark pt-[calc(var(--header-h)+2.5rem)] pb-16 sm:pb-20", className)}>
+    <section className={cn("surface-dark relative overflow-hidden pt-[calc(var(--header-h)+3.5rem)] pb-16 sm:pb-24", className)}>
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
       <div className="container-site relative">
         {crumbs && <Breadcrumbs items={crumbs} label={crumbLabel} />}
         <div className={cn("mt-10 grid gap-12", Boolean(aside) && "lg:grid-cols-[1.25fr_1fr] lg:items-end")}>

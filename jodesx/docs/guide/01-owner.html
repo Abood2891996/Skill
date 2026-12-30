@@ -14,8 +14,8 @@
   <table>
     <thead><tr><th style="width:34%">Address (after www.jodesx.com)</th><th>What it is for</th></tr></thead>
     <tbody>
-      <tr><td><code>/</code></td><td>Homepage — the first impression: headline, the six services, the worked examples (one per service), who does what, why JoDesx, engagement process, quality, FAQ.</td></tr>
-      <tr><td><code>/services</code></td><td>Overview and side-by-side comparison of the six services.</td></tr>
+      <tr><td><code>/</code></td><td>Homepage — the first impression: headline with a worked example for each service, the six services, the Operations Blueprint, why JoDesx, Build your team, the engagement process and FAQ.</td></tr>
+      <tr><td><code>/services</code></td><td>The six services, a side-by-side comparison, the challenge selector, the kinds of business we suit and the ways of working together.</td></tr>
       <tr><td><code>/services/content-moderation</code></td><td>Content Moderation service page.</td></tr>
       <tr><td><code>/services/customer-support</code></td><td>Customer Support service page.</td></tr>
       <tr><td><code>/services/call-center</code></td><td>Call Center service page (inbound, outbound, technical support, telesales).</td></tr>
@@ -112,7 +112,7 @@
     <tbody>
       <tr><td>Homepage headline, intro and closing message</td><td><code>src/content/pages.ts</code></td><td><code>export const home</code></td></tr>
       <tr><td>Section titles, leads and buttons on every page (e.g. “Where is the pressure…”)</td><td><code>src/content/copy.ts</code></td><td>the page name, e.g. <code>home</code>, <code>contactPage</code></td></tr>
-      <tr><td>The worked examples (customer message, our reply, reviewer note)</td><td><code>src/content/examples.ts</code></td><td>the service name; <code>[[ ]]</code> marks the highlighted phrase</td></tr>
+      <tr><td>The worked examples on the homepage</td><td><code>src/content/examples.ts</code></td><td><code>examples</code></td></tr>
       <tr><td>The challenge selector options</td><td><code>src/content/pages.ts</code></td><td><code>challenges</code></td></tr>
       <tr><td>Everything on a service page, incl. its workflow steps</td><td><code>src/content/services.ts</code></td><td>the service name</td></tr>
       <tr><td>Service comparison table</td><td><code>src/content/pages.ts</code></td><td><code>comparisonRows</code></td></tr>

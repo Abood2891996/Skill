@@ -12,7 +12,6 @@ const serviceLinks: NavLink[] = services.map((s) => ({ label: s.name, href: s.hr
 /** محتوى الموقع العربي كاملًا، بالشكل نفسه الذي تتّخذه النسخة الإنجليزية (تتحقّق منه TypeScript). */
 export const arContent: SiteContent = {
   copy,
-  examples,
   services,
   nav: {
     primary: [
@@ -44,6 +43,7 @@ export const arContent: SiteContent = {
     ],
   },
   home: pages.home,
+  examples,
   challenges: pages.challenges,
   engagementFlow: pages.engagementFlow,
   processSteps: pages.processSteps,
