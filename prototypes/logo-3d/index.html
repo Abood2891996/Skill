@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>JoDesx 3D logo homepage</title>
+<meta name="claude:search" content="A trial homepage opening for JoDesx where the company logo is a 3D object on a dark stage. Scrolling moves the camera around and into the logo through five scenes: opening, incoming requests, six services, quality check and contact. In Arabic with an English switch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><canvas id="c"></canvas><img id="flat" src="logo.svg" alt=""></div>
+<header>
+  <a href="#top" aria-label="JoDesx"><img src="logo.svg" alt="JoDesx" width="132" height="28"></a>
+  <div>
+    <button id="lang" type="button" lang="en">English</button>
+    <a class="btn small" data-t="cta" href="https://www.jodesx.com/ar/contact">أرسل استفسارك</a>
+  </div>
+</header>
+<main id="top">
+  <section class="a"><div class="copy">
+    <h1 data-t="h0">نُدير عنك عملياتك.</h1>
+    <p data-t="p0">متخصّصون أصحاب خبرة يعملون بالعربية والإنجليزية، لتصبح عملياتك أكثر تنظيمًا ودقة.</p>
+    <a class="btn" data-t="cta" href="https://www.jodesx.com/ar/contact">أرسل استفسارك</a>
+  </div></section>
+  <section class="b c"><div class="copy">
+    <h2 data-t="h1">كل طلب له مكان.</h2>
+    <p data-t="p1">مكالمة أو رسالة أو ملف: يصل إلى شخص مسؤول عنه، وفق إجراء مكتوب.</p>
+  </div></section>
+  <section class="a"><div class="copy">
+    <h2 data-t="h2">ست خدمات، وطريقة واحدة في إدارتها.</h2>
+    <div id="svc" role="group"></div>
+    <p id="svcText" aria-live="polite"></p>
+    <a id="svcLink" class="more" href="https://www.jodesx.com/ar/services"></a>
+  </div></section>
+  <section class="b"><div class="copy">
+    <h2 data-t="h3">الجودة عمل يومي، لا وعد.</h2>
+    <p data-t="p3">نطبّق دورة الجودة نفسها في كل مشروع، فلا تعتمد النتائج على اجتهاد شخص واحد في يوم جيد.</p>
+  </div></section>
+  <section class="end"><div class="copy">
+    <h2 data-t="h4">لنرتقِ بعملياتك معًا.</h2>
+    <p data-t="p4">أخبرنا بما تحتاج إلى تشغيله. هدفنا في المحادثة الأولى أن نفهم عملك، لا أن نبيعك باقة جاهزة.</p>
+    <a class="btn" data-t="cta" href="https://www.jodesx.com/ar/contact">أرسل استفسارك</a>
+  </div></section>
+</main>
+<script src="page.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
