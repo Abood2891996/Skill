@@ -29,6 +29,7 @@ answered for this request, or says to work without questions (then pick the fitt
 | Weekly or monthly report | `status-report` |
 | Being found in ChatGPT / AI search | `ai-seo` |
 | Website or visual design | `no-ai-design-slop`, `audit-ai-design-slop`, `ui-research`, `emil-design-eng`, `design-taste-frontend`, `hallmark`, `impeccable`, `frontend-design` |
+| 3D on the website | `build-threejs-scroll-worlds`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-performance` |
 
 ## LinkedIn
 For LinkedIn posts, comments, profile or content plans, use the `linkedin-marketing` skill
