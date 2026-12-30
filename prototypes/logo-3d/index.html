@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>JoDesx 3D logo homepage</title>
-<meta name="claude:search" content="A trial homepage opening for JoDesx built around the company logo as a physical 3D object. The logo is made of six fitted plates and a block of paper slips. Scrolling scatters and sorts the slips, separates the plates to present six services one by one, inspects and polishes them through four quality steps, and ends on the full name as a wall sign. Arabic with an English switch.">
+<meta name="claude:search" content="A trial homepage for JoDesx. The company logo is one solid, glossy 3D object on a dark reflecting floor. Scrolling plays four short scenes (opening, requests as printed slips going into the violet square, six services as icon blocks, quality), then the ordinary page content follows and the page ends with the name as a wall sign. Arabic with an English switch.">
 <meta name="description" content="JoDesx runs business operations in Arabic and English: support, calls, sales, moderation, back office and AI data work.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070C17">
@@ -21,31 +21,46 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero start"><div class="pin"><div class="copy">
+  <section class="chapter hero"><div class="pin"><div class="copy">
     <h1 data-t="h0">نُدير عنك عملياتك.</h1>
     <p data-t="p0">متخصّصون أصحاب خبرة يعملون بالعربية والإنجليزية، لتصبح عملياتك أكثر تنظيمًا ودقة.</p>
     <a class="btn" data-t="cta" href="https://www.jodesx.com/ar/contact">أرسل استفسارك</a>
   </div></div></section>
-  <section class="requests finish"><div class="pin"><div class="copy">
+  <section class="chapter requests far"><div class="pin"><div class="copy">
     <h2 data-t="h1">كل طلب له مكان.</h2>
     <p data-t="p1">مكالمة أو رسالة أو ملف: يصل إلى شخص مسؤول عنه، وفق إجراء مكتوب.</p>
   </div></div></section>
-  <section class="services start"><div class="pin"><div class="copy">
+  <section class="chapter services"><div class="pin"><div class="copy">
     <h2 data-t="h2">ست خدمات، وطريقة واحدة في إدارتها.</h2>
-    <div id="svc" class="list" role="group"></div>
-    <div class="say" id="svcSay" aria-live="polite"><p id="svcText"></p><a id="svcLink" class="more" href="https://www.jodesx.com/ar/services"></a></div>
+    <div id="svc" role="group"></div>
+    <div class="say" aria-live="polite"><p id="svcText"></p><a id="svcLink" class="more" href="https://www.jodesx.com/ar/services"></a></div>
   </div></div></section>
-  <section class="quality finish"><div class="pin"><div class="copy">
+  <section class="chapter quality far"><div class="pin"><div class="copy">
     <h2 data-t="h3">الجودة عمل يومي، لا وعد.</h2>
+    <p data-t="p3">نطبّق دورة الجودة نفسها في كل مشروع، فلا تعتمد النتائج على اجتهاد شخص واحد في يوم جيد.</p>
     <ol id="q"></ol>
-    <p id="qIntro" data-t="p3">نطبّق دورة الجودة نفسها في كل مشروع، فلا تعتمد النتائج على اجتهاد شخص واحد في يوم جيد.</p>
   </div></div></section>
-  <section class="end"><div class="copy">
+  <div class="rest">
+    <section class="flow"><div class="wrap">
+      <div><h2 data-m="f"></h2><a id="flowLink" class="more" data-m="fl" href="https://www.jodesx.com/ar/how-we-work"></a></div>
+      <ol id="flow"></ol>
+    </div></section>
+    <section class="models"><div class="wrap">
+      <h2 data-m="m"></h2><p data-m="ml"></p>
+      <ul id="models"></ul>
+    </div></section>
+    <section class="faq"><div class="wrap">
+      <h2 data-m="a"></h2>
+      <div id="faqs"></div>
+    </div></section>
+  </div>
+  <section class="end"><div class="pin"><div class="copy">
     <h2 data-t="h4">لنرتقِ بعملياتك معًا.</h2>
     <p data-t="p4">أخبرنا بما تحتاج إلى تشغيله. هدفنا في المحادثة الأولى أن نفهم عملك، لا أن نبيعك باقة جاهزة.</p>
     <a class="btn" data-t="cta" href="https://www.jodesx.com/ar/contact">أرسل استفسارك</a>
-  </div></section>
+  </div></div></section>
 </main>
+<footer><div class="wrap"><nav id="nav"></nav><div><a href="mailto:info@jodesx.com">info@jodesx.com</a><a href="https://www.linkedin.com/company/jodesx/">LinkedIn</a></div></div></footer>
 <script src="page.js"></script>
 <script type="module" src="scene.js"></script>
 </body>
