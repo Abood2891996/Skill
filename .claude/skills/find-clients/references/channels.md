@@ -33,7 +33,9 @@ print(datetime.fromtimestamp(((n >> 22) + 1288834974657) / 1000, timezone.utc)) 
 
 Older than three weeks: probably filled. Say "not confirmed open" until the owner has opened the link.
 
-On Upwork, an agency needs the Agency Plus plan to submit new proposals, and the proposal must be sent from the agency profile, not from the personal one. The price must cover the platform fee (up to 15%).
+The category pages (`/freelance-jobs/arabic/`, `/voice-over-arabic/`, `/translation-english-arabic/`, `/data-annotation/`) show new posts with their age, also when the post's own link does not appear in search. Give the owner the exact title to look for.
+
+[One person may have only one Upwork account](https://support.upwork.com/hc/en-us/articles/39505058710163-Why-you-can-t-have-two-Upwork-accounts); the agency sits inside it. On Upwork, an agency needs the Agency Plus plan to submit new proposals, and the proposal must be sent from the agency profile, not from the personal one. The price must cover the platform fee (up to 15%).
 
 ## Who else started like this
 
