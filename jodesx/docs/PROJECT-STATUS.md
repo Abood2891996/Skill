@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 30 December 2026.
+Last updated: 31 December 2026.
 
 ## Phases
 
@@ -42,6 +42,10 @@ These are business facts or authorisations the site depends on. Each has a safe 
 | 11 | **Candidate-facing commitments** — structured onboarding, supervised start, rotation/break planning for moderators, growth into QA/training/leadership, "every application is read by a person" | Stated on Careers | `src/content/careers.ts` |
 | 12 | **Why JoDesx commitments** — named contact per client, documentation belongs to the client, scope in writing | Stated as commitments | `src/content/why.ts` |
 | 13 | **Applicant data retention period** | ✅ Decided 17 Nov 2026: **6 months** from receipt, then deleted (hired candidates → employment records). Stated in Privacy §3 and the careers FAQ; applied in Zoho by a filter + monthly clean-up (see guide A9) | `src/app/(en)/privacy/page.tsx`, `src/content/careers.ts` |
+
+## Markets (31 Dec 2026)
+
+The owner confirmed that JoDesx works with companies worldwide, not only in Jordan and the Gulf. The site says so in both languages: home introduction, footer, FAQ ("Which countries do you work with?"), About, sales service page, page descriptions, and `areaServed: "Worldwide"` in the search-engine data (`src/lib/seo/structured-data.ts`). Languages stay Arabic and English.
 
 ## Live setup (17 Nov 2026)
 

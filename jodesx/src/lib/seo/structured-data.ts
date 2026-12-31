@@ -15,6 +15,8 @@ export function organizationJsonLd(description: string = site.description): Json
     logo: absoluteUrl("/brand/jodesx-social-avatar.png"),
     description,
     address: { "@type": "PostalAddress", addressCountry: "JO" },
+    areaServed: "Worldwide",
+    knowsLanguage: ["ar", "en"],
     sameAs: Object.values(site.social),
     ...(site.contactEmail
       ? {
@@ -53,6 +55,7 @@ export function serviceJsonLd(service: Service, locale: Locale = "en"): JsonLd {
     url: absoluteUrl(localizePath(locale, service.href)),
     ...(locale === "en" ? {} : { inLanguage: locale }),
     provider: { "@id": absoluteUrl("/#organization") },
+    areaServed: "Worldwide",
   };
 }
 

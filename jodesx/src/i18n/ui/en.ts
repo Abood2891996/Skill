@@ -39,7 +39,7 @@ export const en = {
     blurb: "Sales, call center, customer support, content moderation, back-office and AI data teams — Arabic and English, remote or on-site in Jordan.",
     linkedin: "Follow JoDesx on LinkedIn",
     newTab: "(opens in a new tab)",
-    based: "Based in Jordan. Working with businesses internationally.",
+    based: "Based in Jordan. Working with companies worldwide.",
     rights: "© {year} JoDesx. All rights reserved.",
     tradingName: "JoDesx is a trading name of",
     legalForm: "a limited liability company registered in the Hashemite Kingdom of Jordan",
