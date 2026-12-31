@@ -37,6 +37,10 @@ The category pages (`/freelance-jobs/arabic/`, `/voice-over-arabic/`, `/translat
 
 [One person may have only one Upwork account](https://support.upwork.com/hc/en-us/articles/39505058710163-Why-you-can-t-have-two-Upwork-accounts); the agency sits inside it. On Upwork, an agency needs the Agency Plus plan to submit new proposals, and the proposal must be sent from the agency profile, not from the personal one. The price must cover the platform fee (up to 15%). Proposals from an agency go through the website, not the phone app, with the agency profile switched on first.
 
+Decide first who will do the work. If the owner does it personally, the personal account is enough and needs no subscription. If someone else does it, use the agency. On hourly contracts only the person who works can log the hours, so that person needs their own Upwork account and must be [a member of the agency](https://support.upwork.com/hc/en-us/articles/360009524274-How-to-manage-your-agency-proposals-and-offers) before the proposal goes out. Passing hourly work to someone outside an agency is [not allowed](https://support.upwork.com/hc/en-us/articles/25205969832083-Upwork-Trust-and-Safety), and nobody may work through another person's login.
+
+Work starts only when the contract has started. On a fixed price, wait until the milestone says ["Funded"](https://support.upwork.com/hc/en-us/articles/211063748-How-Fixed-Price-Payment-Protection-works-for-freelancers-on-Upwork).
+
 Never put an email address, a phone number or a link to our website in an Upwork proposal or profile. [Upwork forbids it before the contract starts](https://support.upwork.com/hc/en-us/articles/360051749534-How-to-keep-your-contact-information-safe-on-Upwork) and can close the account.
 
 ## Who else started like this
