@@ -35,7 +35,9 @@ Older than three weeks: probably filled. Say "not confirmed open" until the owne
 
 The category pages (`/freelance-jobs/arabic/`, `/voice-over-arabic/`, `/translation-english-arabic/`, `/data-annotation/`) show new posts with their age, also when the post's own link does not appear in search. Give the owner the exact title to look for.
 
-[One person may have only one Upwork account](https://support.upwork.com/hc/en-us/articles/39505058710163-Why-you-can-t-have-two-Upwork-accounts); the agency sits inside it. On Upwork, an agency needs the Agency Plus plan to submit new proposals, and the proposal must be sent from the agency profile, not from the personal one. The price must cover the platform fee (up to 15%).
+[One person may have only one Upwork account](https://support.upwork.com/hc/en-us/articles/39505058710163-Why-you-can-t-have-two-Upwork-accounts); the agency sits inside it. On Upwork, an agency needs the Agency Plus plan to submit new proposals, and the proposal must be sent from the agency profile, not from the personal one. The price must cover the platform fee (up to 15%). Proposals from an agency go through the website, not the phone app, with the agency profile switched on first.
+
+Never put an email address, a phone number or a link to our website in an Upwork proposal or profile. [Upwork forbids it before the contract starts](https://support.upwork.com/hc/en-us/articles/360051749534-How-to-keep-your-contact-information-safe-on-Upwork) and can close the account.
 
 ## Who else started like this
 
