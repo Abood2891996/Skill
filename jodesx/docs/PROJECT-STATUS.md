@@ -47,6 +47,10 @@ These are business facts or authorisations the site depends on. Each has a safe 
 
 The owner confirmed that JoDesx works with companies worldwide, not only in Jordan and the Gulf. The site says so in both languages: home introduction, footer, FAQ ("Which countries do you work with?"), About, sales service page, page descriptions, and `areaServed: "Worldwide"` in the search-engine data (`src/lib/seo/structured-data.ts`). Languages stay Arabic and English.
 
+## Finding clients (31 Dec 2026)
+
+The method changed. It is written in the `find-clients` skill (`.claude/skills/find-clients/`) and, in Arabic for the owner, in `docs/sales/CLIENT-ACQUISITION-KIT.md`. Each company is first checked for whether it can legally buy from Jordan. Hiring posts are now one source among fourteen. Lists of companies, contacts, prices and partner rates stay out of this public repository.
+
 ## Live setup (17 Nov 2026)
 
 - Hosting: Vercel project **`skill-dawz`**, deploying `main` with Root Directory `jodesx`. (Projects `skill` and `skill-h11f` are earlier duplicates and can be deleted.)
@@ -123,7 +127,7 @@ Audit of all 17 pages (desktop + mobile): axe 0, no mobile overflow, no console 
 
 ## Saudi video role update (9 Dec 2026)
 
-Contributor rate set by the owner: **USD 5 (about SAR 19) per approved hour** (partner pays JoDesx USD 9). Job pages list every accepted trade category (driving excluded for safety), the first-person head-strap mount (provided by JoDesx; chest and neck mounts not accepted, confirmed by the partner 9 Dec 2026), the 10-hour minimum and the site-owner permission (all required by the data-partner SOW). Short links `/ksa` (on the flyers and QR codes) and `/sa` send Arabic-language browsers to the Arabic job page and everyone else to the English one (`next.config.ts` redirects with an `accept-language` condition). Flyers in `docs/sales/flyers/` (Arabic and English; `feed` 1080×1350 for Facebook/Instagram, `story` 1080×1920 for WhatsApp/status). The partner is not named anywhere public.
+Contributor rate set by the owner: **USD 5 (about SAR 19) per approved hour**. Job pages list every accepted trade category (driving excluded for safety), the first-person head-strap mount (provided by JoDesx; chest and neck mounts not accepted, confirmed by the partner 9 Dec 2026), the 10-hour minimum and the site-owner permission (all required by the data-partner SOW). Short links `/ksa` (on the flyers and QR codes) and `/sa` send Arabic-language browsers to the Arabic job page and everyone else to the English one (`next.config.ts` redirects with an `accept-language` condition). Flyers in `docs/sales/flyers/` (Arabic and English; `feed` 1080×1350 for Facebook/Instagram, `story` 1080×1920 for WhatsApp/status). The partner is not named anywhere public.
 
 ## Livelier homepage (26 Nov 2026)
 

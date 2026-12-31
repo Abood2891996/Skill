@@ -8,6 +8,8 @@ Use the facts relevant to the task. If a fact here conflicts with the codebase o
 - **Languages:** Arabic and English across all services (confirmed by the owner 18 Nov 2026). Do not claim other languages. (human-in-the-loop; JoDesx does not build AI models).
 - **Positioning:** “Operational support, intelligently connected.” Homepage headline: “Operations, structured around your business.”
 - **Markets:** worldwide (confirmed by the owner 31 Dec 2026). Do not limit prospecting or copy to Jordan and the Gulf.
+- **Who can buy:** Saudi companies cannot buy remote customer service for customers in the Kingdom from Jordan (ministry decision 112203); offer them AI data work or service outside the Kingdom. Banks, insurers, telecoms and hospitals in the UAE, Qatar and Bahrain need special approval, so they are not a first client.
+- **Finding clients:** use the `find-clients` skill. In short: legal check first, then buyers who ask for a provider in public, a second buyer for work already proven, people the owner knows, deadlines, companies that phone every customer, bigger call centres, events and seasons. Hiring posts are one source of many. The first offer is always one person as a trial.
 - **Model:** teams work **remotely or on-site at JoDesx offices in Jordan**, as the client prefers (confirmed by the owner 17 Nov 2026); employees or contracted specialists organised and supervised by JoDesx; scope in writing; documented procedures; quality review; reporting.
 - **Time zone:** Jordan, UTC+3 — full overlap with Europe and the Gulf, start of the North American day.
 - **Legal entity:** شركة قلب التقنية المعلوماتية لأنشطة مراكز الاتصال و خدمات الحاسوب و المعلومات /ذات مسؤولية محدودة — a limited liability company registered in Jordan; JoDesx is its trading name. Stored in `jodesx/src/content/site.ts` (`legal`). Show only the country (no city/address) unless the owner says otherwise. Privacy email: privacy@jodesx.com.
@@ -21,7 +23,7 @@ Use the facts relevant to the task. If a fact here conflicts with the codebase o
 
 ## Brand
 - Colours: Midnight Navy `#0B1220`, Signal Cyan `#35D6E8`, Digital Violet `#786BFF`, Slate Blue `#172438`, Soft White `#F4F7FB`.
-- Font: Instrument Sans (condensed width for headlines). Visual system: “The JoDesx Signal” (lanes, gates, a violet square unit).
+- Fonts: Instrument Sans, with IBM Plex Sans Arabic for Arabic. The live site is navy with cyan and violet accents (`jodesx/src/styles/tokens.css`). A petrol and yellow look was tried and never went live: do not use it.
 - Voice: precise, calm, specific, sentence case, no hype. Details: `jodesx/docs/BRAND-GUIDELINES.md`, `jodesx/docs/CONTENT-STRATEGY.md`.
 
 ## Live setup

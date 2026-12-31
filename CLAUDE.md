@@ -10,6 +10,11 @@ use the `rtcco-brief` skill (`.claude/skills/rtcco-brief/`): build the brief, fi
 show the 5-line brief, then do the work and check it against the brief.
 Skip the brief only for quick questions and one-line fixes.
 
+## Finding clients
+For clients, leads, prospects or the weekly list, use the `find-clients` skill (`.claude/skills/find-clients/`)
+without asking first: the owner asked for this method on 31 Dec 2026. JoDesx works worldwide.
+This repository is public: never commit lists of companies, contacts, prices, partner names or partner rates.
+
 ## LinkedIn
 For LinkedIn posts, comments, profile or content plans, use the `linkedin-marketing` skill
 (`.claude/skills/linkedin-marketing/`, bundle of 12 sub-skills under `skills/`).
