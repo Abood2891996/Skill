@@ -8,7 +8,7 @@ export const home = {
     title: "Operations, structured around your business.",
     /** The hero headline before its rotating last word. */
     titleLead: "Operations, structured around your",
-    lead: "Seasoned Arabic and English specialists. Your operations, handed back sharper.",
+    lead: "Seasoned Arabic and English specialists for companies worldwide. Your operations, handed back sharper.",
     primaryCta: "Start an inquiry",
     secondaryCta: "See how we work",
   },
@@ -308,7 +308,12 @@ export const generalFaqs: Faq[] = [
   {
     question: "Where is the team based?",
     answer:
-      "JoDesx is based in Jordan and works with businesses internationally. Teams work remotely or on-site at our offices in Jordan, whichever suits your operation. Jordan's time zone overlaps fully with European and Gulf business hours and with the start of the North American working day; coverage hours for your engagement are agreed during scoping.",
+      "JoDesx is based in Jordan and works with companies worldwide. Teams work remotely or on-site at our offices in Jordan, whichever suits your operation. Jordan's time zone overlaps fully with European and Gulf business hours and with the start of the North American working day; coverage hours for your engagement are agreed during scoping.",
+  },
+  {
+    question: "Which countries do you work with?",
+    answer:
+      "Companies anywhere in the world. We agree the scope, run the work and report on it remotely, in Arabic and English, and plan working hours around your time zone.",
   },
   {
     question: "Who works on our account?",
@@ -333,7 +338,7 @@ export const generalFaqs: Faq[] = [
 export const about = {
   hero: {
     title: "A company built on the belief that operations should create clarity.",
-    lead: "JoDesx is a Jordan-based business operations company. We help international businesses extend their operational capacity through structured teams — remote or on-site in Jordan — human expertise and well-defined workflows.",
+    lead: "JoDesx is a business operations company based in Jordan. We help companies anywhere in the world extend their operational capacity through structured teams — remote or on-site in Jordan — human expertise and well-defined workflows.",
   },
   why: {
     title: "Why JoDesx exists",
@@ -361,9 +366,9 @@ export const about = {
     },
   ] satisfies TextBlock[],
   jordan: {
-    title: "Based in Jordan, working internationally",
+    title: "Based in Jordan, working worldwide",
     paragraphs: [
-      "JoDesx is based in Jordan, and our work is oriented toward international businesses. Jordan sits at UTC+3, which overlaps with the working day across Europe and the Gulf and with the start of the working day in North America.",
+      "JoDesx is based in Jordan and works with companies in any part of the world. Jordan sits at UTC+3, which overlaps with the working day across Europe and the Gulf and with the start of the working day in North America.",
       "We see that position as practical, not decorative: it shapes coverage planning and how we communicate with clients across time zones.",
     ],
   },

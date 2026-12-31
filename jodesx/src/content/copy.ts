@@ -7,16 +7,16 @@ export const copy = {
   meta: {
     siteTitle: "JoDesx — Business operations and outsourcing",
     siteDescription:
-      "JoDesx is a Jordan-based business operations company that builds and runs structured operational teams — remote or on-site at its offices in Jordan — for sales, call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
+      "JoDesx is a business operations company based in Jordan, working with companies worldwide. It builds and runs structured operational teams — remote or on-site at its offices in Jordan — for sales, call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
     home: {
       title: "JoDesx — Sales, call center and operations teams in Jordan",
       description:
-        "Jordan-based outsourcing company running sales, call center, customer support, moderation, back-office and AI data teams in Arabic and English.",
+        "Jordan-based outsourcing company for clients worldwide: sales, call center, customer support, moderation, back-office and AI data teams in Arabic and English.",
     },
     services: {
       title: "Outsourced Operations Services",
       description:
-        "Six outsourced services from Jordan: sales, call center, customer support, content moderation, back-office and AI data operations, in Arabic and English.",
+        "Six outsourced services for companies worldwide: sales, call center, support, content moderation, back-office and AI data operations, in Arabic and English.",
     },
     why: {
       title: "Why JoDesx",

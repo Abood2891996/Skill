@@ -769,7 +769,7 @@ const sales: Service = {
     },
     {
       title: "Market entry in Arabic and English",
-      body: "Native Arabic and professional English sellers for companies opening the Gulf, the Levant or international English-speaking markets.",
+      body: "Native Arabic and professional English sellers for companies opening Arabic-speaking markets, or selling in English anywhere in the world.",
     },
   ],
   channels: {
@@ -871,7 +871,7 @@ const sales: Service = {
     {
       question: "Which markets and languages do you sell in?",
       answer:
-        "Arabic and English. That covers the Gulf, the Levant and international English-speaking markets. From Jordan (UTC+3), the working day overlaps fully with the Gulf and Europe.",
+        "Arabic and English, anywhere in the world. That covers the Gulf, the Levant and other Arabic-speaking markets, and English-speaking markets on any continent. From Jordan (UTC+3), the working day overlaps fully with the Gulf and Europe.",
     },
     {
       question: "Whose CRM and tools does the team use?",
