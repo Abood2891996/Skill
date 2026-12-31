@@ -20,7 +20,7 @@ answered for this request, or says to work without questions (then pick the fitt
 | --- | --- |
 | Quote, proposal, scope of work | `proposal-builder` |
 | Procedure, SOP, who does what | `process-doc` |
-| Finding and qualifying prospects | `prospecting` |
+| Finding prospects when `find-clients` is not enough | `prospecting` |
 | Reviewing a contract | `review-contract` |
 | Answering a client's objection | `sales-objection-handling` |
 | Negotiating price or terms | `negotiation-concession-planner` |
@@ -30,6 +30,11 @@ answered for this request, or says to work without questions (then pick the fitt
 | Being found in ChatGPT / AI search | `ai-seo` |
 | Website or visual design | `no-ai-design-slop`, `audit-ai-design-slop`, `ui-research`, `emil-design-eng`, `design-taste-frontend`, `hallmark`, `impeccable`, `frontend-design` |
 | 3D on the website | `build-threejs-scroll-worlds`, `threejs-materials`, `threejs-lighting`, `threejs-shaders`, `threejs-postprocessing`, `threejs-performance` |
+
+## Finding clients
+For clients, leads, prospects or the weekly list, use the `find-clients` skill (`.claude/skills/find-clients/`)
+without asking first: the owner asked for this method on 31 Dec 2026. JoDesx works worldwide.
+This repository is public: never commit lists of companies, contacts, prices, partner names or partner rates.
 
 ## LinkedIn
 For LinkedIn posts, comments, profile or content plans, use the `linkedin-marketing` skill
