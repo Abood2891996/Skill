@@ -9,7 +9,7 @@ cv: no
 motivation: no
 status: open
 posted: 2026-11-23
-summary: Earn USD 5 (about SAR 19) for every approved hour of video of your everyday hands-on work at any commercial workplace in Saudi Arabia.
+summary: Earn USD 3 (about SAR 11) for every approved hour of video of your everyday hands-on work at any commercial workplace in Saudi Arabia.
 languages: Arabic (English not required)
 ---
 
@@ -40,7 +40,7 @@ Don't see your trade? Apply anyway and tell us what you do. The rule is real man
 
 ## Why join
 
-- **USD 5 (about SAR 19) for every approved hour of video**, from work you already do
+- **USD 3 (about SAR 11) for every approved hour of video**, from work you already do
 - **No change to your job:** same place, same hours, same tasks
 - **Head strap covered:** buy any head-mounted phone holder and we refund it in full against the receipt
 - **Simple to start:** we explain the app and the recording rules in one short call
